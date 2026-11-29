@@ -142,9 +142,8 @@ function initStory() {
   const panel = $('.em-story__panel', sec);
   const cards = $$('.em-card', sec);
   const mob = window.matchMedia('(max-width: 800px)').matches;
-  // el video corre sólo mientras la sección está a la vista
-  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
-    onToggle: (st) => { if (st.isActive) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } });
+  // el video corre mientras la sección está a la vista (también mientras la pantalla queda fija)
+  const play = () => { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } };
   // el video arranca exactamente sobre el hueco que deja en el título
   // medida del hueco en el título, relativa al escenario y sin la escala que le pone la animación
   const head = $('.em-story__head', sec);
@@ -186,7 +185,10 @@ function initStory() {
   ScrollTrigger.create({
     trigger: sec, start: 'top top', end: () => '+=' + tl.duration() * per(), pin: stage, scrub: 0.5, animation: tl,
     invalidateOnRefresh: true, anticipatePin: 1,
+    onUpdate: play,
   });
+  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
+    onToggle: (st) => { if (st.isActive) play(); else v.pause(); } });
 }
 
 // ---------- Texto que se va entintando palabra por palabra con el scroll ----------
