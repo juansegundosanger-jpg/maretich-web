@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css?v=32">
   <link rel="stylesheet" href="css/linea.css?v=12">
-  <link rel="stylesheet" href="css/empresa.css?v=3">
+  <link rel="stylesheet" href="css/empresa.css?v=5">
   <noscript><style>.em-intro{display:none}</style></noscript>
 </head>
 <body class="page-linea page-emp js-wait">
@@ -101,26 +101,23 @@
       </dl>
     </section>
 
-    <!-- La historia, junto al video de la fábrica -->
+    <!-- La historia: el título trae el video chico; con el scroll el video ocupa la pantalla, aparece la frase
+         y después sube la historia en cuatro tarjetas que van apareciendo de a una -->
     <section class="em-story" data-nav="dark">
-      <p class="em-story__quote" data-lines>Todo empezó en un banco de carpintero.</p>
-      <div class="em-story__grid">
-        <div class="em-story__text">
-          <p class="label em-story__label">Nuestra historia</p>
-          <p class="em-story__lead" data-ink>Tres generaciones después, seguimos trabajando la madera con el mismo criterio: medir bien, elegir la madera justa y entregar cada puerta terminada en su lugar.</p>
-          <div class="em-story__cols">
-            <div>
-              <p>Antes de la empresa hubo un oficio. El abuelo de Gerardo Maretich era carpintero, y de él viene una forma de trabajar que la familia todavía sostiene: hacer cada pieza a conciencia y entregarla terminada.</p>
-              <p>En 1978, de la mano de su fundador, Francisco Maretich, la empresa comenzó a trabajar en carpintería. Años después se incorporaron dos de sus hijos y el taller familiar se convirtió en la empresa que hoy representan.</p>
-            </div>
-            <div>
-              <p>Desde entonces fabricamos aberturas para viviendas familiares y, de la mano de constructoras y desarrollistas, para edificios en distintas regiones de Argentina y países limítrofes.</p>
-              <p>Hoy trabajamos en una planta cubierta de 2400 m², con maquinaria de última generación y un sistema de producción con seguimiento informatizado que asegura medidas precisas y plazos cumplidos. Usamos madera de bosques de reforestación, y la energía de la planta sale de 80 paneles solares.</p>
-            </div>
-          </div>
-        </div>
-        <div class="em-story__video">
+      <div class="em-story__stage">
+        <div class="em-story__head"><h2 class="em-story__title">Todo empezó <span class="em-story__chip" aria-hidden="true"></span> en un banco de carpintero.</h2></div>
+        <div class="em-story__media">
           <video muted playsinline loop preload="none" poster="assets/emp/empresa.jpg"><source src="assets/emp/empresa.mp4?v=2" type="video/mp4"></video>
+          <div class="em-story__shade"></div>
+        </div>
+        <p class="em-story__lead">Tres generaciones después, seguimos trabajando la madera con el mismo criterio: medir bien, elegir la madera justa y entregar cada puerta terminada en su lugar.</p>
+        <div class="em-story__panel">
+          <div class="em-cards">
+            <article class="em-card"><p class="em-card__n">01</p><h3 class="em-card__t">El oficio</h3><p class="em-card__x">Antes de la empresa hubo un oficio. El abuelo de Gerardo Maretich era carpintero, y de él viene una forma de trabajar que la familia todavía sostiene: hacer cada pieza a conciencia y entregarla terminada.</p></article>
+            <article class="em-card"><p class="em-card__n">02</p><h3 class="em-card__t">1978</h3><p class="em-card__x">De la mano de su fundador, Francisco Maretich, la empresa comenzó a trabajar en carpintería: un taller que fabricaba aberturas de madera para las casas de la zona.</p></article>
+            <article class="em-card"><p class="em-card__n">03</p><h3 class="em-card__t">La familia</h3><p class="em-card__x">Años después se incorporaron dos de sus hijos y el taller se convirtió en la empresa que hoy representan, con aberturas para viviendas familiares y para edificios en distintas regiones de Argentina y países limítrofes.</p></article>
+            <article class="em-card"><p class="em-card__n">04</p><h3 class="em-card__t">Hoy</h3><p class="em-card__x">Una planta cubierta de 2400 m², maquinaria de última generación y producción con seguimiento informatizado. Madera de bosques de reforestación y la energía de 80 paneles solares.</p></article>
+          </div>
         </div>
       </div>
     </section>
@@ -149,7 +146,7 @@
 
     <!-- Los socios -->
     <section class="em-team" data-nav="dark">
-      <p class="em-team__title" data-lines>Una empresa familiar, con tres generaciones de oficio. Las mismas manos detrás de cada puerta.</p>
+      <p class="em-team__title" data-ink>Una empresa familiar, con tres generaciones de oficio. Las mismas manos detrás de cada puerta.</p>
       <figure class="em-team__fig">
         <div class="em-team__img"><img src="assets/emp/socios.jpg" alt="Los socios de Maretich Aberturas" loading="lazy"></div>
         <figcaption class="em-team__cap"><span>Francisco Maretich</span><span>Gerardo Maretich</span><span>Gustavo Maretich</span><span class="em-team__role">Socios fundadores</span></figcaption>
@@ -193,6 +190,6 @@
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/CustomEase.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
-  <script src="js/empresa.js?v=3"></script>
+  <script src="js/empresa.js?v=5"></script>
 </body>
 </html>

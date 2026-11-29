@@ -43,18 +43,23 @@
 .em-stats .stats{width:100%}
 
 
-/* la fábrica: frase grande, video y texto */
-.em-story{padding:clamp(60px,7vw,110px) var(--pad) clamp(80px,9vw,140px)}
-.em-story__quote{margin:0 0 clamp(50px,6vw,96px);max-width:16em;font-family:var(--serif);font-size:clamp(40px,5.4vw,80px);line-height:1;letter-spacing:-.015em}
-.em-story__grid{display:grid;grid-template-columns:1fr 37.3vw;column-gap:clamp(32px,4.7vw,68px);align-items:start}
-.em-story__video{position:relative;aspect-ratio:537/791;border-radius:var(--radius);overflow:hidden;background:#d8d6cf}
-.em-story__video video{width:100%;height:100%;object-fit:cover}
-.em-story__text{padding-top:4px}
-.em-story__label{opacity:.6;margin-bottom:clamp(18px,1.8vw,26px)}
-.em-story__lead{margin:0;font-family:var(--serif);font-size:clamp(30px,3.3vw,50px);line-height:1.06;letter-spacing:-.015em;max-width:15em}
-.em-story__lead .w{opacity:.18}
-.em-story__cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.6vw,40px);margin-top:clamp(28px,3vw,44px);padding-top:clamp(22px,2.4vw,34px);border-top:1px solid rgba(56,38,28,.18)}
-.em-story__cols p{margin:0 0 1em;font-size:clamp(13.5px,1vw,15px);line-height:1.62;opacity:.85}
+/* historia: título con el video chico, video a pantalla completa, frase y tarjetas */
+.em-story{position:relative}
+.em-story__stage{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.em-story__head{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 var(--pad)}
+.em-story__title{margin:0;text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1.04;letter-spacing:-.015em}
+.em-story__chip{display:inline-block;width:1.25em;height:.72em;vertical-align:-.02em;margin:0 .06em}
+.em-story__media{position:absolute;z-index:2;overflow:hidden;border-radius:12px;background:#cfccc3}
+.em-story__media video{width:100%;height:100%;object-fit:cover}
+.em-story__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,11,0) 40%,rgba(24,16,11,.7) 100%);opacity:0}
+.em-story__lead{position:absolute;z-index:3;left:var(--pad);bottom:clamp(36px,5vw,72px);margin:0;max-width:15em;font-family:var(--serif);font-size:clamp(30px,3.6vw,56px);line-height:1.05;letter-spacing:-.015em;color:var(--gris);visibility:hidden}
+.em-story__lead .w{opacity:.2}
+.em-story__panel{position:absolute;inset:0;z-index:4;overflow:hidden;background:var(--gris);display:flex;align-items:center;padding:90px var(--pad) 40px;visibility:hidden}
+.em-cards{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.em-card{position:relative;min-height:min(62vh,520px);display:flex;flex-direction:column;background:var(--nogal);color:var(--gris);border-radius:var(--radius);padding:clamp(20px,2vw,30px)}
+.em-card__n{margin:0;font-family:var(--wide);font-size:10px;letter-spacing:.06em;opacity:.6}
+.em-card__t{margin:clamp(12px,1.2vw,18px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.01em}
+.em-card__x{margin:auto 0 0;padding-top:24px;font-size:clamp(13px,.98vw,15px);line-height:1.55;color:rgba(230,229,224,.88)}
 
 /* historia en cuatro momentos */
 .em-time{position:relative}
@@ -99,10 +104,12 @@
   .em-tile--j{--l:40vw;--t:188vw;--w:15vw;--h:14vw}
   .em-hero__text{left:8vw;top:116vw;width:84vw;font-size:24px}
   .em-stats{min-height:0}
-  .em-story__grid{grid-template-columns:1fr;row-gap:36px}
-  .em-story__video{width:72vw;order:-1}
-  .em-story__lead{font-size:28px}
-  .em-story__cols{grid-template-columns:1fr}
+  .em-story__title{font-size:34px}
+  .em-story__lead{font-size:26px;right:var(--pad)}
+  .em-story__panel{padding-top:100px;align-items:flex-start}
+  .em-cards{display:block;position:relative;height:calc(100vh - 160px)}
+  .em-card{position:absolute;left:0;right:0;top:0;min-height:0;height:min(64vh,460px)}
+  .em-card:nth-child(2){top:22px}.em-card:nth-child(3){top:44px}.em-card:nth-child(4){top:66px}
   .em-time__stage{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:14px;align-items:start;padding-top:84px;padding-bottom:28px}
   .em-time__title{font-size:26px;margin-bottom:14px}
   .em-time__list{grid-template-columns:repeat(4,1fr);gap:8px}
@@ -116,3 +123,4 @@
   .em-team__fig{flex-direction:column;align-items:flex-start;gap:12px}
   .em-team__img{width:100%}
 }
+[data-ink] .w{opacity:.2}

@@ -128,6 +128,67 @@ function initStats() {
   tl.to({}, { duration: 0.4 });
 }
 
+// ---------- Historia: el título trae el video del tamaño de una letra; con el scroll el video crece hasta ocupar
+// la pantalla, aparece la frase abajo a la izquierda y después sube la historia en cuatro tarjetas, de a una ----------
+function initStory() {
+  const sec = $('.em-story');
+  if (!sec) return;
+  const stage = $('.em-story__stage', sec);
+  const title = $('.em-story__title', sec);
+  const chip = $('.em-story__chip', sec);
+  const media = $('.em-story__media', sec);
+  const v = $('video', media);
+  const lead = $('.em-story__lead', sec);
+  const panel = $('.em-story__panel', sec);
+  const cards = $$('.em-card', sec);
+  const mob = window.matchMedia('(max-width: 800px)').matches;
+  // el video corre sólo mientras la sección está a la vista
+  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
+    onToggle: (st) => { if (st.isActive) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } });
+  // el video arranca exactamente sobre el hueco que deja en el título
+  // medida del hueco en el título, relativa al escenario y sin la escala que le pone la animación
+  const head = $('.em-story__head', sec);
+  const chipBox = () => {
+    const sc = gsap.getProperty(head, 'scale');
+    gsap.set(head, { scale: 1 });
+    const r = chip.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    gsap.set(head, { scale: sc });
+    return { left: r.left - sr.left, top: r.top - sr.top, width: r.width, height: r.height, borderRadius: 10 };
+  };
+  gsap.set(media, chipBox());
+  const words = new SplitText(lead, { type: 'words', wordsClass: 'w' }).words;
+  if (reduce) {
+    gsap.set(media, { left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0 });
+    gsap.set([lead, panel], { autoAlpha: 1 }); gsap.set(words, { opacity: 1 });
+    return;
+  }
+  const tl = gsap.timeline({ defaults: { ease: 'none' } });
+  tl.addLabel('inicio')
+    .fromTo(media, { left: () => chipBox().left, top: () => chipBox().top, width: () => chipBox().width, height: () => chipBox().height, borderRadius: 10 }, { left: 0, top: 0, width: () => stage.offsetWidth, height: () => stage.offsetHeight, borderRadius: 0, duration: 1.4, ease: 'power2.inOut' }, 0)
+    .to(head, { scale: 0.9, autoAlpha: 0, duration: 0.8, ease: 'power1.in' }, 0.35)
+    .to($('.em-story__shade', sec), { opacity: 1, duration: 0.6 }, 1.0)
+    .set(lead, { autoAlpha: 1 }, 1.3)
+    .fromTo(lead, { y: 30 }, { y: 0, duration: 0.5, ease: 'power2.out' }, 1.3)
+    .to(words, { opacity: 1, stagger: 0.05, duration: 0.3 }, 1.35)
+    .addLabel('video', '+=0.3')
+    // la historia sube y el video queda atrás
+    .set(panel, { autoAlpha: 1 }, 'video')
+    .fromTo(panel, { yPercent: 100 }, { yPercent: 0, duration: 1, ease: 'power2.inOut' }, 'video')
+    .to(media, { yPercent: -18, duration: 1, ease: 'power2.inOut' }, 'video');
+  cards.forEach((c, i) => {
+    const at = i === 0 ? 'video+=0.7' : '>';
+    tl.fromTo(c, mob ? { y: () => window.innerHeight } : { autoAlpha: 0, y: 70 }, mob ? { y: 0, duration: 0.8, ease: 'power3.out' } : { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, at)
+      .fromTo([$('.em-card__t', c), $('.em-card__x', c)], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, '<0.25')
+      .addLabel('c' + i, '+=0.2');
+  });
+  tl.to({}, { duration: 0.3 });
+  const per = () => window.innerHeight * 0.55;
+  ScrollTrigger.create({
+    trigger: sec, start: 'top top', end: () => '+=' + tl.duration() * per(), pin: stage, scrub: 0.5, animation: tl,
+    invalidateOnRefresh: true, anticipatePin: 1,
+  });
+}
+
 // ---------- Texto que se va entintando palabra por palabra con el scroll ----------
 function initInk() {
   $$('[data-ink]').forEach((el) => {
@@ -180,16 +241,10 @@ function initTimeline() {
 
 // ---------- Video de la fábrica: corre sólo mientras se ve ----------
 function initVideo() {
-  const v = $('.em-story video');
-  if (!v) return;
-  ScrollTrigger.create({ trigger: v, start: 'top bottom', end: 'bottom top',
-    onToggle: (s) => { if (s.isActive) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } });
-  if (!reduce) {
-    gsap.from('.em-story__video', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-story__grid', start: 'top 75%' } });
-    gsap.from([$('.em-story__label'), ...$$('.em-story__cols p')], { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08, ease: EASE_OUT, scrollTrigger: { trigger: '.em-story__text', start: 'top 80%' } });
-    gsap.from('.em-team__img', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-team__img', start: 'top 80%' } });
-    gsap.fromTo('.em-team__img img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.em-team__img', start: 'top bottom', end: 'bottom top', scrub: true } });
-  }
+  if (reduce) return;
+  gsap.from('.em-team__img', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-team__img', start: 'top 80%' } });
+  gsap.fromTo('.em-team__img img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.em-team__img', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from($$('.em-team__cap > *'), { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08, ease: EASE_OUT, scrollTrigger: { trigger: '.em-team__cap', start: 'top 92%' } });
 }
 
 // ---------- Textos y footer (iguales a la home) ----------
@@ -298,6 +353,7 @@ function initNav() {
   initIntro();
   initTiles();
   initStats();
+  initStory();
   initVideo();
   initInk();
   initTimeline();
