@@ -86,19 +86,96 @@ function initIntro() {
     .to('.nav', { autoAlpha: 1, duration: 0.9, ease: 'power2.out', clearProps: 'opacity,visibility' }, 4.8);
 }
 
-// ---------- Collage: al pasar el mouse cada obra se acerca y muestra su nombre (CSS); con el scroll se mueven
-// a distinto ritmo y en distintas direcciones, así se van reacomodando ----------
+// ---------- Collage: al pasar el mouse cada obra se acerca y muestra su nombre (CSS). Con el scroll el collage se abre
+// desde el centro: cada foto se aleja en su propia dirección y, como sólo crecen las distancias, nunca se pisan ----------
 function initTiles() {
   const hero = $('.em-hero');
   if (!hero || reduce) return;
-  const moves = { a: [-0.32, -3], b: [0.18, 2], c: [-0.42, 1.5], d: [0.36, -4], e: [-0.12, 3], f: [-0.2, -2], g: [-0.34, 4], h: [-0.15, -3], i: [0.55, -2], j: [-0.25, 5] };
-  $$('.em-tile', hero).forEach((t) => {
-    const k = (t.className.match(/em-tile--([a-j])\b/) || [])[1];
-    const [sy, sx] = moves[k] || [0, 0];
-    gsap.to(t, { y: () => sy * window.innerHeight * 0.7, x: () => sx * window.innerWidth / 100, ease: 'none',
+  const tiles = $$('.em-tile', hero);
+  const K = 0.42; // cuánto se abre
+  const vec = (t) => {
+    const hr = hero.getBoundingClientRect(), r = t.getBoundingClientRect();
+    const gx = gsap.getProperty(t, 'x'), gy = gsap.getProperty(t, 'y');
+    const cx = r.left - gx + r.width / 2 - (hr.left + hr.width / 2);
+    const cy = r.top - gy + r.height / 2 - (hr.top + Math.min(hr.height, window.innerHeight * 1.1) / 2);
+    return [cx * K, cy * K - window.innerHeight * 0.22]; // todas suben un poco igual: se separan sin pisar la sección siguiente
+  };
+  tiles.forEach((t) => {
+    gsap.to(t, { x: () => vec(t)[0], y: () => vec(t)[1], ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
   });
-  gsap.to('.em-hero__text', { y: () => window.innerHeight * 0.12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } });
+}
+
+// ---------- Números: aparecen de a uno y cuentan a medida que se scrollea ----------
+function initStats() {
+  const sec = $('.em-stats');
+  if (!sec) return;
+  const stats = $$('.stat', sec);
+  if (reduce) return;
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'center center', end: '+=' + Math.round(window.innerHeight * 1.4), pin: true, scrub: 0.6, anticipatePin: 1 } });
+  stats.forEach((st, i) => {
+    const at = i * 1;
+    tl.fromTo(st, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, at);
+    const c = $('.count', st);
+    if (c) {
+      const to = +c.dataset.to, o = { v: 0 };
+      c.textContent = '0';
+      tl.to(o, { v: to, duration: 0.85, ease: 'power1.out', onUpdate: () => (c.textContent = Math.round(o.v)) }, at + 0.05);
+    } else {
+      tl.fromTo($('.stat__words', st), { yPercent: 40 }, { yPercent: 0, duration: 0.6, ease: 'power2.out' }, at);
+    }
+  });
+  tl.to({}, { duration: 0.4 });
+}
+
+// ---------- Texto que se va entintando palabra por palabra con el scroll ----------
+function initInk() {
+  $$('[data-ink]').forEach((el) => {
+    if (reduce) return;
+    const s = new SplitText(el, { type: 'words', wordsClass: 'w' });
+    gsap.to(s.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: true } });
+  });
+}
+
+// ---------- Historia en cuatro momentos: pantalla fija, el número grande cambia y la barra de cada momento se llena ----------
+function initTimeline() {
+  const sec = $('.em-time');
+  if (!sec) return;
+  const stage = $('.em-time__stage', sec);
+  const items = $$('.em-time__list li', sec);
+  const bars = $$('.em-time__list b', sec);
+  const nums = $$('.em-time__num span', sec);
+  const steps = $$('.em-step', sec);
+  const N = steps.length;
+  let cur = -1;
+  gsap.set(nums, { yPercent: 110 });
+  const show = (k) => {
+    if (k === cur) return;
+    const prev = cur, dir = k > prev ? 1 : -1;
+    cur = k;
+    items.forEach((li, i) => li.classList.toggle('is-on', i === k));
+    if (prev >= 0) {
+      gsap.to(nums[prev], { yPercent: -110 * dir, duration: 0.9, ease: 'casa', overwrite: true });
+      gsap.to(steps[prev], { autoAlpha: 0, duration: 0.5, ease: 'power2.in', overwrite: true });
+    }
+    gsap.fromTo(nums[k], { yPercent: 110 * dir }, { yPercent: 0, duration: 0.9, ease: 'casa', overwrite: true });
+    const st = steps[k];
+    gsap.set(st, { autoAlpha: 1 });
+    if (!reduce) {
+      gsap.fromTo($('.em-step__img', st), { clipPath: 'inset(100% 0% 0% 0% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.1, ease: 'casa', overwrite: true });
+      gsap.fromTo($('.em-step__img img', st), { scale: 1.15 }, { scale: 1, duration: 1.6, ease: 'expo.out' });
+      gsap.fromTo([$('h3', st), $('p', st)], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06, ease: EASE_OUT, delay: 0.2 });
+    }
+  };
+  ScrollTrigger.create({
+    trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * N, pin: stage, scrub: true,
+    onUpdate: (s) => {
+      const p = s.progress * N;
+      bars.forEach((b, i) => gsap.set(b, { scaleX: Math.max(0, Math.min(1, p - i)) }));
+      show(Math.min(N - 1, Math.floor(p)));
+    },
+  });
+  show(0);
 }
 
 // ---------- Video de la fábrica: corre sólo mientras se ve ----------
@@ -108,8 +185,8 @@ function initVideo() {
   ScrollTrigger.create({ trigger: v, start: 'top bottom', end: 'bottom top',
     onToggle: (s) => { if (s.isActive) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } });
   if (!reduce) {
-    gsap.from('.em-story__video', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-story', start: 'top 75%' } });
-    gsap.from($$('.em-story__text > *'), { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08, ease: EASE_OUT, scrollTrigger: { trigger: '.em-story__text', start: 'top 80%' } });
+    gsap.from('.em-story__video', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-story__grid', start: 'top 75%' } });
+    gsap.from([$('.em-story__label'), ...$$('.em-story__cols p')], { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08, ease: EASE_OUT, scrollTrigger: { trigger: '.em-story__text', start: 'top 80%' } });
     gsap.from('.em-team__img', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-team__img', start: 'top 80%' } });
     gsap.fromTo('.em-team__img img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.em-team__img', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
@@ -220,7 +297,10 @@ function initNav() {
   initSmooth();
   initIntro();
   initTiles();
+  initStats();
   initVideo();
+  initInk();
+  initTimeline();
   initTexts();
   initFooter();
   initNav();

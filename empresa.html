@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css?v=32">
   <link rel="stylesheet" href="css/linea.css?v=12">
-  <link rel="stylesheet" href="css/empresa.css?v=1">
+  <link rel="stylesheet" href="css/empresa.css?v=2">
   <noscript><style>.em-intro{display:none}</style></noscript>
 </head>
 <body class="page-linea page-emp js-wait">
@@ -88,34 +88,65 @@
           <span class="em-tile__cap">Casa Antun Salum</span>
         </a>
       </div>
-      <p class="em-hero__text">Diseñamos y fabricamos aberturas de madera, y acompañamos cada etapa, <em>desde la planificación hasta la instalación final.</em></p>
+      <p class="em-hero__text">Diseñamos y fabricamos aberturas de madera, y acompañamos cada etapa, desde la planificación hasta la instalación final.</p>
     </section>
 
-    <!-- Introducción -->
-    <section class="em-intro-text" data-nav="dark">
-      <p data-lines>Somos una fábrica cordobesa de aberturas de madera. Hace más de cuarenta años que hacemos puertas con el mismo criterio: buena madera, medidas exactas y el compromiso de acompañar cada obra hasta que la última puerta queda colocada.</p>
+    <!-- Los números: aparecen de a uno y cuentan con el scroll -->
+    <section class="em-stats" data-nav="dark">
+      <dl class="stats">
+        <div class="stat"><dd><span class="count" data-to="40">40</span></dd><dt>De fábrica<br>en Córdoba</dt></div>
+        <div class="stat"><dd><span class="count" data-to="139">139</span></dd><dt>Modelos en<br>catálogo</dt></div>
+        <div class="stat"><dd>+<span class="count" data-to="145">145</span></dd><dt>Entregas por mes</dt></div>
+        <div class="stat stat--text"><dd><span class="stat__words">Todo<br>el país</span></dd><dt>Envíos e instalación</dt></div>
+      </dl>
     </section>
 
-    <!-- Historia, junto al video de la fábrica -->
+    <!-- La fábrica hoy, junto al video -->
     <section class="em-story" data-nav="dark">
-      <div class="em-story__video">
-        <video muted playsinline loop preload="none" poster="assets/emp/empresa.jpg"><source src="assets/emp/empresa.mp4" type="video/mp4"></video>
+      <p class="em-story__quote" data-lines>Todo empezó en un banco de carpintero.</p>
+      <div class="em-story__grid">
+        <div class="em-story__video">
+          <video muted playsinline loop preload="none" poster="assets/emp/empresa.jpg"><source src="assets/emp/empresa.mp4" type="video/mp4"></video>
+        </div>
+        <div class="em-story__text">
+          <p class="label em-story__label">La fábrica</p>
+          <p class="em-story__lead" data-ink>Tres generaciones después, seguimos trabajando la madera con el mismo criterio: medir bien, elegir la madera justa y entregar cada puerta terminada en su lugar.</p>
+          <div class="em-story__cols">
+            <p>En la planta conviven el oficio y la tecnología. Las máquinas de última generación cortan con precisión de milímetro y un sistema de seguimiento informatizado acompaña cada pedido desde el plano hasta la entrega.</p>
+            <p>Trabajamos con madera de bosques de reforestación y la planta produce con la energía de 80 paneles solares. Ya son más de 1300 obras en todo el país, de una puerta única a cientos de aberturas para un mismo edificio.</p>
+          </div>
+        </div>
       </div>
-      <div class="em-story__text">
-        <p class="label em-story__label">Nuestra historia</p>
-        <p>Maretich empezó en un banco de carpintero. El abuelo de Edgardo Maretich era carpintero de oficio: trabajaba la madera a mano, medía dos veces antes de cortar y entregaba cada pieza terminada en su lugar. De él viene la forma de trabajar que todavía hoy sostiene a la empresa.</p>
-        <p>En 1978, de la mano de Francisco Maretich, ese oficio se convirtió en empresa. El taller empezó a fabricar aberturas para las casas del barrio y, con los años, para obras cada vez más grandes. Después se sumaron sus hijos, y la carpintería familiar pasó a ser una fábrica.</p>
-        <p>Hoy trabajamos en una planta cubierta de 2400 m², con maquinaria de última generación y un sistema de producción con seguimiento informatizado que asegura medidas precisas y plazos cumplidos. Usamos madera de bosques de reforestación y la planta produce con energía de 80 paneles solares.</p>
-        <p>Son más de 1300 obras en todo el país, desde puertas únicas para una casa hasta cientos de aberturas para un mismo edificio. Tres generaciones después, el criterio es el mismo que el del primer banco de carpintero.</p>
+    </section>
+
+    <!-- La historia en cuatro momentos: la pantalla queda fija y el scroll pasa de uno a otro -->
+    <section class="em-time" data-nav="dark">
+      <div class="em-time__stage">
+        <div class="em-time__side">
+          <h2 class="em-time__title">Cuatro momentos, un mismo oficio.</h2>
+          <ol class="em-time__list">
+            <li><i><b></b></i><span>01</span> El oficio</li>
+            <li><i><b></b></i><span>02</span> El taller</li>
+            <li><i><b></b></i><span>03</span> La fábrica</li>
+            <li><i><b></b></i><span>04</span> Hoy</li>
+          </ol>
+        </div>
+        <div class="em-time__num" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+        <div class="em-time__steps">
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/h1.jpg" alt="El primer taller de la familia Maretich" loading="lazy"></div><h3>El oficio</h3><p>El abuelo de Edgardo Maretich era carpintero. Trabajaba la madera a mano y entregaba cada pieza terminada en su lugar: de ahí viene la forma de trabajar de la empresa.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/h2.jpg" alt="El taller de Maretich en sus comienzos" loading="lazy"></div><h3>1978 · El taller</h3><p>De la mano de Francisco Maretich, ese oficio se convierte en empresa: un taller de carpintería que fabrica aberturas para las casas de la zona.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/h3.jpg" alt="La ampliación de la planta" loading="lazy"></div><h3>La fábrica</h3><p>Se suman sus hijos, la producción crece y llegan las grandes obras: edificios y desarrollos en distintas regiones del país y en países limítrofes.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/h4.jpg" alt="La planta de Maretich hoy" loading="lazy"></div><h3>Hoy</h3><p>Una planta cubierta de 2400 m², producción con seguimiento informatizado, madera de reforestación y energía solar. Tres generaciones trabajando en la misma fábrica.</p></article>
+        </div>
       </div>
     </section>
 
     <!-- Los socios -->
     <section class="em-team" data-nav="dark">
-      <p class="em-team__title" data-lines>Una empresa familiar, con tres generaciones de oficio. <em>Las mismas manos detrás de cada puerta.</em></p>
+      <p class="em-team__title" data-lines>Una empresa familiar, con tres generaciones de oficio. Las mismas manos detrás de cada puerta.</p>
       <figure class="em-team__fig">
         <div class="em-team__img"><img src="assets/emp/socios.jpg" alt="Los socios de Maretich Aberturas" loading="lazy"></div>
-        <figcaption class="em-team__cap">Socios de Maretich Aberturas</figcaption>
+        <figcaption class="em-team__cap"><span>Francisco Maretich</span><span>Gerardo Maretich</span><span>Gustavo Maretich</span><span class="em-team__role">Socios fundadores</span></figcaption>
       </figure>
     </section>
 
@@ -160,6 +191,6 @@
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/CustomEase.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
-  <script src="js/empresa.js?v=1"></script>
+  <script src="js/empresa.js?v=2"></script>
 </body>
 </html>
