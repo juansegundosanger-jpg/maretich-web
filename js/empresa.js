@@ -155,10 +155,10 @@ function initStory() {
     return { left: r.left - sr.left, top: r.top - sr.top, width: r.width, height: r.height, borderRadius: 10 };
   };
   gsap.set(media, chipBox());
-  const words = new SplitText(lead, { type: 'words', wordsClass: 'w' }).words;
+  const chunks = $$('.em-chunk', lead);
   if (reduce) {
     gsap.set(media, { left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0 });
-    gsap.set([lead, panel], { autoAlpha: 1 }); gsap.set(words, { opacity: 1 });
+    gsap.set([lead, panel], { autoAlpha: 1 }); gsap.set(chunks, { opacity: 1 });
     return;
   }
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
@@ -167,9 +167,10 @@ function initStory() {
     .to(head, { scale: 0.9, autoAlpha: 0, duration: 0.8, ease: 'power1.in' }, 0.35)
     .to($('.em-story__shade', sec), { opacity: 1, duration: 0.6 }, 1.0)
     .set(lead, { autoAlpha: 1 }, 1.3)
-    .fromTo(lead, { y: 30 }, { y: 0, duration: 0.5, ease: 'power2.out' }, 1.3)
-    .to(words, { opacity: 1, stagger: 0.05, duration: 0.3 }, 1.35)
-    .addLabel('video', '+=0.3')
+    .fromTo(lead, { y: 30 }, { y: 0, duration: 0.5, ease: 'power2.out' }, 1.3);
+  // la frase, en tres partes: está toda atrás en baja opacidad y cada tramo de scroll enciende una
+  chunks.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.22, ease: 'power2.out' }, 1.45 + i * 0.75));
+  tl.addLabel('video', 1.45 + chunks.length * 0.75 + 0.1)
     // la historia sube y el video queda atrás
     .set(panel, { autoAlpha: 1 }, 'video')
     .fromTo(panel, { yPercent: 100 }, { yPercent: 0, duration: 1, ease: 'power2.inOut' }, 'video')
@@ -243,6 +244,18 @@ function initTimeline() {
 
 // ---------- Video de la fábrica: corre sólo mientras se ve ----------
 function initVideo() {
+  // sobre la foto de los socios, el cursor se convierte en el isologo
+  const img = $('.em-team__img');
+  if (img && window.matchMedia('(hover: hover)').matches) {
+    const cur = document.createElement('div');
+    cur.className = 'em-cursor';
+    document.body.appendChild(cur);
+    fetch('assets/isologo.svg').then((r) => r.text()).then((t) => { cur.innerHTML = t; }).catch(() => {});
+    const xTo = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), yTo = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    img.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+    img.addEventListener('pointerenter', (e) => { gsap.set(cur, { x: e.clientX, y: e.clientY }); gsap.to(cur, { scale: 1, duration: 0.45, ease: 'back.out(2)' }); });
+    img.addEventListener('pointerleave', () => gsap.to(cur, { scale: 0, duration: 0.3, ease: 'power2.in' }));
+  }
   if (reduce) return;
   gsap.from('.em-team__img', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.em-team__img', start: 'top 80%' } });
   gsap.fromTo('.em-team__img img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.em-team__img', start: 'top bottom', end: 'bottom top', scrub: true } });

@@ -36,7 +36,8 @@
 .em-tile--h{--l:70.8vw;--t:50.7vw;--w:14.2vw;--h:20.6vw}
 .em-tile--i{--l:86vw;--t:6.5vw;--w:9.7vw;--h:11.8vw}
 .em-tile--j{--l:21vw;--t:72vw;--w:9vw;--h:7.4vw}
-.em-hero__text{position:absolute;left:34.8vw;top:38.6vw;width:32.2vw;margin:0;font-family:var(--serif);font-size:clamp(20px,2.05vw,30px);line-height:1.12;letter-spacing:-.005em;z-index:2}
+.em-hero__text{position:absolute;left:34.8vw;top:37.4vw;width:33.4vw;margin:0;font-family:var(--serif);font-size:clamp(22px,2.5vw,38px);line-height:1.08;letter-spacing:-.01em;z-index:2;color:rgba(56,38,28,.42)}
+.em-key{color:var(--nogal)}
 
 /* números */
 .em-stats{padding:clamp(80px,10vw,160px) var(--pad);min-height:70vh;display:flex;align-items:center}
@@ -53,7 +54,7 @@
 .em-story__media video{width:100%;height:100%;object-fit:cover}
 .em-story__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,11,0) 40%,rgba(24,16,11,.7) 100%);opacity:0}
 .em-story__lead{position:absolute;z-index:3;left:var(--pad);bottom:clamp(36px,5vw,72px);margin:0;max-width:15em;font-family:var(--serif);font-size:clamp(30px,3.6vw,56px);line-height:1.05;letter-spacing:-.015em;color:var(--gris);visibility:hidden}
-.em-story__lead .w{opacity:.2}
+.em-story__lead .em-chunk{opacity:.22}
 .em-story__panel{position:absolute;inset:0;z-index:4;overflow:hidden;background:var(--gris);display:flex;align-items:center;padding:90px var(--pad) 40px;visibility:hidden}
 .em-cards{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .em-card{position:relative;min-height:min(62vh,520px);display:flex;flex-direction:column;background:var(--nogal);color:var(--gris);border-radius:var(--radius);padding:clamp(20px,2vw,30px)}
@@ -82,7 +83,7 @@
 
 /* socios */
 .em-team{padding:clamp(60px,7vw,110px) var(--pad) clamp(90px,10vw,160px) 25.8vw}
-.em-team__title{width:min(31.3vw,520px);margin:0 0 clamp(28px,3.4vw,50px);font-family:var(--serif);font-size:clamp(20px,2.05vw,30px);line-height:1.12}
+.em-team__title{color:rgba(56,38,28,.42);width:min(34vw,560px);margin:0 0 clamp(28px,3.4vw,50px);font-family:var(--serif);font-size:clamp(22px,2.5vw,38px);line-height:1.08;letter-spacing:-.01em}
 .em-team__fig{display:flex;align-items:flex-end;gap:clamp(20px,4vw,62px);margin:0}
 .em-team__img{width:37.8vw;aspect-ratio:544/550;border-radius:var(--radius);overflow:hidden;flex:none}
 .em-team__img img{width:100%;height:100%;object-fit:cover;object-position:52% 60%}
@@ -124,3 +125,9 @@
   .em-team__img{width:100%}
 }
 [data-ink] .w{opacity:.2}
+
+/* cursor con el isologo sobre la foto de los socios */
+.em-team__img{cursor:none}
+.em-cursor{position:fixed;left:0;top:0;z-index:70;width:46px;height:40px;margin:-20px 0 0 -23px;color:var(--gris);pointer-events:none;transform:scale(0);filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.em-cursor svg{width:100%;height:100%;display:block}
+@media (hover:none){.em-cursor{display:none}.em-team__img{cursor:auto}}

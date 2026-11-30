@@ -117,7 +117,7 @@ body:not(.is-loading) .intro{display:none}
 @media (hover:hover) and (pointer:fine){.obra__cta:hover{background:#5e2232}}
 /* títulos de los 3 tipos de obra: abajo a la izquierda, del margen al medianil; se marca el activo */
 .ob__titles{position:absolute;left:var(--pad);right:calc(100% - 33.8% + 1.6vw);bottom:13.3%;z-index:10;list-style:none;margin:0;padding:0;opacity:0}
-.ob__t{display:flex;align-items:baseline;gap:.4em;font-family:var(--wide);font-size:calc(var(--tf,26px) * .6);line-height:1.15;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;color:rgba(56,38,28,.3);transition:color .6s ease,font-size .7s cubic-bezier(.65,0,.35,1)}
+.ob__t{cursor:pointer;display:flex;align-items:baseline;gap:.4em;font-family:var(--wide);font-size:calc(var(--tf,26px) * .6);line-height:1.15;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;color:rgba(56,38,28,.3);transition:color .6s ease,font-size .7s cubic-bezier(.65,0,.35,1)}
 .ob__n{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:.92em}
 .ob__t.is-on,.ob__titles.is-fit .ob__t{font-size:var(--tf,26px)}
 .ob__titles.is-fit .ob__t{transition:none}

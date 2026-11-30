@@ -24,7 +24,7 @@ async function inlineSvgs() {
 // ---------- Scroll suave ----------
 let smoother = null;
 function initSmooth() {
-  if (!reduce) smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, smoothTouch: 0.1, effects: false });
+  if (!reduce) smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.75, smoothTouch: 0.1, effects: false });
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const t = document.querySelector(a.getAttribute('href'));
     if (!t) return;
@@ -136,7 +136,7 @@ function initDisenamos() {
   // el título se mueve mientras bajás: cada renglón se desliza hacia un lado distinto
   $$('.dis__line', sec).forEach((l, k) => gsap.fromTo(l, { x: () => (k % 2 ? -1 : 1) * window.innerWidth * 0.06 }, {
     x: () => (k % 2 ? 1 : -1) * window.innerWidth * 0.06, ease: 'none',
-    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.35, invalidateOnRefresh: true },
   }));
 
   // las fotos se suceden con un corte seco, sin transición
@@ -233,7 +233,7 @@ function initTunel() {
   // empieza a dibujarse recién cuando la sección llega arriba (queda fija) y termina en unos 3 scrolls
   gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * 0.6, scrub: 0.5, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * 0.6, scrub: 0.3, invalidateOnRefresh: true },
   })
     .to(st, { p: 1, duration: 1, onUpdate: render })
     .to(fillAll, { attr: { opacity: 1 }, duration: 0.06 }, 0.97);
@@ -305,7 +305,7 @@ function initObras() {
     gsap.set(label, { opacity: 0 });
 
     // apertura: atada al scroll (primer 100%)
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: 'top top', end: '+=100%', scrub: 0.8, invalidateOnRefresh: true } })
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: 'top top', end: '+=100%', scrub: 0.4, invalidateOnRefresh: true } })
       .fromTo(imgs[0], { clipPath: ctx.conditions.desktop ? 'inset(24% 32% 24% 32% round 28px)' : 'inset(30% 8% 30% 8% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
       .fromTo(inners[0], { scale: 1.3 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
       .fromTo(stage, { backgroundColor: '#FFFFFF' }, { backgroundColor: '#e6e5e0', duration: 0.4 }, 0.6);
@@ -338,13 +338,24 @@ function initObras() {
     }
     w.seek(label_(current));
 
-    ScrollTrigger.create({
+    const pinST = ScrollTrigger.create({
       trigger: stage, start: 'top top', end: '+=' + F + '%', pin: true, anticipatePin: 1,
       onUpdate: (self) => {
         const p = self.progress * F, a = (p - 100 - 30) / 110;
         const k = a >= 0.6 ? Math.min(d, Math.floor(a - 0.6) + 1) : p >= 90 ? 0 : -1;
-        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }); }
+        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(1.7); }
       },
+    });
+    // los nombres de abajo a la izquierda también llevan a su sección
+    tItems.forEach((b, j) => {
+      b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+      const go = () => {
+        const p = 130 + 110 * (j + 1 - 0.15);
+        const y = pinST.start + (p / F) * (pinST.end - pinST.start);
+        if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+      b.onclick = go;
+      b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
     });
   });
 }
@@ -402,7 +413,7 @@ function initLineas() {
 
     // cada línea se fija en pantalla: al scrollear el título viaja a su lugar, se abre el video y entra el texto;
     // recién al terminar se libera y llega la siguiente (sin superponerse)
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: last ? '+=140%' : '+=240%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: last ? '+=140%' : '+=240%', pin: true, scrub: 0.45, anticipatePin: 1, invalidateOnRefresh: true } })
       .to({}, { duration: 0.15 })
       .to(open, { k: 1, duration: 1, ease: 'casa', onUpdate: clip }, 0.15)
       .to(label, { x: 0, y: 0, scale: 1, duration: 1, ease: 'casa', force3D: false }, 0.15)
