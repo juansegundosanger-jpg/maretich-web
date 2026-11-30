@@ -49,6 +49,59 @@ function initReveal() {
   gsap.from($$('.ct-visit__text > *, .ct-visit__data > div'), { autoAlpha: 0, y: 22, duration: 1, stagger: 0.07, ease: EASE_OUT, scrollTrigger: { trigger: '.ct-visit__text', start: 'top 85%' } });
 }
 
+// ---------- Entrada del listado: igual que la del catálogo ----------
+function initIntro() {
+  const intro = $('.lm-intro');
+  const title = $('.has-intro .lm-hero__title');
+  if (!intro || !title) return;
+  if (reduce) { document.body.classList.remove('js-wait'); return; }
+  // dos capas del mismo texto: blanca sobre la foto y marrón fuera de ella, cortadas justo en el borde de la imagen
+  const txt = title.textContent.trim();
+  title.innerHTML = `<span class="t-base">${txt}</span><span class="t-ghost" aria-hidden="true">${txt}</span>`;
+  const base = $('.t-base', title), ghost = $('.t-ghost', title);
+  const docTop = (el) => el.getBoundingClientRect().top + (smoother ? smoother.scrollTop() : window.scrollY);
+  // la palabra queda quieta a media pantalla, con el tamaño y la posición del título, hasta que llega a su lugar
+  let S = 0;
+  const calc = () => { S = Math.max(0, docTop(title) - (window.innerHeight / 2 - title.offsetHeight / 2) - (gsap.getProperty(title, 'y') || 0)); };
+  const split = () => {
+    const edge = intro.getBoundingClientRect().bottom;
+    const r = title.getBoundingClientRect();
+    const white = Math.max(0, Math.min(r.height, edge - r.top));
+    ghost.style.clipPath = `inset(0 0 ${r.height - white}px 0)`;
+    base.style.clipPath = `inset(${white}px 0 0 0)`;
+  };
+  calc();
+  gsap.set(title, { y: -S });
+  document.body.classList.remove('js-wait');
+  ScrollTrigger.create({
+    start: 0, end: () => S, invalidateOnRefresh: true,
+    onRefreshInit: () => { gsap.set(title, { y: 0 }); calc(); },
+    onRefresh: (st) => { gsap.set(title, { y: Math.min(0, st.scroll() - S) }); split(); },
+    onUpdate: (st) => { gsap.set(title, { y: Math.min(0, st.scroll() - S) }); split(); },
+  });
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: split });
+  split();
+  // la foto se queda atrás: se mueve más lento que la página
+  gsap.fromTo($('img', intro), { yPercent: 0, scale: 1.04 }, { yPercent: 28, scale: 1.1, ease: 'none', scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: true } });
+  // el camino de migas aparece recién cuando la palabra llegó, para que no se crucen
+  gsap.fromTo('.lm-hero__crumb', { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', scrollTrigger: { start: () => S, end: () => S + 90, scrub: true, invalidateOnRefresh: true } });
+  // entrada al cargar, como la del inicio: "Interior" aparece al medio sobre el nogal, se va hacia la izquierda
+  // hasta su lugar y, en el hueco que deja, la foto se abre desde el centro
+  const media = $('.lm-intro__media', intro);
+  const r = title.getBoundingClientRect();
+  const x0 = window.innerWidth / 2 - r.width / 2 - r.left;
+  if (smoother) smoother.paused(true);
+  gsap.set(title, { x: x0 });
+  gsap.set(media, { scale: 0, borderRadius: 2000, opacity: 0 });
+  gsap.set('.nav', { autoAlpha: 0 });
+  gsap.timeline({ onComplete: () => { if (smoother) smoother.paused(false); ScrollTrigger.refresh(); } })
+    .fromTo(title, { autoAlpha: 0, filter: 'blur(4px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out', clearProps: 'filter' }, 0.1)
+    .fromTo(base.parentNode, { yPercent: 30 }, { yPercent: 0, duration: 1.1, ease: 'power3.out' }, 0.1)
+    .to(title, { x: 0, duration: 1.6, ease: 'casa' }, 1.5)
+    .to(media, { scale: 1, borderRadius: 0, opacity: 1, duration: 1.6, ease: 'casa' }, 1.5)
+    .to('.nav', { autoAlpha: 1, duration: 0.9, ease: 'power2.out', clearProps: 'opacity,visibility' }, 2.8);
+}
+
 // ---------- Listado: filtros por tema y entradas de las tarjetas ----------
 function initIndex() {
   const grid = $('.nv-grid');
@@ -68,11 +121,12 @@ function initIndex() {
     } });
   }));
   if (reduce) return;
-  gsap.from($$('.nv-hero__foot > *'), { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08, ease: EASE_OUT, delay: 0.35 });
+  gsap.from($$('.nv-filters li'), { autoAlpha: 0, y: 16, duration: 1, stagger: 0.05, ease: EASE_OUT, scrollTrigger: { trigger: '.nv-filters', start: 'top 92%' } });
   if (feat) {
-    gsap.from($('.nv-feat__img', feat), { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.5, ease: 'casa', delay: 0.4 });
-    gsap.from($('.nv-feat__img img', feat), { scale: 1.2, duration: 2, ease: 'expo.out', delay: 0.4 });
-    gsap.from($$('.nv-feat__text > *', feat), { autoAlpha: 0, y: 26, duration: 1.1, stagger: 0.08, ease: EASE_OUT, delay: 0.6 });
+    const st = { trigger: feat, start: 'top 80%' };
+    gsap.from($('.nv-feat__img', feat), { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.5, ease: 'casa', scrollTrigger: st });
+    gsap.from($('.nv-feat__img img', feat), { scale: 1.2, duration: 2, ease: 'expo.out', scrollTrigger: st });
+    gsap.from($$('.nv-feat__text > *', feat), { autoAlpha: 0, y: 26, duration: 1.1, stagger: 0.08, ease: EASE_OUT, delay: 0.2, scrollTrigger: st });
   }
   revealCards(cards);
 }
@@ -237,6 +291,7 @@ function initNav() {
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (_) {}
   initSmooth();
   initReveal();
+  initIntro();
   initIndex();
   initPost();
   initTexts();

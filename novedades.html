@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css?v=32">
   <link rel="stylesheet" href="css/linea.css?v=12">
-  <link rel="stylesheet" href="css/paginas.css?v=1">
+  <link rel="stylesheet" href="css/paginas.css?v=2">
 </head>
-<body class="page-linea page-nov">
+<body class="page-linea page-nov has-intro js-wait">
 
   <!-- Navegación -->
   <header class="nav" data-theme="dark">
@@ -39,22 +39,24 @@
   <div id="smooth-wrapper">
   <div id="smooth-content">
   <main>
+    <!-- Entrada: "Novedades" al medio, se corre y abre la foto; con el scroll la palabra baja a su lugar -->
+    <section class="lm-intro" data-nav="light" aria-hidden="true">
+      <div class="lm-intro__media"><img src="assets/nov/DSC01806.jpg" alt=""></div>
+    </section>
+
     <section class="nv-hero" data-nav="dark">
-      <p class="label nv-hero__crumb"><a href="index.html">Inicio</a> · Novedades</p>
-      <h1 class="nv-hero__title" data-lines>Novedades</h1>
-      <div class="nv-hero__foot">
-        <p class="nv-hero__lead">Notas sobre aberturas, obra y diseño, escritas desde la fábrica.</p>
-        <div class="nv-filters" role="group" aria-label="Filtrar por tema"><button type="button" aria-pressed="true" data-f="Todas">Todas</button><button type="button" aria-pressed="false" data-f="Diseño">Diseño</button><button type="button" aria-pressed="false" data-f="Obra">Obra</button><button type="button" aria-pressed="false" data-f="Empresa">Empresa</button><button type="button" aria-pressed="false" data-f="Técnica">Técnica</button><button type="button" aria-pressed="false" data-f="Sustentabilidad">Sustentabilidad</button></div>
-      </div>
+      <p class="label nv-hero__crumb lm-hero__crumb"><a href="index.html">Inicio</a> · Novedades</p>
+      <h1 class="nv-hero__title lm-hero__title">Novedades</h1>
+      <ul class="nv-filters" aria-label="Filtrar por tema"><li><button type="button" aria-pressed="true" data-f="Todas">Todas<sup>10</sup></button></li><li><button type="button" aria-pressed="false" data-f="Diseño">Diseño<sup>3</sup></button></li><li><button type="button" aria-pressed="false" data-f="Obra">Obra<sup>2</sup></button></li><li><button type="button" aria-pressed="false" data-f="Empresa">Empresa<sup>1</sup></button></li><li><button type="button" aria-pressed="false" data-f="Técnica">Técnica<sup>3</sup></button></li><li><button type="button" aria-pressed="false" data-f="Sustentabilidad">Sustentabilidad<sup>1</sup></button></li></ul>
     </section>
 
     <section class="nv-feat" data-nav="dark" data-tag="Diseño">
       <a class="nv-feat__img" href="nota-tendencias-2026.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/puertas-en-altura-1.jpg" alt=""></a>
       <div class="nv-feat__text">
-        <p class="nv-meta"><span class="nv-tag">Diseño</span><span>15 de agosto de 2026</span><span>1 min de lectura</span></p>
+        <p class="nv-meta"><span class="nv-tag">Diseño</span><span>15 de agosto de 2026</span></p>
         <h2 class="nv-feat__title"><a href="nota-tendencias-2026.html">Tendencias en aberturas 2026: diseño, integración y materiales protagonistas</a></h2>
         <p class="nv-feat__ex">Las aberturas dejaron de ser solo un elemento funcional para convertirse en protagonistas del diseño arquitectónico. En 2026 las tendencias apuntan a espacios más integrados, materiales nobles y detalles minimalistas que aporten…</p>
-        <a class="nv-more" href="nota-tendencias-2026.html">Leer nota <i></i></a>
+        <a class="nv-more" href="nota-tendencias-2026.html">Leer nota</a>
       </div>
     </section>
 
@@ -64,63 +66,63 @@
           <p class="nv-meta"><span class="nv-tag">Obra</span><span>8 de agosto de 2026</span></p>
           <h3 class="nv-card__title"><a href="nota-error-comun-al-construir.html">El error más común al construir: dejar las aberturas para el final</a></h3>
           <p class="nv-card__ex">Uno de los errores más frecuentes en una obra es definir las aberturas demasiado tarde. Las puertas y sistemas de apertura no deberían elegirse únicamente al final del proyecto, sino contemplarse desde el inicio junto con el…</p>
-          <a class="nv-more" href="nota-error-comun-al-construir.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-error-comun-al-construir.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Empresa">
           <a class="nv-card__img" href="nota-igglobal.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/igglobal-destacada.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Empresa</span><span>8 de agosto de 2026</span></p>
           <h3 class="nv-card__title"><a href="nota-igglobal.html">Seguimos creciendo: incorporamos nuevas herramientas de gestión en Maretich</a></h3>
           <p class="nv-card__ex">En Maretich creemos que crecer no significa solamente fabricar más, sino trabajar mejor en cada etapa del proceso. Por eso incorporamos nuevas herramientas tecnológicas y sistemas de gestión que nos permiten integrar todas las…</p>
-          <a class="nv-more" href="nota-igglobal.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-igglobal.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Obra">
           <a class="nv-card__img" href="nota-relevamientos-en-obra.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC08771.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Obra</span><span>4 de noviembre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-relevamientos-en-obra.html">Relevamientos en obra: clave para evitar problemas futuros</a></h3>
           <p class="nv-card__ex">Una abertura puede estar perfectamente fabricada, pero si el vano no está en condiciones o las medidas no son precisas, la instalación se complica. Por eso, el relevamiento en obra es un paso fundamental: asegura que cada…</p>
-          <a class="nv-more" href="nota-relevamientos-en-obra.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-relevamientos-en-obra.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Técnica">
           <a class="nv-card__img" href="nota-madera-y-aluminio.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC04627.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Técnica</span><span>4 de noviembre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-madera-y-aluminio.html">La combinación inteligente: madera + aluminio en obra</a></h3>
           <p class="nv-card__ex">La arquitectura actual no se trata de elegir un único material, sino de combinarlos inteligentemente. Al proyectar con ventanas en aluminio y puertas interiores y de ingreso en madera, se obtiene lo mejor de ambos mundos: la resistencia del aluminio y la calidez de la madera. En Maretich, acompañamos a arquitectos y clientes en este camino, ofreciendo soluciones que se adaptan a cada obra y logran un resultado donde la técnica y la estética se potencian mutuamente.</p>
-          <a class="nv-more" href="nota-madera-y-aluminio.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-madera-y-aluminio.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Técnica">
           <a class="nv-card__img" href="nota-clasificacion-de-aberturas.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC08261.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Técnica</span><span>4 de noviembre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-clasificacion-de-aberturas.html">Clasificación de aberturas: elegí la indicada para tu proyecto</a></h3>
           <p class="nv-card__ex">La elección de una abertura no es un detalle menor: es una decisión que combina funcionalidad, estética y durabilidad. En Maretich trabajamos con el estándar más alto: puertas placas y macizas de maderas nobles, para que arquitectos y clientes puedan confiar en que cada abertura será parte integral del proyecto y no un accesorio más.</p>
-          <a class="nv-more" href="nota-clasificacion-de-aberturas.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-clasificacion-de-aberturas.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Diseño">
           <a class="nv-card__img" href="nota-disenar-con-madera.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC03893.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Diseño</span><span>8 de octubre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-disenar-con-madera.html">Diseñar con madera: inspiración y criterios para arquitectos</a></h3>
           <p class="nv-card__ex">En Maretich trabajamos con arquitectos y clientes para materializar esas ideas que surgen en la etapa de diseño. Disponemos de una amplia variedad de maderas, chapas, colores, vetas, herrajes, accesorios y terminaciones que permiten personalizar cada abertura.</p>
-          <a class="nv-more" href="nota-disenar-con-madera.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-disenar-con-madera.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Diseño">
           <a class="nv-card__img" href="nota-proyectos-unicos.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC03551-Mejorado-NR.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Diseño</span><span>7 de octubre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-proyectos-unicos.html">Proyectos únicos: aberturas de madera que transforman casas</a></h3>
           <p class="nv-card__ex">La diferencia está en los detalles. Y en Maretich, cada abertura es diseñada y fabricada para ser única, funcional y hecha a tu medida. Porque más que abrir espacios, abrimos historias.</p>
-          <a class="nv-more" href="nota-proyectos-unicos.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-proyectos-unicos.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Sustentabilidad">
           <a class="nv-card__img" href="nota-eficiencia-energetica.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC02318.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Sustentabilidad</span><span>7 de octubre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-eficiencia-energetica.html">Las aberturas de madera ayudan a mejorar la eficiencia energética en tu hogar</a></h3>
           <p class="nv-card__ex">La madera no solo es un material noble y cálido, sino también una de las opciones más eficientes, sustentables y responsables para la construcción actual. En Maretich lo sabemos: nuestras aberturas no solo abren espacios, también construyen futuro.</p>
-          <a class="nv-more" href="nota-eficiencia-energetica.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-eficiencia-energetica.html">Leer nota</a>
         </article>
         <article class="nv-card" data-tag="Técnica">
           <a class="nv-card__img" href="nota-por-que-madera.html" tabindex="-1" aria-hidden="true"><img src="assets/nov/DSC01806.jpg" alt="" loading="lazy"></a>
           <p class="nv-meta"><span class="nv-tag">Técnica</span><span>1 de octubre de 2025</span></p>
           <h3 class="nv-card__title"><a href="nota-por-que-madera.html">Aberturas de madera: ¿Por qué son la mejor elección para tu hogar?</a></h3>
           <p class="nv-card__ex">Elegir madera es elegir personalidad, durabilidad y diseño. En Maretich lo sabemos: por eso nuestras aberturas no solo abren espacios, también abren historias.</p>
-          <a class="nv-more" href="nota-por-que-madera.html">Leer nota <i></i></a>
+          <a class="nv-more" href="nota-por-que-madera.html">Leer nota</a>
         </article>
     </section>
   </main>
@@ -160,6 +162,6 @@
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/CustomEase.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
-  <script src="js/paginas.js?v=1"></script>
+  <script src="js/paginas.js?v=2"></script>
 </body>
 </html>
