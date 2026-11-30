@@ -1,4 +1,4 @@
-// Maretich · Contacto — GSAP + ScrollTrigger + ScrollSmoother + SplitText
+// Maretich · Contacto y Novedades — GSAP + ScrollTrigger + ScrollSmoother + SplitText
 (function () {
 const { gsap, ScrollTrigger, ScrollSmoother, SplitText, CustomEase } = window;
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase);
@@ -42,11 +42,95 @@ function initSmooth() {
 
 // ---------- Entradas simples: las filas y los bloques aparecen al llegar ----------
 function initReveal() {
-  if (reduce) return;
+  if (reduce || !$('.ct-hero')) return;
   gsap.from($$('.ct-hero__foot > *'), { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08, ease: EASE_OUT, delay: 0.35 });
   $$('.ct-row').forEach((r) => gsap.from(r, { autoAlpha: 0, y: 26, duration: 1, ease: EASE_OUT, scrollTrigger: { trigger: r, start: 'top 92%' } }));
   gsap.from('.ct-visit__img', { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.4, ease: 'casa', scrollTrigger: { trigger: '.ct-visit', start: 'top 80%' } });
   gsap.from($$('.ct-visit__text > *, .ct-visit__data > div'), { autoAlpha: 0, y: 22, duration: 1, stagger: 0.07, ease: EASE_OUT, scrollTrigger: { trigger: '.ct-visit__text', start: 'top 85%' } });
+}
+
+// ---------- Listado: filtros por tema y entradas de las tarjetas ----------
+function initIndex() {
+  const grid = $('.nv-grid');
+  if (!grid || !$('.nv-filters')) return;
+  const cards = $$('.nv-card', grid);
+  const feat = $('.nv-feat');
+  $$('.nv-filters button').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    $$('.nv-filters button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const show = cards.filter((c) => f === 'Todas' || c.dataset.tag === f);
+    gsap.to(grid, { autoAlpha: 0, y: 14, duration: 0.3, ease: 'power2.in', onComplete: () => {
+      cards.forEach((c) => c.classList.toggle('is-hidden', !show.includes(c)));
+      if (feat) feat.style.display = f === 'Todas' || feat.dataset.tag === f ? '' : 'none';
+      ScrollTrigger.refresh();
+      gsap.to(grid, { autoAlpha: 1, y: 0, duration: 0.6, ease: EASE_OUT });
+      if (!reduce) gsap.fromTo(show, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06, ease: EASE_OUT });
+    } });
+  }));
+  if (reduce) return;
+  gsap.from($$('.nv-hero__foot > *'), { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08, ease: EASE_OUT, delay: 0.35 });
+  if (feat) {
+    gsap.from($('.nv-feat__img', feat), { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.5, ease: 'casa', delay: 0.4 });
+    gsap.from($('.nv-feat__img img', feat), { scale: 1.2, duration: 2, ease: 'expo.out', delay: 0.4 });
+    gsap.from($$('.nv-feat__text > *', feat), { autoAlpha: 0, y: 26, duration: 1.1, stagger: 0.08, ease: EASE_OUT, delay: 0.6 });
+  }
+  revealCards(cards);
+}
+function revealCards(cards) {
+  if (reduce) return;
+  cards.forEach((c, i) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 88%' } });
+    tl.from($('.nv-card__img', c), { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.3, ease: 'casa', delay: (i % 3) * 0.08 })
+      .from($('.nv-card__img img', c), { scale: 1.18, duration: 1.8, ease: 'expo.out' }, '<')
+      .from($$(':scope > :not(.nv-card__img)', c), { autoAlpha: 0, y: 20, duration: 0.9, stagger: 0.06, ease: EASE_OUT }, '<0.3');
+  });
+}
+
+// ---------- Nota: barra de lectura, foto principal con parallax, galerías que se arrastran ----------
+function initPost() {
+  const art = $('.nv-art');
+  if (!art) return;
+  const bar = document.createElement('div');
+  bar.className = 'nv-progress'; bar.innerHTML = '<i></i>';
+  document.body.appendChild(bar);
+  ScrollTrigger.create({ trigger: $('.nv-text'), start: 'top 70%', end: 'bottom 70%', onUpdate: (s) => gsap.set($('i', bar), { scaleX: s.progress }) });
+  // copiar enlace
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const t = b.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(() => { b.textContent = 'Enlace copiado'; setTimeout(() => (b.textContent = t), 1800); }).catch(() => {});
+  }));
+  // galerías horizontales: se arrastran (y en celular, con el dedo)
+  $$('.nv-row').forEach((row) => {
+    const track = $('.nv-row__track', row);
+    let x = 0, start = 0, sx = 0, drag = false, moved = 0;
+    const max = () => Math.min(0, row.clientWidth - track.scrollWidth);
+    const set = (v, anim) => { x = Math.max(max(), Math.min(0, v)); gsap.to(track, { x, duration: anim ? 0.9 : 0.35, ease: 'power3.out', overwrite: true }); };
+    row.addEventListener('pointerdown', (e) => { drag = true; moved = 0; start = e.clientX; sx = x; row.classList.add('is-drag'); row.setPointerCapture(e.pointerId); });
+    row.addEventListener('pointermove', (e) => { if (!drag) return; moved = e.clientX - start; set(sx + moved * 1.1); });
+    const end = () => { if (!drag) return; drag = false; row.classList.remove('is-drag'); set(x + moved * 0.35, true); };
+    row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+    row.style.touchAction = 'pan-y';
+    if (!reduce) gsap.from($$('img', track), { autoAlpha: 0, x: 80, duration: 1.2, stagger: 0.06, ease: EASE_OUT, scrollTrigger: { trigger: row, start: 'top 85%' } });
+  });
+  if (reduce) return;
+  gsap.from($$('.nv-art__head > :not(.nv-art__title)'), { autoAlpha: 0, y: 20, duration: 1, stagger: 0.07, ease: EASE_OUT, delay: 0.2 });
+  const hero = $('.nv-art__hero');
+  gsap.from(hero, { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.6, ease: 'casa', delay: 0.45 });
+  gsap.fromTo($('img', hero), { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from($$('.nv-aside__block'), { autoAlpha: 0, y: 18, duration: 1, stagger: 0.08, ease: EASE_OUT, scrollTrigger: { trigger: '.nv-body', start: 'top 80%' } });
+  // el texto entra por bloques a medida que se lee
+  $$('.nv-text > :not(.nv-row)').forEach((el) => {
+    const media = el.matches('.nv-fig, .nv-duo');
+    gsap.from(media ? $$('img', el) : el, media
+      ? { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.3, stagger: 0.1, ease: 'casa', scrollTrigger: { trigger: el, start: 'top 88%' } }
+      : { autoAlpha: 0, y: 22, duration: 0.9, ease: EASE_OUT, scrollTrigger: { trigger: el, start: 'top 92%' } });
+  });
+  $$('.nv-quote').forEach((q) => {
+    const sp = new SplitText(q, { type: 'words', wordsClass: 'w' });
+    gsap.fromTo(sp.words, { opacity: 0.18 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: q, start: 'top 80%', end: 'bottom 50%', scrub: true } });
+  });
+  gsap.from($$('.nv-cta > *'), { autoAlpha: 0, y: 24, duration: 1, stagger: 0.08, ease: EASE_OUT, scrollTrigger: { trigger: '.nv-cta', start: 'top 85%' } });
+  revealCards($$('.nv-rel .nv-card'));
 }
 
 // ---------- Textos y footer (iguales a la home) ----------
@@ -153,6 +237,8 @@ function initNav() {
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (_) {}
   initSmooth();
   initReveal();
+  initIndex();
+  initPost();
   initTexts();
   initFooter();
   initNav();
