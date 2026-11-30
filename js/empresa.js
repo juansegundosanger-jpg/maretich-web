@@ -169,7 +169,7 @@ function initStory() {
     .set(lead, { autoAlpha: 1 }, 1.3)
     .fromTo(lead, { y: 30 }, { y: 0, duration: 0.5, ease: 'power2.out' }, 1.3);
   // la frase, en tres partes: está toda atrás en baja opacidad y cada tramo de scroll enciende una
-  chunks.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.22, ease: 'power2.out' }, 1.45 + i * 0.75));
+  chunks.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.22, ease: 'power2.out' }, 1.45 + i * 0.75).addLabel('k' + i, 1.45 + i * 0.75 + 0.3));
   tl.addLabel('video', 1.45 + chunks.length * 0.75 + 0.1)
     // la historia sube y el video queda atrás
     .set(panel, { autoAlpha: 1 }, 'video')
@@ -179,7 +179,8 @@ function initStory() {
     const at = i === 0 ? 'video+=0.7' : '>';
     tl.fromTo(c, mob ? { y: () => window.innerHeight } : { autoAlpha: 0, y: 70 }, mob ? { y: 0, duration: 0.8, ease: 'power3.out' } : { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, at)
       .fromTo([$('.em-card__t', c), $('.em-card__x', c)], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, '<0.25')
-      .addLabel('c' + i, '+=0.2');
+      .addLabel('c' + i)
+      .to({}, { duration: 0.6 }); // pausa: la siguiente tarjeta recién empieza en el próximo tramo de scroll
   });
   tl.to({}, { duration: 0.3 });
   const per = () => window.innerHeight * 0.55;
@@ -187,6 +188,7 @@ function initStory() {
     trigger: sec, start: 'top top', end: () => '+=' + tl.duration() * per(), pin: stage, scrub: 0.5, animation: tl,
     invalidateOnRefresh: true, anticipatePin: 1,
     onUpdate: play,
+    snap: { snapTo: 'labelsDirectional', duration: { min: 0.35, max: 0.8 }, delay: 0.08, ease: 'power2.inOut' },
   });
   ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
     onToggle: (st) => { if (st.isActive) play(); else v.pause(); } });

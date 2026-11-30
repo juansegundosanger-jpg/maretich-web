@@ -93,8 +93,7 @@
 .nv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,5.4vw,86px) clamp(18px,2.2vw,34px);padding:clamp(20px,2vw,30px) var(--pad) clamp(100px,10vw,160px)}
 .nv-card{display:flex;flex-direction:column;transition:opacity .5s ease,filter .5s ease,transform .7s var(--ease-out);transform-origin:50% 30%}
 @media (hover:hover){
-  .nv-grid:has(.nv-card:hover) .nv-card:not(:hover){opacity:.32;filter:grayscale(.85) blur(1px)}
-  .nv-grid .nv-card:hover{transform:scale(1.025)}
+  .nv-grid .nv-card:hover{transform:scale(1.035);z-index:2}
 }
 .nv-card.is-hidden{display:none}
 .nv-card__img{display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;margin-bottom:clamp(16px,1.6vw,22px)}

@@ -338,23 +338,64 @@ function initObras() {
     }
     w.seek(label_(current));
 
+    const stepAt = (e) => (e < 0 ? 0.003 * F : e === 0 ? 150 : 130 + 110 * (e + 0.1)) / F;
     const pinST = ScrollTrigger.create({
       trigger: stage, start: 'top top', end: '+=' + F + '%', pin: true, anticipatePin: 1,
       onUpdate: (self) => {
         const p = self.progress * F, a = (p - 100 - 30) / 110;
         const k = a >= 0.6 ? Math.min(d, Math.floor(a - 0.6) + 1) : p >= 90 ? 0 : -1;
-        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(1.7); }
+        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(2.4); }
       },
     });
+    // como en Proyectos: dentro de los tipos de obra, cada gesto de rueda o de dedo pasa al siguiente o al anterior;
+    // antes del primero y después del último, el scroll vuelve a ser normal
+    const yAt = (e) => pinST.start + stepAt(e) * (pinST.end - pinST.start);
+    let busy = false, lastWheel = 0, swiped = false, obs = null;
+    const goStep = (e) => {
+      busy = true;
+      if (smoother) smoother.scrollTo(yAt(e), true); else window.scrollTo({ top: yAt(e), behavior: 'smooth' });
+      gsap.delayedCall(0.9, () => (busy = false));
+    };
+    const stepNow = () => { const pr = pinST.progress; let best = -1; for (let e = 0; e <= d; e++) if (Math.abs(pr - stepAt(e)) < Math.abs(pr - stepAt(best))) best = e; return best; };
+    const move = (dir) => {
+      if (busy) return;
+      const nx = stepNow() + dir;
+      if (nx < -1 || nx > d) {
+        obs.disable(); busy = true; gsap.delayedCall(0.8, () => (busy = false));
+        const y = nx < -1 ? pinST.start - window.innerHeight * 0.5 : pinST.end + window.innerHeight * 0.5;
+        if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
+        return;
+      }
+      goStep(nx);
+    };
+    obs = ScrollTrigger.observe({
+      target: window, type: 'wheel,touch', tolerance: 8, preventDefault: true,
+      onPress: () => { swiped = false; },
+      onChangeY: (self) => {
+        if (!self.event.type.startsWith('wheel')) { if (swiped || Math.abs(self.deltaY) < 8) return; swiped = true; move(self.deltaY < 0 ? 1 : -1); return; }
+        const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+        if (gap < 200 || Math.abs(self.deltaY) < 1) return;
+        move(self.deltaY > 0 ? 1 : -1);
+      },
+    });
+    obs.disable();
+    ScrollTrigger.create({ trigger: stage, start: () => yAt(-1) - 2, end: () => yAt(d) + 2,
+      onToggle: (self) => {
+        if (self.isActive && !obs.isEnabled && !busy) {
+          lastWheel = performance.now();
+          const e = self.direction > 0 ? -1 : d;
+          if (Math.abs(window.scrollY - yAt(e)) > 4) goStep(e);
+          obs.enable();
+        } else if (!self.isActive) obs.disable();
+      } });
     // los nombres de abajo a la izquierda también llevan a su sección
     tItems.forEach((b, j) => {
       b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
       const go = () => {
-        const p = 130 + 110 * (j + 1 - 0.15);
-        const y = pinST.start + (p / F) * (pinST.end - pinST.start);
+        const y = pinST.start + stepAt(j + 1) * (pinST.end - pinST.start);
         if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
       };
-      b.onclick = go;
+      b.onclick = () => { if (obs && !obs.isEnabled) { lastWheel = performance.now(); obs.enable(); } go(); };
       b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
     });
   });
