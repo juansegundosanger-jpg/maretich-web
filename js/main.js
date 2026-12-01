@@ -369,17 +369,17 @@ function initObras() {
     };
     const goStep = (e) => {
       busy = true;
-      glide(yAt(e), e < 1 ? 1.3 : 1, e);
+      glide(yAt(e), e < 1 ? 1.6 : 1, e < 1 ? undefined : e);
       gsap.delayedCall(e < 1 ? 1.1 : 0.85, () => (busy = false));
     };
-    const stepNow = () => { const pr = pinST.progress; let best = -1; for (let e = 0; e <= d; e++) if (Math.abs(pr - stepAt(e)) < Math.abs(pr - stepAt(best))) best = e; return best; };
+    const stepNow = () => { const pr = pinST.progress; let best = 0; for (let e = 1; e <= d; e++) if (Math.abs(pr - stepAt(e)) < Math.abs(pr - stepAt(best))) best = e; return best; };
     const move = (dir) => {
       if (busy) return;
       const nx = stepNow() + dir;
-      if (nx < -1 || nx > d) {
+      if (nx < 0 || nx > d) {
         obs.disable(); busy = true; gsap.delayedCall(0.9, () => (busy = false));
         // al salir, un tramo corto y suave: la sección siguiente entra a su ritmo, con el scroll normal
-        glide(nx < -1 ? pinST.start - window.innerHeight * 0.3 : pinST.end + window.innerHeight * 0.18, 1);
+        glide(nx < 0 ? pinST.start - window.innerHeight * 0.3 : pinST.end + window.innerHeight * 0.18, 1);
         return;
       }
       goStep(nx);
@@ -399,7 +399,7 @@ function initObras() {
       onToggle: (self) => {
         if (self.isActive && !obs.isEnabled && !busy) {
           lastWheel = performance.now();
-          const e = self.direction > 0 ? -1 : d;
+          const e = self.direction > 0 ? 0 : d;
           if (Math.abs(window.scrollY - yAt(e)) > 4) goStep(e);
           obs.enable();
         } else if (!self.isActive) obs.disable();
