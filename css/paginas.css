@@ -207,7 +207,8 @@
 .pjx__names a{display:block;transition:opacity .3s;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.78vw,40px);line-height:.8;padding:.1em 0 .14em;color:var(--gris);transform:translateY(-50%)}
 
 /* texto de la obra, a la derecha del recuadro */
-.pjx__texts{position:absolute;z-index:3;right:var(--pad);top:0;bottom:0;width:min(30vw,440px);display:grid;align-items:center}
+.pjx__texts{position:absolute;z-index:3;right:var(--pad);top:0;bottom:0;width:min(30vw,440px);display:grid;align-content:center;align-items:center;row-gap:clamp(26px,3vw,44px)}
+.pjx__texts .pjx__nav{grid-area:2/1;position:static}
 /* todas las obras apiladas en la misma celda: cada texto queda centrado en alto, sea cual sea su largo */
 .pjx__text{grid-area:1/1;visibility:hidden}
 .pjx__text.is-on{visibility:visible}
@@ -222,8 +223,8 @@
 
 .pjx__h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* flechas para pasar las fotos a mano */
-.pjx__nav{position:absolute;right:var(--pad);bottom:clamp(26px,3vw,44px);z-index:4;display:flex;align-items:center;gap:12px;transition:opacity .4s}
-.pjx__count{min-width:4.2em;margin-right:6px;text-align:right;font-family:var(--wide);font-size:12px;letter-spacing:.06em;color:var(--gris)}
+.pjx__nav{display:flex;align-items:center;gap:12px;transition:opacity .4s}
+.pjx__count{min-width:4.2em;margin-right:6px;font-family:var(--wide);font-size:12px;letter-spacing:.06em;color:var(--gris)}
 .pjx__count b{font-weight:500}
 .pjx__nav.is-off{opacity:0;pointer-events:none}
 .pjx__arrow{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:0;background:var(--gris);color:var(--nogal);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transform:scale(1);cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
@@ -233,10 +234,10 @@
 @media (max-width:900px){
   .pjx__names{top:30%;width:auto;right:var(--pad)}
   .pjx__names a{font-size:26px}
-  .pjx__texts{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:92px;align-items:end}
+  .pjx__texts{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:28px;align-items:end;row-gap:18px}
   .pjx__n{margin-bottom:10px}
   .pjx__txt{font-size:13px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-  .pjx__nav{left:var(--pad);right:auto;bottom:28px}
+
   .pjx__arrow{width:48px;height:48px}
 }
 

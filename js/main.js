@@ -339,12 +339,19 @@ function initObras() {
     w.seek(label_(current));
 
     const stepAt = (e) => (e < 0 ? 0.003 * F : e === 0 ? 150 : 130 + 110 * (e + 0.1)) / F;
+    // el cambio de tipo de obra arranca en el mismo momento del gesto; el scroll suave lo acompaña detrás
+    let gliding = false, glideTok = 0;
+    const setStep = (k) => {
+      if (k === current) return;
+      current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1));
+      if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(1.25);
+    };
     const pinST = ScrollTrigger.create({
       trigger: stage, start: 'top top', end: '+=' + F + '%', pin: true, anticipatePin: 1,
       onUpdate: (self) => {
         const p = self.progress * F, a = (p - 100 - 30) / 110;
         const k = a >= 0.6 ? Math.min(d, Math.floor(a - 0.6) + 1) : p >= 90 ? 0 : -1;
-        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(1.25); }
+        if (!gliding) setStep(k);
       },
     });
     // como en Proyectos: dentro de los tipos de obra, cada gesto de rueda o de dedo pasa al siguiente o al anterior;
@@ -352,15 +359,18 @@ function initObras() {
     const yAt = (e) => pinST.start + stepAt(e) * (pinST.end - pinST.start);
     let busy = false, lastWheel = 0, swiped = false, obs = null;
     // el paso entre tipos de obra es un recorrido suave y parejo (no un salto): las animaciones lo siguen a su ritmo
-    const glide = (y, dur) => {
+    const glide = (y, dur, step) => {
       const o = { y: smoother ? smoother.scrollTop() : window.scrollY };
+      const tok = ++glideTok;
+      if (step !== undefined) { gliding = true; setStep(step); }
       return gsap.to(o, { y, duration: dur, ease: 'power2.inOut', overwrite: true,
-        onUpdate: () => (smoother ? smoother.scrollTop(o.y) : window.scrollTo(0, o.y)) });
+        onUpdate: () => (smoother ? smoother.scrollTop(o.y) : window.scrollTo(0, o.y)),
+        onComplete: () => gsap.delayedCall(smoother ? 0.6 : 0, () => { if (tok === glideTok) gliding = false; }) });
     };
     const goStep = (e) => {
       busy = true;
-      glide(yAt(e), e < 1 ? 1.5 : 1.25);
-      gsap.delayedCall(e < 1 ? 1.4 : 1.15, () => (busy = false));
+      glide(yAt(e), e < 1 ? 1.3 : 1, e);
+      gsap.delayedCall(e < 1 ? 1.1 : 0.85, () => (busy = false));
     };
     const stepNow = () => { const pr = pinST.progress; let best = -1; for (let e = 0; e <= d; e++) if (Math.abs(pr - stepAt(e)) < Math.abs(pr - stepAt(best))) best = e; return best; };
     const move = (dir) => {
@@ -399,7 +409,7 @@ function initObras() {
       b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
       const go = () => {
         const y = pinST.start + stepAt(j + 1) * (pinST.end - pinST.start);
-        glide(y, 1.3);
+        glide(y, 1.1, j + 1);
       };
       b.onclick = () => { if (obs && !obs.isEnabled) { lastWheel = performance.now(); obs.enable(); } go(); };
       b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
