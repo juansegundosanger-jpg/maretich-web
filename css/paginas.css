@@ -262,12 +262,12 @@
 .em-tile{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);display:block;will-change:transform}
 .em-tile__in{position:absolute;inset:0;overflow:hidden;border-radius:var(--radius);transition:transform .7s var(--ease-out),opacity .5s ease}
 .em-tile__in img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease-out)}
-.em-tile__cap{position:absolute;left:0;top:calc(100% + 10px);font-family:var(--wide);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .6s var(--ease-out)}
+.em-tile__cap{position:absolute;left:0;top:calc(100% + 14px);font-family:var(--wide);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .6s var(--ease-out)}
 @media (hover:hover){
   .em-tile:hover{z-index:5}
   .em-tile:hover .em-tile__in{transform:scale(1.06)}
   .em-tile:hover .em-tile__in img{transform:scale(1.08)}
-  .em-tile:hover .em-tile__cap{opacity:1;transform:none}
+  .em-tile:hover .em-tile__cap{opacity:1;transform:translateY(calc(var(--h) * .03))} /* baja lo que crece la foto: mantiene el mismo aire */
 }
 .em-tile--a{--l:8.6vw;--t:18.9vw;--w:14.2vw;--h:20.1vw}
 .em-tile--b{--l:34.8vw;--t:12.8vw;--w:13.75vw;--h:20.6vw}

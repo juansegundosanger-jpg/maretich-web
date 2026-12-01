@@ -362,7 +362,7 @@ function initObras() {
     const glide = (y, dur, step) => {
       const o = { y: smoother ? smoother.scrollTop() : window.scrollY };
       const tok = ++glideTok;
-      if (step !== undefined) { gliding = true; setStep(step); }
+      if (step !== undefined) { gliding = true; setStep(step); } else gliding = false; // sin paso fijo, la animación sigue al scroll
       return gsap.to(o, { y, duration: dur, ease: 'power2.inOut', overwrite: true,
         onUpdate: () => (smoother ? smoother.scrollTop(o.y) : window.scrollTo(0, o.y)),
         onComplete: () => gsap.delayedCall(smoother ? 0.6 : 0, () => { if (tok === glideTok) gliding = false; }) });
