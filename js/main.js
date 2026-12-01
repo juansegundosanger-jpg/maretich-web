@@ -344,26 +344,32 @@ function initObras() {
       onUpdate: (self) => {
         const p = self.progress * F, a = (p - 100 - 30) / 110;
         const k = a >= 0.6 ? Math.min(d, Math.floor(a - 0.6) + 1) : p >= 90 ? 0 : -1;
-        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(2.4); }
+        if (k !== current) { current = k; tItems.forEach((b, j) => b.classList.toggle('is-on', j === k - 1)); if (player) player.kill(); player = w.tweenTo(label_(k), { ease: 'none' }).timeScale(1.25); }
       },
     });
     // como en Proyectos: dentro de los tipos de obra, cada gesto de rueda o de dedo pasa al siguiente o al anterior;
     // antes del primero y después del último, el scroll vuelve a ser normal
     const yAt = (e) => pinST.start + stepAt(e) * (pinST.end - pinST.start);
     let busy = false, lastWheel = 0, swiped = false, obs = null;
+    // el paso entre tipos de obra es un recorrido suave y parejo (no un salto): las animaciones lo siguen a su ritmo
+    const glide = (y, dur) => {
+      const o = { y: smoother ? smoother.scrollTop() : window.scrollY };
+      return gsap.to(o, { y, duration: dur, ease: 'power2.inOut', overwrite: true,
+        onUpdate: () => (smoother ? smoother.scrollTop(o.y) : window.scrollTo(0, o.y)) });
+    };
     const goStep = (e) => {
       busy = true;
-      if (smoother) smoother.scrollTo(yAt(e), true); else window.scrollTo({ top: yAt(e), behavior: 'smooth' });
-      gsap.delayedCall(0.9, () => (busy = false));
+      glide(yAt(e), e < 1 ? 1.5 : 1.25);
+      gsap.delayedCall(e < 1 ? 1.4 : 1.15, () => (busy = false));
     };
     const stepNow = () => { const pr = pinST.progress; let best = -1; for (let e = 0; e <= d; e++) if (Math.abs(pr - stepAt(e)) < Math.abs(pr - stepAt(best))) best = e; return best; };
     const move = (dir) => {
       if (busy) return;
       const nx = stepNow() + dir;
       if (nx < -1 || nx > d) {
-        obs.disable(); busy = true; gsap.delayedCall(0.8, () => (busy = false));
-        const y = nx < -1 ? pinST.start - window.innerHeight * 0.5 : pinST.end + window.innerHeight * 0.5;
-        if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
+        obs.disable(); busy = true; gsap.delayedCall(0.9, () => (busy = false));
+        // al salir, un tramo corto y suave: la sección siguiente entra a su ritmo, con el scroll normal
+        glide(nx < -1 ? pinST.start - window.innerHeight * 0.3 : pinST.end + window.innerHeight * 0.18, 1);
         return;
       }
       goStep(nx);
@@ -393,7 +399,7 @@ function initObras() {
       b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
       const go = () => {
         const y = pinST.start + stepAt(j + 1) * (pinST.end - pinST.start);
-        if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
+        glide(y, 1.3);
       };
       b.onclick = () => { if (obs && !obs.isEnabled) { lastWheel = performance.now(); obs.enable(); } go(); };
       b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
@@ -454,7 +460,7 @@ function initLineas() {
 
     // cada línea se fija en pantalla: al scrollear el título viaja a su lugar, se abre el video y entra el texto;
     // recién al terminar se libera y llega la siguiente (sin superponerse)
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: last ? '+=140%' : '+=240%', pin: true, scrub: 0.45, anticipatePin: 1, invalidateOnRefresh: true } })
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: last ? '+=140%' : '+=240%', pin: true, scrub: 0.9, anticipatePin: 1, invalidateOnRefresh: true } })
       .to({}, { duration: 0.15 })
       .to(open, { k: 1, duration: 1, ease: 'casa', onUpdate: clip }, 0.15)
       .to(label, { x: 0, y: 0, scale: 1, duration: 1, ease: 'casa', force3D: false }, 0.15)

@@ -52,7 +52,9 @@ function initProjects() {
   const N = texts.length;
   const mob = window.matchMedia('(max-width: 900px)');
   const clamp = gsap.utils.clamp(0, 1);
-  const shows = bgs.map(slideshow);
+  const cK = $('.pjx__k', sec), cT = $('.pjx__t', sec);
+  const counter = (i, n) => { cK.textContent = i + 1; cT.textContent = n; };
+  const shows = bgs.map((b, i) => slideshow(b, (k, n) => { if (i === active) counter(k, n); }));
   const arrows = $('.pjx__nav', sec);
   $$('.pjx__arrow', sec).forEach((b) => b.addEventListener('click', () => { if (active >= 0) shows[active].go(+b.dataset.dir); }));
   const vh = () => window.innerHeight;
@@ -107,6 +109,7 @@ function initProjects() {
     if (!reduce && prev >= 0) gsap.fromTo(t.children, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.07, ease: EASE_OUT, delay: 0.25, overwrite: true });
     shows[k].reset();
     arrows.classList.toggle('is-off', shows[k].n < 2);
+    counter(0, shows[k].n);
     playActive();
   }
 
@@ -194,7 +197,7 @@ function initProjects() {
 
 // fotos de fondo de cada obra: se funden una en otra y, mientras están, se acercan y se corren apenas,
 // como una toma de cámara lenta. Pasan solas y también con las flechas (o deslizando, o con ← →)
-function slideshow(bg) {
+function slideshow(bg, onShow) {
   const slides = $$('.pjx__ph', bg);
   const HOLD = 5.2, FADE = 1.6;
   let i = 0, timer = null, running = false, drift = null;
@@ -219,6 +222,7 @@ function slideshow(bg) {
     gsap.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: FADE, ease: 'power2.inOut',
       onComplete: () => slides.forEach((s) => { if (s !== cur) gsap.set(s, { opacity: 0 }); }) });
     move(cur, i);
+    if (onShow) onShow(i, slides.length);
     schedule();
   };
   return {
@@ -321,7 +325,7 @@ function initNav() {
     start: 0, end: 'max',
     onUpdate: (s) => {
       const y = s.scroll();
-      if (!nav.classList.contains('is-open') && Math.abs(y - last) > 3) nav.classList.toggle('is-hidden', y > last && y > 60);
+      // en Proyectos el menú queda siempre a la vista: la página es una sola pantalla fija y no debe quedar encerrada
       last = y;
       if (!ticking) { ticking = true; requestAnimationFrame(theme); }
     },
