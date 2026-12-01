@@ -2,6 +2,8 @@
 (function () {
 const { gsap, ScrollTrigger, ScrollSmoother, SplitText, CustomEase } = window;
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase);
+// en celulares la barra del navegador aparece y desaparece al scrollear: eso no debe recalcular todo (provocaba saltos)
+ScrollTrigger.config({ ignoreMobileResize: true });
 CustomEase.create('casa', 'M0,0 C0.8,0 0,1 1,1');
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

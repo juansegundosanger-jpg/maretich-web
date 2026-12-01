@@ -2,6 +2,8 @@
 (function () {
 const { gsap, ScrollTrigger, ScrollSmoother, SplitText, CustomEase } = window;
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase);
+// en celulares la barra del navegador aparece y desaparece al scrollear: eso no debe recalcular todo (provocaba saltos)
+ScrollTrigger.config({ ignoreMobileResize: true });
 CustomEase.create('casa', 'M0,0 C0.8,0 0,1 1,1');
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,7 +60,9 @@ function initProjects() {
   const arrows = $('.pjx__nav', sec);
   $$('.pjx__arrow', sec).forEach((b) => b.addEventListener('click', () => { if (active >= 0) shows[active].go(+b.dataset.dir); }));
   const vh = () => window.innerHeight;
-  let active = -1, seen = false, st = null, busy = false, obs = null, lastWheel = 0, swiped = false;
+  let active = -1, seen = false, st = null, busy = false, obs = null, swiped = false, pending = 0;
+  const gate = gestureGate();
+  const hold = (t) => { busy = true; gsap.delayedCall(t, () => { busy = false; if (pending && obs && obs.isEnabled) { const q = pending; pending = 0; step(q); } else pending = 0; }); };
 
   // nombres: el activo bien grande; el resto, más chico y casi transparente
   const render = (p) => {
@@ -126,23 +130,23 @@ function initProjects() {
   const go = (i) => {
     busy = true;
     goTo(texts[i]);
-    gsap.delayedCall(1.3, () => (busy = false));
+    hold(1.15);
   };
-  const step = (dir) => {
-    if (busy) return;
+  function step(dir) {
+    if (busy) { pending = dir; return; }
     const cur = Math.round(st.progress * (N - 1));
     const nx = cur + dir;
     if (nx < 0) return; // arriba de la primera obra no hay nada: queda en su lugar
     if (nx > N - 1) {
       // en la última obra, el gesto hacia abajo devuelve el scroll normal y baja hasta ver el footer entero
       obs.disable();
-      busy = true; gsap.delayedCall(0.8, () => (busy = false));
+      pending = 0; hold(0.8);
       const y = st.end + $('.footer').offsetHeight; // abajo de la última: el footer entero a la vista
       if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
       return;
     }
     go(nx);
-  };
+  }
   // la rueda manda un chorro de eventos por gesto (y el trackpad sigue por inercia): sólo cuenta el primero
   // de cada gesto, es decir, el que llega después de un silencio. Con el dedo, uno por toque
   obs = ScrollTrigger.observe({
@@ -160,9 +164,7 @@ function initProjects() {
         return;
       }
       // la rueda manda un chorro de eventos por gesto (y el trackpad sigue por inercia): cuenta sólo el primero
-      const now = performance.now(), gap = now - lastWheel;
-      lastWheel = now;
-      if (gap < 200) return;
+      if (!gate.test(horiz ? dx : dy)) return;
       if (horiz) shows[active].go(dx > 0 ? 1 : -1); else if (Math.abs(dy) >= 1) step(dy > 0 ? 1 : -1);
     },
   });
@@ -181,7 +183,7 @@ function initProjects() {
     const i = to === undefined ? Math.round(st.progress * (N - 1)) : to;
     // con el scroll suave, la página puede venir con inercia más allá: se compara contra el destino real (scrollY)
     if (Math.abs(window.scrollY - pjStart.get(texts[i])()) > 2) { busy = true; requestAnimationFrame(() => go(i)); }
-    lastWheel = performance.now(); // el gesto que trajo hasta acá no cuenta como pedido de la siguiente obra
+    gate.block(); // el gesto que trajo hasta acá no cuenta como pedido de la siguiente obra
     obs.enable();
   }
 
@@ -196,6 +198,30 @@ function initProjects() {
 }
 
 // fotos de fondo de cada obra: se funden una en otra y, mientras están, se acercan y se corren apenas,
+// ---------- Gestos: un gesto = un paso, en mouse, trackpad (Mac incluido) y pantallas táctiles ----------
+// La rueda del mouse manda varios eventos por vuelta y el trackpad sigue mandando por inercia hasta un segundo después.
+// Cuenta como gesto nuevo el que llega después de un silencio o el que sube de golpe (la inercia sólo decrece).
+function gestureGate() {
+  // trough = lo más bajo que llegó la señal desde el último paso: la inercia sólo baja; un gesto nuevo la hace subir
+  let last = 0, trough = 1e4, armed = true;
+  return {
+    block() { armed = false; last = performance.now(); trough = 1e4; },
+    test(d) {
+      const now = performance.now(), a = Math.abs(d), gap = now - last;
+      last = now;
+      if (gap > 1200) armed = true;                       // pausa larga: seguro es un gesto nuevo
+      else {
+        if (gap > 320 && a > 12) armed = true;            // pausa corta y un empujón claro (rueda del mouse)
+        trough = Math.min(trough, a);
+        if (a > Math.max(12, trough * 3)) armed = true;   // la señal vuelve a subir: otro gesto sobre la inercia
+      }
+      if (!armed || a < 1) return false;
+      armed = false; trough = a;
+      return true;
+    },
+  };
+}
+
 // como una toma de cámara lenta. Pasan solas y también con las flechas (o deslizando, o con ← →)
 function slideshow(bg, onShow) {
   const slides = $$('.pjx__ph', bg);

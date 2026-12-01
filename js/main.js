@@ -2,6 +2,8 @@
 (function () {
 const { gsap, ScrollTrigger, ScrollSmoother, SplitText, CustomEase } = window;
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase);
+// en celulares la barra del navegador aparece y desaparece al scrollear: eso no debe recalcular todo (provocaba saltos)
+ScrollTrigger.config({ ignoreMobileResize: true });
 // la curva que usa Casa Momo en su intro: cubic-bezier(.8, 0, 0, 1)
 CustomEase.create('casa', 'M0,0 C0.8,0 0,1 1,1');
 
@@ -357,7 +359,10 @@ function initObras() {
     // como en Proyectos: dentro de los tipos de obra, cada gesto de rueda o de dedo pasa al siguiente o al anterior;
     // antes del primero y después del último, el scroll vuelve a ser normal
     const yAt = (e) => pinST.start + stepAt(e) * (pinST.end - pinST.start);
-    let busy = false, lastWheel = 0, swiped = false, obs = null;
+    let busy = false, pending = 0, swiped = false, obs = null;
+    const gate = gestureGate();
+    // si llega un gesto mientras termina el paso anterior, no se pierde: se hace apenas termina
+    const hold = (t) => { busy = true; gsap.delayedCall(t, () => { busy = false; if (pending && obs.isEnabled) { const p = pending; pending = 0; move(p); } else pending = 0; }); };
     // el paso entre tipos de obra es un recorrido suave y parejo (no un salto): las animaciones lo siguen a su ritmo
     const glide = (y, dur, step) => {
       const o = { y: smoother ? smoother.scrollTop() : window.scrollY };
@@ -368,37 +373,34 @@ function initObras() {
         onComplete: () => gsap.delayedCall(smoother ? 0.6 : 0, () => { if (tok === glideTok) gliding = false; }) });
     };
     const goStep = (e) => {
-      busy = true;
       glide(yAt(e), e < 1 ? 1.6 : 1, e < 1 ? undefined : e);
-      gsap.delayedCall(e < 1 ? 1.1 : 0.85, () => (busy = false));
+      hold(e < 1 ? 1.1 : 0.8);
     };
     const stepNow = () => { const pr = pinST.progress; let best = 0; for (let e = 1; e <= d; e++) if (Math.abs(pr - stepAt(e)) < Math.abs(pr - stepAt(best))) best = e; return best; };
-    const move = (dir) => {
-      if (busy) return;
+    function move(dir) {
+      if (busy) { pending = dir; return; }
       const nx = stepNow() + dir;
       if (nx < 0 || nx > d) {
-        obs.disable(); busy = true; gsap.delayedCall(0.9, () => (busy = false));
+        obs.disable(); pending = 0; hold(0.9);
         // al salir, un tramo corto y suave: la sección siguiente entra a su ritmo, con el scroll normal
         glide(nx < 0 ? pinST.start - window.innerHeight * 0.3 : pinST.end + window.innerHeight * 0.18, 1);
         return;
       }
       goStep(nx);
-    };
+    }
     obs = ScrollTrigger.observe({
       target: window, type: 'wheel,touch', tolerance: 8, preventDefault: true,
       onPress: () => { swiped = false; },
       onChangeY: (self) => {
         if (!self.event.type.startsWith('wheel')) { if (swiped || Math.abs(self.deltaY) < 8) return; swiped = true; move(self.deltaY < 0 ? 1 : -1); return; }
-        const now = performance.now(), gap = now - lastWheel; lastWheel = now;
-        if (gap < 200 || Math.abs(self.deltaY) < 1) return;
-        move(self.deltaY > 0 ? 1 : -1);
+        if (gate.test(self.deltaY)) move(self.deltaY > 0 ? 1 : -1);
       },
     });
     obs.disable();
     ScrollTrigger.create({ trigger: stage, start: () => yAt(-1) - 2, end: () => yAt(d) + 2,
       onToggle: (self) => {
         if (self.isActive && !obs.isEnabled && !busy) {
-          lastWheel = performance.now();
+          gate.block();
           const e = self.direction > 0 ? 0 : d;
           if (Math.abs(window.scrollY - yAt(e)) > 4) goStep(e);
           obs.enable();
@@ -411,7 +413,7 @@ function initObras() {
         const y = pinST.start + stepAt(j + 1) * (pinST.end - pinST.start);
         glide(y, 1.1, j + 1);
       };
-      b.onclick = () => { if (obs && !obs.isEnabled) { lastWheel = performance.now(); obs.enable(); } go(); };
+      b.onclick = () => { if (obs && !obs.isEnabled) { gate.block(); obs.enable(); } go(); };
       b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
     });
   });
@@ -420,6 +422,30 @@ function initObras() {
 // ---------- 05 Líneas: un video en cada una ----------
 // Entrada como el loading: sobre fondo plano aparece "Línea a medida" grande al centro; el video crece desde el centro
 // mientras el título viaja a su lugar del diseño, y después aparece el resto del texto.
+// ---------- Gestos: un gesto = un paso, en mouse, trackpad (Mac incluido) y pantallas táctiles ----------
+// La rueda del mouse manda varios eventos por vuelta y el trackpad sigue mandando por inercia hasta un segundo después.
+// Cuenta como gesto nuevo el que llega después de un silencio o el que sube de golpe (la inercia sólo decrece).
+function gestureGate() {
+  // trough = lo más bajo que llegó la señal desde el último paso: la inercia sólo baja; un gesto nuevo la hace subir
+  let last = 0, trough = 1e4, armed = true;
+  return {
+    block() { armed = false; last = performance.now(); trough = 1e4; },
+    test(d) {
+      const now = performance.now(), a = Math.abs(d), gap = now - last;
+      last = now;
+      if (gap > 1200) armed = true;                       // pausa larga: seguro es un gesto nuevo
+      else {
+        if (gap > 320 && a > 12) armed = true;            // pausa corta y un empujón claro (rueda del mouse)
+        trough = Math.min(trough, a);
+        if (a > Math.max(12, trough * 3)) armed = true;   // la señal vuelve a subir: otro gesto sobre la inercia
+      }
+      if (!armed || a < 1) return false;
+      armed = false; trough = a;
+      return true;
+    },
+  };
+}
+
 function initLineas() {
   const sections = $$('.linea');
   sections.forEach((sec, idx) => {
