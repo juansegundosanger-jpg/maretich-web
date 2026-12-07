@@ -56,8 +56,7 @@ function hero(M) {
     .to(st, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
     .to('.pd-hero__top', { yPercent: -60, autoAlpha: 0, duration: 0.55, ease: 'power1.in' }, 0)
     .to('.pd-hero__shade', { opacity: 1, duration: 0.5 }, 0.45)
-    .to(copy, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.6)
-    .from('.pd-hero__facts li', { autoAlpha: 0, y: 20, stagger: 0.06, duration: 0.3 }, 0.7);
+    .to(copy, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.6);
   window.addEventListener('resize', render);
 }
 

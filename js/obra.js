@@ -98,6 +98,11 @@ function steps(M) {
       return;
     }
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    if (dist() < 160) {
+      gsap.from(items, { autoAlpha: 0, y: 40, duration: 1.2, stagger: 0.1, ease: M.EASE_OUT, scrollTrigger: { trigger: track, start: 'top 82%' } });
+      $('.ob-steps__bar', sec).style.display = 'none';
+      return;
+    }
     gsap.from(items, { autoAlpha: 0, x: 80, duration: 1.2, stagger: 0.08, ease: M.EASE_OUT, scrollTrigger: { trigger: sec, start: 'top 70%' } });
     gsap.timeline({ scrollTrigger: { trigger: $('.ob-steps__stage', sec), start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.7, invalidateOnRefresh: true } })
       .to(track, { x: () => -dist(), ease: 'none' }, 0)
@@ -134,7 +139,7 @@ function cases(M) {
   $$('.ob-case').forEach((c) => {
     const imgs = $$('.ob-case__img', c);
     gsap.fromTo(imgs, { clipPath: 'inset(100% 0% 0% 0% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.4, stagger: 0.12, ease: 'casa', clearProps: 'clipPath', scrollTrigger: { trigger: c, start: 'top 75%' } });
-    imgs.forEach((im, i) => gsap.fromTo(im, { y: 30 * (i + 1) }, { y: -30 * (i + 1), ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    imgs.forEach((im, i) => gsap.fromTo(im, { y: 12 * (i + 1) }, { y: -12 * (i + 1), ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }));
     const t = new SplitText($('.ob-case__t', c), { type: 'lines', mask: 'lines' });
     gsap.timeline({ scrollTrigger: { trigger: $('.ob-case__info', c), start: 'top 80%' } })
       .from(t.lines, { yPercent: 140, duration: 1.3, ease: M.EASE_OUT })
@@ -159,35 +164,57 @@ function reveals(M) {
   });
 }
 
-// ---------- Inversores: arma el mensaje de WhatsApp con el proyecto (sin precios) ----------
+// ---------- Tu consulta: arma el mensaje de WhatsApp con lo que se eligió (sin precios) ----------
+const join = (arr) => (arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1]);
+const MSG = {
+  vivienda: (v) => `Hola. Vivienda. Estoy haciendo mi casa${v.ciudad ? ' en ' + v.ciudad : ''} y ${v.puertas.length ? 'necesito puertas de ' + join(v.puertas) : 'quiero consultar por las puertas'}. La obra está ${v.etapa}. Vengo de la página Viviendas familiares.`,
+  arquitecto: (v) => `Hola. Arquitecto. Consulto por una obra${v.ciudad ? ' en ' + v.ciudad : ''} ${{ anteproyecto: 'en anteproyecto', 'proyecto ejecutivo': 'en proyecto ejecutivo', obra: 'en curso' }[v.etapa]}${v.necesito.length ? ': necesito ' + join(v.necesito) : ''}. Línea: ${v.linea}. Vengo de la página Arquitectos.`,
+  obra: (v) => `Hola. Obra grande. Consulto por un ${v.tipo} de ${v.u} unidades${v.ciudad ? ' en ' + v.ciudad : ''}. ${{ 'armando el pliego': 'Estamos armando el pliego.', 'en licitación': 'Estamos en licitación.', 'en obra': 'La obra está en curso.' }[v.etapa]} Vengo de la página Grandes obras.`,
+  inversor: (v) => {
+    const tipo = v.tipo === 'dúplex' ? 'dúplex' : v.tipo;
+    const total = v.u * (v.p + (v.ingreso ? 1 : 0));
+    return `Hola. Inversor. Consulto por pre-diseñada para ${v.u} ${tipo}: unas ${total} puertas (${v.p} de interior${v.ingreso ? ' y 1 de ingreso' : ''} por unidad). Vengo de la página Inversores.`;
+  },
+};
 function calc() {
-  const box = $('.ob-calc');
-  if (!box) return;
-  const st = { tipo: 'dúplex', u: 4, p: 5, ing: true };
-  const out = $('.ob-calc__n', box), sum = $('.ob-calc__sum', box), btn = $('.ob-calc__btn', box);
-  const plural = (t, u) => (t === 'dúplex' ? 'dúplex' : t === 'casas en conjunto' ? (u === 1 ? 'casa en conjunto' : 'casas en conjunto') : (u === 1 ? 'departamento' : 'departamentos'));
-  let shown = 24;
-  const render = () => {
-    const total = st.u * (st.p + (st.ing ? 1 : 0));
-    const per = `${st.p} de interior${st.ing ? ' y 1 de ingreso' : ''} por unidad`;
-    sum.textContent = `${st.u} ${plural(st.tipo, st.u)} · ${per}`;
-    const o = { v: shown };
-    gsap.to(o, { v: total, duration: 0.6, ease: 'power3.out', onUpdate: () => { out.textContent = Math.round(o.v); } });
-    shown = total;
-    const msg = `Hola. Inversor. Consulto por pre-diseñada para un proyecto de varias unidades: ${st.u} ${plural(st.tipo, st.u)}, unas ${total} puertas (${per}). Vengo de la página Inversores.`;
-    btn.href = `https://wa.me/5493516505913?text=${encodeURIComponent(msg)}`;
-  };
-  $$('input[name="tipo"]', box).forEach((r) => r.addEventListener('change', () => { st.tipo = r.value; render(); }));
-  $('input[name="ingreso"]', box).addEventListener('change', (e) => { st.ing = e.target.checked; render(); });
-  $$('.ob-step-in', box).forEach((s) => {
-    const key = s.dataset.key, min = +s.dataset.min, max = +s.dataset.max, v = $('.ob-step-in__v', s);
-    $$('.ob-step-in__b', s).forEach((b) => b.addEventListener('click', () => {
-      st[key] = Math.min(max, Math.max(min, st[key] + +b.dataset.d));
-      v.textContent = st[key];
-      gsap.fromTo(v, { y: b.dataset.d > 0 ? 10 : -10, autoAlpha: 0.3 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power3.out' });
-      render();
-    }));
+  $$('.ob-calc').forEach((box) => {
+    const build = MSG[box.dataset.kind];
+    if (!build) return;
+    const form = $('.ob-calc__form', box), msg = $('.ob-calc__msg', box), btn = $('.ob-calc__btn', box);
+    const steps = {};
+    const read = () => {
+      const v = { ...steps };
+      $$('input[type=radio]:checked', form).forEach((r) => { v[r.name] = r.value; });
+      const names = [...new Set($$('input[type=checkbox]', form).map((c) => c.name))];
+      names.forEach((n) => { const cs = $$(`input[name="${n}"]`, form); v[n] = cs.length === 1 ? cs[0].checked : cs.filter((c) => c.checked).map((c) => c.value); });
+      const c = $('input[name=ciudad]', form);
+      v.ciudad = c ? c.value.trim().replace(/\s+/g, ' ').slice(0, 60) : '';
+      return v;
+    };
+    let last = '';
+    const render = () => {
+      const text = build(read());
+      btn.href = `https://wa.me/5493516505913?text=${encodeURIComponent(text)}`;
+      if (text === last) return;
+      last = text;
+      msg.textContent = text;
+      gsap.fromTo(msg, { opacity: 0.45 }, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+    };
+    $$('.ob-step-in', form).forEach((s) => {
+      const key = s.dataset.key, min = +s.dataset.min, max = +s.dataset.max, out = $('.ob-step-in__v', s);
+      steps[key] = +s.dataset.val;
+      $$('.ob-step-in__b', s).forEach((b) => b.addEventListener('click', () => {
+        const nv = Math.min(max, Math.max(min, steps[key] + +b.dataset.d));
+        if (nv === steps[key]) return;
+        steps[key] = nv;
+        out.textContent = nv;
+        gsap.fromTo(out, { y: b.dataset.d > 0 ? 8 : -8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+        render();
+      }));
+    });
+    form.addEventListener('change', render);
+    form.addEventListener('input', render);
+    render();
   });
-  render();
 }
 })();

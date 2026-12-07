@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arquitectos · Maretich</title>
-  <meta name="claude:search" content="Página para estudios de arquitectura: cuándo consultar, cómo se trabaja con el estudio en cinco etapas, ficha técnica de las dos líneas y obras. Landing por tipo de cliente con etapas que pasan de lado al hacer scroll.">
-  <meta name="description" content="Cómo trabaja Maretich con estudios de arquitectura: desde el anteproyecto, con fichas técnicas, muestras, relevamiento en obra y puertas de madera a medida.">
+  <meta name="description" content="Cómo trabaja Maretich con estudios de arquitectura: cuándo consultar, ficha técnica de las dos líneas, obras, etapas de trabajo y consulta por WhatsApp.">
   <meta name="theme-color" content="#e6e5e0">
   <link rel="icon" href="assets/isologo.svg?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +12,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=37">
   <link rel="stylesheet" href="css/linea.css?v=14">
-  <link rel="stylesheet" href="css/obra.css?v=1">
+  <link rel="stylesheet" href="css/obra.css?v=2">
 </head>
 <body class="page-linea page-cat page-obra page-obra--arquitectos has-intro js-wait">
 
@@ -54,19 +53,18 @@
       <h1 class="lm-hero__title">Arquitectos</h1>
       <div class="lm-hero__foot">
         <p class="lm-hero__lead">Trabajamos con el estudio desde el anteproyecto: fichas técnicas, muestras y piezas a medida para que lo dibujado se construya tal cual.</p>
-        <ol class="lm-index" aria-label="En esta página"><li><a href="#cuando"><span class="lm-index__n">01</span>Cuándo consultar</a></li><li><a href="#con-el-estudio"><span class="lm-index__n">02</span>Con el estudio</a></li><li><a href="#ficha"><span class="lm-index__n">03</span>Ficha técnica</a></li><li><a href="#obras"><span class="lm-index__n">04</span>Obras</a></li></ol>
+        <ol class="lm-index" aria-label="En esta página"><li><a href="#cuando"><span class="lm-index__n">01</span>Cuándo consultar</a></li><li><a href="#ficha"><span class="lm-index__n">02</span>Ficha técnica</a></li><li><a href="#obras"><span class="lm-index__n">03</span>Obras</a></li><li><a href="#consulta"><span class="lm-index__n">04</span>Tu consulta</a></li></ol>
       </div>
     </section>
 
     <!-- La situación, en primera persona: la frase se va tiñendo con el scroll -->
     <section class="ob-say" data-nav="dark">
-      <p class="ob-say__label label">La situación</p>
       <p class="ob-say__text" data-ink><span class="ob-key">Diseño la obra.</span> Y necesito que la puerta que dibujé sea la que se instala: con su medida, su veta, su herraje y su sentido de apertura.</p>
       <p class="ob-say__side">Te damos la información técnica para especificar y nos ocupamos de que en obra no haya sorpresas para vos ni para tu cliente.</p>
     </section>
 
-    <!-- Cuándo consultar: una línea de tiempo de la obra con el momento ideal marcado -->
-    <section class="ob-when" id="cuando" data-nav="dark" style="--best:0;--count:4">
+    <!-- Cuándo consultar: la obra en cuatro momentos, con el ideal marcado -->
+    <section class="ob-when" id="cuando" data-nav="dark">
       <header class="ob-head">
         <span class="ob-head__n">01</span>
         <h2 class="ob-head__title">Llamanos en<br>el anteproyecto.</h2>
@@ -103,11 +101,87 @@
       </div>
     </section>
 
-    <!-- Cómo trabajamos con el estudio. -->
-    <section class="ob-steps" id="con-el-estudio" data-nav="dark">
-      <div class="ob-steps__stage">
+    <!-- Ficha técnica de las dos líneas -->
+    <section class="ob-spec" id="ficha" data-nav="dark">
       <header class="ob-head">
         <span class="ob-head__n">02</span>
+        <h2 class="ob-head__title">Ficha<br>técnica.</h2>
+        <p class="ob-head__desc">Lo que hay que saber para especificar cada línea. Planos de marco y muestras, pedilos en tu consulta.</p>
+      </header>
+      <div class="ob-spec__grid">
+        <div class="ob-spec__col">
+          <p class="ob-spec__line"><span>Línea</span>A medida</p>
+          <dl class="ob-spec__list">
+            <div><dt>Interior MDF</dt><dd>Laca poliuretánica blanca, negra o gris grafito. Marco de pino laminado finger joint.</dd></div>
+            <div><dt>Interior enchapada</dt><dd>Goiabao, petiribí XA40, kiri o roble americano. Tonos cedro 00 a 05 y 22.</dd></div>
+            <div><dt>Interior melamina</dt><dd>Olmo finlandés, Kendall encerado y otras a consultar.</dd></div>
+            <div><dt>Madera maciza</dt><dd>Roble, kiri, petiribí o grandis; acabado arenado. Tonos 00 a 05 y 22.</dd></div>
+            <div><dt>Exterior</dt><dd>Macizas en tendencia y clásicas, y piezas especiales por obra.</dd></div>
+            <div><dt>Herrajes</dt><dd>Bisagras, cerraduras magnéticas, AGB multipunto, Kallay y electrónicas, pivot, fresaduras, burletes.</dd></div>
+          </dl>
+          <a class="ob-spec__link" href="a-medida.html">Ver la línea a medida</a>
+        </div>
+        <div class="ob-spec__col">
+          <p class="ob-spec__line"><span>Línea</span>Pre-diseñada</p>
+          <dl class="ob-spec__list">
+            <div><dt>Hoja</dt><dd>43 mm con núcleo de nido de abejas.</dd></div>
+            <div><dt>Marco MDF</dt><dd>Pino finger joint de 10, 13 o 16 cm.</dd></div>
+            <div><dt>Enchapada</dt><dd>Grandis, tonos cedro 00 a 05 y 22; marco de grandis macizo.</dd></div>
+            <div><dt>Melamina</dt><dd>Olmo finlandés o Kendall encerado.</dd></div>
+            <div><dt>Exterior</dt><dd>G2000, G4000 y G5000 en grandis macizo, tonos 01 a 05; marco de 9 cm.</dd></div>
+            <div><dt>Herrajes</dt><dd>Ocho familias; cerraduras Kallay 4003 y 2200.</dd></div>
+          </dl>
+          <a class="ob-spec__link" href="pre-disenada.html">Ver la línea pre-diseñada</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obras hechas: tira que se arrastra -->
+    <section class="ob-strip-sec" id="obras" data-nav="dark">
+      <header class="ob-head">
+        <span class="ob-head__n">03</span>
+        <h2 class="ob-head__title">Obras<br>con estudios.</h2>
+        <p class="ob-head__desc">Casas resueltas junto a sus arquitectos: ingresos pivotantes, enchapadas de piso a techo, corredizas que desaparecen en el muro.</p><a class="ob-head__link" href="proyectos.html">Ver todos los proyectos</a>
+      </header>
+      <div class="ob-strip" data-drag><div class="ob-strip__track">
+          <a class="ob-card" href="proyectos.html#bosch" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/bosch-bg.jpg" alt="Casa Bosch" loading="lazy"></span>
+            <span class="ob-card__name">Casa Bosch</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#henry" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/henry-bg.jpg" alt="Casa Henry" loading="lazy"></span>
+            <span class="ob-card__name">Casa Henry</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#el-terron" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/el-terron-bg.jpg" alt="Casa El Terrón" loading="lazy"></span>
+            <span class="ob-card__name">Casa El Terrón</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#antun-salum" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/antun-salum-bg.jpg" alt="Casa Antun Salum" loading="lazy"></span>
+            <span class="ob-card__name">Casa Antun Salum</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#torres" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/torres-bg.jpg" alt="Casa Torres" loading="lazy"></span>
+            <span class="ob-card__name">Casa Torres</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#el-bosque" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/el-bosque-bg.jpg" alt="Casa El Bosque" loading="lazy"></span>
+            <span class="ob-card__name">Casa El Bosque</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+      </div></div>
+    </section>
+
+    <!-- Cómo trabajamos: la pantalla queda fija y las etapas pasan de derecha a izquierda -->
+    <section class="ob-steps" id="como-trabajamos" data-nav="dark">
+      <div class="ob-steps__stage">
+      <header class="ob-head">
+        <span class="ob-head__n">04</span>
         <h2 class="ob-head__title">Cómo trabajamos<br>con el estudio.</h2>
         <p class="ob-head__desc">Cinco etapas y un mismo interlocutor, de la primera consulta a la entrega.</p>
       </header>
@@ -147,84 +221,47 @@
       </div>
     </section>
 
-    <!-- Ficha técnica de las dos líneas -->
-    <section class="ob-spec" id="ficha" data-nav="dark">
-      <header class="ob-head">
-        <span class="ob-head__n">03</span>
-        <h2 class="ob-head__title">Ficha técnica.</h2>
-        <p class="ob-head__desc">Lo que hay que saber para especificar cada línea. Para detalles, planos de marco o muestras, pedilos por WhatsApp.</p>
-      </header>
-      <div class="ob-spec__grid">
-        <div class="ob-spec__col">
-          <p class="ob-spec__line"><span>Línea</span>A medida</p>
-          <dl class="ob-spec__list">
-            <div><dt>Interior MDF</dt><dd>Laca poliuretánica blanca, negra o gris grafito. Marco de pino laminado finger joint.</dd></div>
-            <div><dt>Interior enchapada</dt><dd>Goiabao, petiribí XA40, kiri o roble americano. Tonos cedro 00 a 05 y 22.</dd></div>
-            <div><dt>Interior melamina</dt><dd>Olmo finlandés, Kendall encerado y otras a consultar.</dd></div>
-            <div><dt>Madera maciza</dt><dd>Roble, kiri, petiribí o grandis; acabado arenado. Tonos 00 a 05 y 22.</dd></div>
-            <div><dt>Exterior</dt><dd>Macizas en tendencia y clásicas, y piezas especiales por obra.</dd></div>
-            <div><dt>Herrajes</dt><dd>Bisagras, cerraduras magnéticas, AGB multipunto, Kallay y electrónicas, pivot, fresaduras, burletes.</dd></div>
-          </dl>
-          <a class="ob-spec__link" href="a-medida.html">Ver la línea a medida</a>
-        </div>
-        <div class="ob-spec__col">
-          <p class="ob-spec__line"><span>Línea</span>Pre-diseñada</p>
-          <dl class="ob-spec__list">
-            <div><dt>Hoja</dt><dd>43 mm con núcleo de nido de abejas.</dd></div>
-            <div><dt>Marco MDF</dt><dd>Pino finger joint de 10, 13 o 16 cm.</dd></div>
-            <div><dt>Enchapada</dt><dd>Grandis, tonos cedro 00 a 05 y 22; marco de grandis macizo.</dd></div>
-            <div><dt>Melamina</dt><dd>Olmo finlandés o Kendall encerado.</dd></div>
-            <div><dt>Exterior</dt><dd>G2000, G4000 y G5000 en grandis macizo, tonos 01 a 05; marco de 9 cm.</dd></div>
-            <div><dt>Herrajes</dt><dd>Ocho familias; cerraduras Kallay 4003 y 2200.</dd></div>
-          </dl>
-          <a class="ob-spec__link" href="pre-disenada.html">Ver la línea pre-diseñada</a>
+    <!-- Tu consulta: tres o cuatro datos y el mensaje de WhatsApp sale escrito (sin precios) -->
+    <section class="ob-calc" id="consulta" data-nav="light" data-kind="arquitecto">
+      <div class="ob-calc__inner">
+        <header class="ob-calc__head">
+          <p class="label">05 · Tu consulta</p>
+          <h2 class="ob-calc__title">Contanos<br>del proyecto.</h2>
+          <p class="ob-calc__desc">Tres datos y el mensaje sale escrito, para que te responda directamente el área que trabaja con estudios.</p>
+        </header>
+        <form class="ob-calc__form" onsubmit="return false">
+          <fieldset class="ob-field">
+            <legend class="ob-field__l">¿En qué etapa está el proyecto?</legend>
+            <div class="ob-chips"><label class="ob-chip"><input type="radio" name="etapa" value="anteproyecto" checked><span>Anteproyecto</span></label><label class="ob-chip"><input type="radio" name="etapa" value="proyecto ejecutivo"><span>Proyecto ejecutivo</span></label><label class="ob-chip"><input type="radio" name="etapa" value="obra"><span>Obra</span></label></div>
+          </fieldset>
+          <fieldset class="ob-field">
+            <legend class="ob-field__l">¿Qué necesitás? <small>(podés elegir varias)</small></legend>
+            <div class="ob-chips"><label class="ob-chip"><input type="checkbox" name="necesito" value="asesoramiento" checked><span>Asesoramiento</span></label><label class="ob-chip"><input type="checkbox" name="necesito" value="fichas técnicas"><span>Fichas técnicas</span></label><label class="ob-chip"><input type="checkbox" name="necesito" value="muestras"><span>Muestras</span></label><label class="ob-chip"><input type="checkbox" name="necesito" value="presupuesto"><span>Presupuesto</span></label></div>
+          </fieldset>
+          <fieldset class="ob-field">
+            <legend class="ob-field__l">Línea</legend>
+            <div class="ob-chips"><label class="ob-chip"><input type="radio" name="linea" value="a definir" checked><span>A definir</span></label><label class="ob-chip"><input type="radio" name="linea" value="a medida"><span>A medida</span></label><label class="ob-chip"><input type="radio" name="linea" value="pre-diseñada"><span>Pre-diseñada</span></label></div>
+          </fieldset>
+          <label class="ob-field ob-field--txt">
+            <span class="ob-field__l">Ciudad de la obra <small>(opcional)</small></span>
+            <input class="ob-input" type="text" name="ciudad" placeholder="Por ejemplo, Córdoba" autocomplete="address-level2">
+          </label>
+        </form>
+        <div class="ob-calc__out" aria-live="polite">
+          <p class="label">Tu mensaje</p>
+          <p class="ob-calc__msg">Hola. Arquitecto. Consulto por una obra en anteproyecto: necesito asesoramiento. Línea: a definir. Vengo de la página Arquitectos.</p>
+          <a class="pill pill--light ob-calc__btn" href="https://wa.me/5493516505913?text=Hola.%20Arquitecto.%20Consulto%20por%20una%20obra%20en%20anteproyecto%3A%20necesito%20asesoramiento.%20L%C3%ADnea%3A%20a%20definir.%20Vengo%20de%20la%20p%C3%A1gina%20Arquitectos." target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <p class="ob-calc__note">Se abre WhatsApp con el mensaje escrito; podés cambiarlo antes de enviarlo.</p>
+          <div class="ob-calc__have">
+            <p class="ob-calc__have-t">Si lo tenés, sumalo a la conversación</p>
+            <ul><li>La planilla de aberturas o el plano con los vanos</li><li>Terminaciones y herrajes previstos</li></ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Obras hechas: tira que se arrastra -->
-    <section class="ob-strip-sec" id="obras" data-nav="dark">
-      <header class="ob-head">
-        <span class="ob-head__n">04</span>
-        <h2 class="ob-head__title">Obras<br>con estudios.</h2>
-        <p class="ob-head__desc">Casas resueltas junto a sus arquitectos: ingresos pivotantes, enchapadas de piso a techo, corredizas que desaparecen en el muro.</p><a class="ob-head__link" href="proyectos.html">Ver todos los proyectos</a>
-      </header>
-      <div class="ob-strip" data-drag><div class="ob-strip__track">
-          <a class="ob-card" href="proyectos.html#bosch" data-drag-cursor>
-            <span class="ob-card__img"><img src="assets/proy/bosch-bg.jpg" alt="Casa Bosch" loading="lazy"></span>
-            <span class="ob-card__name">Casa Bosch</span>
-            <span class="ob-card__meta">Vivienda unifamiliar</span>
-          </a>
-          <a class="ob-card" href="proyectos.html#henry" data-drag-cursor>
-            <span class="ob-card__img"><img src="assets/proy/henry-bg.jpg" alt="Casa Henry" loading="lazy"></span>
-            <span class="ob-card__name">Casa Henry</span>
-            <span class="ob-card__meta">Vivienda unifamiliar</span>
-          </a>
-          <a class="ob-card" href="proyectos.html#el-terron" data-drag-cursor>
-            <span class="ob-card__img"><img src="assets/proy/el-terron-bg.jpg" alt="Casa El Terrón" loading="lazy"></span>
-            <span class="ob-card__name">Casa El Terrón</span>
-            <span class="ob-card__meta">Vivienda unifamiliar</span>
-          </a>
-          <a class="ob-card" href="proyectos.html#antun-salum" data-drag-cursor>
-            <span class="ob-card__img"><img src="assets/proy/antun-salum-bg.jpg" alt="Casa Antun Salum" loading="lazy"></span>
-            <span class="ob-card__name">Casa Antun Salum</span>
-            <span class="ob-card__meta">Vivienda unifamiliar</span>
-          </a>
-          <a class="ob-card" href="proyectos.html#torres" data-drag-cursor>
-            <span class="ob-card__img"><img src="assets/proy/torres-bg.jpg" alt="Casa Torres" loading="lazy"></span>
-            <span class="ob-card__name">Casa Torres</span>
-            <span class="ob-card__meta">Vivienda unifamiliar</span>
-          </a>
-          <a class="ob-card" href="proyectos.html#el-bosque" data-drag-cursor>
-            <span class="ob-card__img"><img src="assets/proy/el-bosque-bg.jpg" alt="Casa El Bosque" loading="lazy"></span>
-            <span class="ob-card__name">Casa El Bosque</span>
-            <span class="ob-card__meta">Vivienda unifamiliar</span>
-          </a>
-      </div></div>
-    </section>
-
     <!-- Las otras puertas de Tu obra -->
-    <section class="ob-tu" data-nav="light">
+    <section class="ob-tu" data-nav="dark">
       <p class="label ob-tu__label">Tu obra</p>
       <ol class="ob-tu__list">
         <li><a class="ob-tu__item" href="viviendas-familiares.html">
@@ -248,12 +285,6 @@
           <span class="ob-tu__line">Invierto en unidades.</span>
         </a></li>
       </ol>
-    </section>
-
-    <!-- Consulta -->
-    <section class="lm-cta ob-cta" data-nav="dark">
-      <p class="lm-cta__title" data-lines>¿Estás en anteproyecto?<br>Hablemos de la obra.</p>
-      <a class="pill" href="https://wa.me/5493516505913?text=Hola.%20Arquitecto.%20Consulto%20por%20puertas%20para%20una%20obra%20en%20proyecto.%20Vengo%20de%20la%20p%C3%A1gina%20Arquitectos." target="_blank" rel="noopener">Consultar por mi estudio</a>
     </section>
   </main>
 
@@ -291,7 +322,7 @@
   <script src="vendor/gsap-bundle.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
   <script src="js/linea.js?v=16"></script>
-  <script src="js/obra.js?v=1"></script>
+  <script src="js/obra.js?v=2"></script>
   <script src="js/nav.js?v=1"></script>
 </body>
 </html>

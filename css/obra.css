@@ -101,12 +101,12 @@
 .ob-line__aside a{color:var(--nogal);border-bottom:1px solid currentColor}
 
 /* ---------- Tu obra: las cuatro puertas ---------- */
-.ob-tu{background:var(--nogal);color:var(--gris);padding:clamp(70px,7vw,120px) var(--pad)}
+.ob-tu{background:var(--gris);color:var(--nogal);padding:clamp(70px,7vw,120px) var(--pad)}
 .ob-tu__label{opacity:.6;margin-bottom:clamp(24px,2.6vw,40px)}
 .ob-tu__list{list-style:none;margin:0;padding:0}
-.ob-tu__item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:baseline;column-gap:clamp(16px,2.4vw,40px);padding:clamp(14px,1.4vw,22px) 0;border-bottom:1px solid rgba(230,229,224,.18)}
+.ob-tu__item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:baseline;column-gap:clamp(16px,2.4vw,40px);padding:clamp(14px,1.4vw,22px) 0;border-bottom:1px solid rgba(56,38,28,.2)}
 .ob-tu__n,.ob-tu__line{transition:opacity .4s ease}
-.ob-tu__list li:first-child .ob-tu__item{border-top:1px solid rgba(230,229,224,.18)}
+.ob-tu__list li:first-child .ob-tu__item{border-top:1px solid rgba(56,38,28,.2)}
 .ob-tu__n{font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.55}
 .ob-tu__name{font-family:var(--serif);font-size:clamp(36px,4.6vw,72px);line-height:1;letter-spacing:-.02em;transition:transform .7s var(--ease-out),opacity .4s ease}
 .ob-tu__line{font-family:var(--serif);font-size:clamp(16px,1.3vw,20px);opacity:.6}
@@ -182,42 +182,45 @@
 .ob-reason__t{margin-top:auto;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,50px);line-height:.95;letter-spacing:-.01em}
 .ob-reason__x{margin-top:14px;font-size:14px;line-height:1.5;opacity:.8}
 
-/* ---------- Inversores: armá tu consulta ---------- */
+/* ---------- Tu consulta: el cierre de las cuatro páginas ---------- */
 .ob-calc{background:var(--nogal);color:var(--gris)}
-.ob-calc__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"h h h" "f f o";gap:clamp(30px,3.4vw,60px) clamp(24px,3vw,60px);padding:clamp(80px,8vw,130px) var(--pad)}
+.ob-calc__inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"h h" "f o";gap:clamp(30px,3.4vw,60px) clamp(30px,4vw,80px);padding:clamp(80px,8vw,130px) var(--pad)}
 .ob-calc__head{grid-area:h;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26em);align-items:end;gap:14px 40px}
 .ob-calc__head .label{grid-column:1 / -1;opacity:.6}
 .ob-calc__title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,66px);line-height:.95;letter-spacing:-.01em}
 .ob-calc__desc{font-size:clamp(13px,.95vw,15px);line-height:1.5;opacity:.7;padding-bottom:.35em}
-.ob-calc__form{grid-area:f;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.4vw,36px) clamp(20px,2.4vw,40px);align-content:start}
-.ob-field{margin:0;padding:0;border:0;min-width:0}
-.ob-field:first-child{grid-column:1 / -1}
+.ob-calc__form{grid-area:f;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,2.6vw,38px) clamp(20px,2.4vw,40px);align-content:start}
+.ob-field{margin:0;padding:0;border:0;min-width:0;grid-column:1 / -1}
+.ob-field--num{grid-column:auto}
 .ob-field__l{display:block;margin-bottom:14px;padding:0;font-family:var(--wide);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.ob-field__l small{font-family:var(--sans,inherit);font-size:11px;letter-spacing:0;text-transform:none;opacity:.8}
 .ob-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ob-chip{position:relative;cursor:pointer}
 .ob-chip input{position:absolute;opacity:0;pointer-events:none}
 .ob-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(230,229,224,.35);border-radius:999px;font-family:var(--serif);font-size:clamp(16px,1.25vw,19px);transition:background .3s,color .3s,border-color .3s}
 .ob-chip input:checked + span{background:var(--gris);color:var(--nogal);border-color:var(--gris)}
 .ob-chip input:focus-visible + span{outline:2px solid var(--arena);outline-offset:3px}
-.ob-step-in{display:flex;align-items:center;justify-content:space-between;max-width:260px;padding:6px;border:1px solid rgba(230,229,224,.35);border-radius:999px}
+.ob-input{width:100%;max-width:420px;min-height:48px;padding:0 18px;border:1px solid rgba(230,229,224,.35);border-radius:999px;background:transparent;color:var(--gris);font:inherit;font-family:var(--serif);font-size:18px;outline:none;transition:border-color .3s}
+.ob-input::placeholder{color:var(--gris);opacity:.4}
+.ob-input:focus{border-color:var(--gris)}
+.ob-step-in{display:flex;align-items:center;justify-content:space-between;max-width:240px;padding:6px;border:1px solid rgba(230,229,224,.35);border-radius:999px}
 .ob-step-in__b{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;transition:background .3s,color .3s}
-.ob-step-in__v{font-family:var(--serif);font-size:clamp(30px,2.6vw,40px);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.ob-step-in__v{font-family:var(--serif);font-size:clamp(28px,2.4vw,36px);line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .ob-toggle{grid-column:1 / -1;display:inline-flex;align-items:center;gap:14px;cursor:pointer;font-size:15px}
 .ob-toggle input{position:absolute;opacity:0;pointer-events:none}
-.ob-toggle__sw{position:relative;width:48px;height:28px;flex:none;border-radius:999px;border:1px solid rgba(230,229,224,.4);transition:background .3s}
-.ob-toggle__sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--gris);transition:transform .45s var(--ease-out)}
+.ob-toggle__sw{position:relative;width:48px;height:28px;flex:none;border-radius:999px;border:1px solid rgba(230,229,224,.4);transition:background .3s,border-color .3s}
+.ob-toggle__sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--gris);transition:transform .45s var(--ease-out),background .3s}
 .ob-toggle input:checked + .ob-toggle__sw{background:var(--gris);border-color:var(--gris)}
-.ob-toggle input:checked + .ob-toggle__sw::after{background:var(--nogal)}
-.ob-toggle input:checked + .ob-toggle__sw::after{transform:translateX(20px)}
+.ob-toggle input:checked + .ob-toggle__sw::after{transform:translateX(20px);background:var(--nogal)}
 .ob-toggle input:focus-visible + .ob-toggle__sw{outline:2px solid var(--arena);outline-offset:3px}
-.ob-calc__out{grid-area:o;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.2vw,34px);border-radius:var(--radius);background:rgba(230,229,224,.07);box-shadow:inset 0 0 0 1px rgba(230,229,224,.14)}
-.ob-calc__out .label{opacity:.6}
-.ob-calc__total{display:flex;align-items:baseline;gap:12px;margin-top:16px;font-family:var(--serif);font-size:clamp(90px,10vw,150px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
-.ob-calc__total small{font-family:var(--wide);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.ob-calc__sum{margin-top:18px;font-size:15px;line-height:1.45;opacity:.85}
-.ob-calc__btn{margin-top:auto}
-.ob-calc__out .ob-calc__btn{margin-top:28px}
+.ob-calc__out{grid-area:o;align-self:start;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.2vw,34px);border-radius:var(--radius);background:rgba(230,229,224,.07);box-shadow:inset 0 0 0 1px rgba(230,229,224,.14)}
+.ob-calc__out > .label{opacity:.6}
+.ob-calc__msg{margin-top:16px;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.25;letter-spacing:-.005em;overflow-wrap:anywhere}
+.ob-calc__btn{margin-top:26px}
 .ob-calc__note{margin-top:12px;font-size:12px;line-height:1.4;opacity:.55}
+.ob-calc__have{width:100%;margin-top:26px;padding-top:18px;border-top:1px solid rgba(230,229,224,.16)}
+.ob-calc__have-t{font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:10px}
+.ob-calc__have ul{margin:0;padding:0 0 0 16px;font-size:14px;line-height:1.6;opacity:.85}
 
 /* CTA */
 .ob-cta{background:var(--gris)}
@@ -258,7 +261,10 @@
   .ob-guar__sep{width:100%;height:1px}
   .ob-calc__inner{grid-template-columns:1fr;grid-template-areas:"h" "f" "o"}
   .ob-calc__head{grid-template-columns:1fr}
-  .ob-calc__form{grid-template-columns:1fr}
+  .ob-calc__form{grid-template-columns:1fr 1fr}
   .ob-tu__item{grid-template-columns:40px 1fr}
   .ob-tu__line{grid-column:2}
 }
+
+/* Entrada: el título un punto más chico que en los catálogos */
+.page-obra.has-intro .lm-hero__title{font-size:clamp(42px,7vw,108px)}
