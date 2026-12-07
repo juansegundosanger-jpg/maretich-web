@@ -153,9 +153,11 @@ function initIntro() {
   const split = () => {
     const edge = intro.getBoundingClientRect().bottom;
     const r = title.getBoundingClientRect();
-    const white = Math.max(0, Math.min(r.height, edge - r.top));
-    ghost.style.clipPath = `inset(0 0 ${r.height - white}px 0)`;
-    base.style.clipPath = `inset(${white}px 0 0 0)`;
+    // el recorte se agranda hacia afuera para no comerse los trazos que bajan de la línea (la j de Herrajes, la g, la p)
+    const pad = parseFloat(getComputedStyle(title).fontSize) * 0.35;
+    const cut = Math.max(-pad, Math.min(r.height + pad, edge - r.top));
+    ghost.style.clipPath = `inset(${-pad}px ${-pad}px ${r.height - cut}px ${-pad}px)`;
+    base.style.clipPath = `inset(${cut}px ${-pad}px ${-pad}px ${-pad}px)`;
   };
   calc();
   gsap.set(title, { y: -S });
