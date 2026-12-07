@@ -1,23 +1,15 @@
 /* =========================================================
-   Maretich · Herrajes de la línea pre-diseñada
-   Usa las piezas del catálogo (linea.css); acá sólo el listado de cada sección y el panel de consulta.
+   Maretich · Herrajes de la línea pre-diseñada (contenido del catálogo impreso, capítulo 05)
+   Usa las piezas del catálogo (linea.css): cabecera de familia y tarjetas que se abren.
    ========================================================= */
-.hw-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(56,38,28,.16)}
-.hw a{position:relative;display:grid;grid-template-columns:minmax(110px,.32fr) minmax(0,.7fr) minmax(0,1fr) auto;align-items:baseline;column-gap:clamp(14px,2vw,32px);padding:clamp(16px,1.6vw,22px) clamp(10px,1vw,16px);border-bottom:1px solid rgba(56,38,28,.16);border-radius:calc(var(--radius) * .6);transition:background .4s ease}
-.hw__fam{font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
-.hw__name{font-family:var(--serif);font-size:clamp(22px,1.8vw,28px);line-height:1.05}
-.hw__txt{font-size:14px;line-height:1.45;color:var(--muted)}
-.hw__cta{align-self:center;padding:8px 14px;border:1px solid rgba(56,38,28,.3);border-radius:999px;font-family:var(--wide);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
-.hw-panel__cta{margin-top:4px;max-width:100%;white-space:normal;text-align:left;line-height:1.25;padding-top:12px;padding-bottom:12px}
-@media (hover:hover) and (pointer:fine){
-  .hw a:hover{background:rgba(56,38,28,.045)}
-  .hw a:hover .hw__cta{background:var(--bordo);border-color:var(--bordo);color:var(--gris)}
-}
-@media (max-width:900px){
-  .hw a{grid-template-columns:1fr auto;row-gap:6px}
-  .hw__fam{grid-column:1 / -1}
-  .hw__txt{grid-column:1 / -1}
-  .hw__cta{grid-row:2;grid-column:2}
-}
-.hw-list--single .hw a{grid-template-columns:minmax(0,.6fr) minmax(0,1fr) auto}
-@media (max-width:900px){.hw-list--single .hw a{grid-template-columns:1fr auto}.hw-list--single .hw__cta{grid-row:1}}
+/* ocho familias: secciones un poco más compactas que las materialidades de interior */
+.mat--hw{padding:clamp(40px,4vw,64px) 0 clamp(30px,3vw,48px)}
+.mat--hw .mat__head{margin-bottom:clamp(24px,2.6vw,40px)}
+.mat--hw .mat__title{font-size:clamp(38px,4.2vw,62px)}
+/* las piezas recortadas (libre-ocupado y burletes) se muestran enteras sobre el gris */
+.feat--fit .feat__media{background:#e6e5e0;box-shadow:inset 0 0 0 1px rgba(56,38,28,.08)}
+.feat--fit .feat__media img:first-child{object-fit:contain;padding:4%}
+.fd__stage--fit{background:#e6e5e0}
+.fd__stage--fit .fd__main{object-fit:contain;padding:6%}
+/* índice de la entrada: ocho familias en dos filas */
+.lm-index--hw{flex-wrap:wrap;row-gap:10px}
