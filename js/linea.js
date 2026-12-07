@@ -46,6 +46,7 @@ function initHero() {
     gsap.from(['.lm-hero__lead', '.lm-index li'], { autoAlpha: 0, y: 16, duration: 1.1, stagger: 0.06, ease: EASE_OUT, scrollTrigger: { trigger: '.lm-hero', start: 'top 70%' } });
     return;
   }
+  if (!$('.lm-hero__title')) return;
   const title = new SplitText('.lm-hero__title', { type: 'lines', mask: 'lines' });
   const tl = gsap.timeline({ delay: 0.15 });
   tl.from(title.lines, { yPercent: 140, duration: 1.4, ease: 'casa' })
@@ -110,7 +111,7 @@ function initCursor() {
   const c = $('.drag-cursor');
   if (!c || !finePointer) return;
   // solo aparece sobre las fotos que se pueden arrastrar (no en toda la tira ni en el resto de la página)
-  const SEL = '.cat__img, .feat:not(.is-open) .feat__media';
+  const SEL = '.cat__img, .feat:not(.is-open) .feat__media, [data-drag-cursor]';
   const xTo = gsap.quickTo(c, 'x', { duration: 0.45, ease: 'power3' });
   const yTo = gsap.quickTo(c, 'y', { duration: 0.45, ease: 'power3' });
   let px = -999, py = -999, shown = false, pressed = false;
@@ -467,6 +468,9 @@ function initNav() {
   initTexts();
   initFooter();
   initNav();
+  // las páginas que suman módulos propios (pre-diseñada, tu obra) los arman acá, antes del último refresh
+  window.MARETICH = { smoother, goTo, initDrag, EASE_OUT, reduce, finePointer };
+  document.dispatchEvent(new CustomEvent('linea:ready'));
   ScrollTrigger.refresh();
   // si se llega con #interior, #exterior, etc., ir directo a esa fila
   const t = location.hash && document.querySelector(location.hash);

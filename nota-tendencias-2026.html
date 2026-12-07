@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=33">
+  <link rel="stylesheet" href="css/style.css?v=36">
   <link rel="stylesheet" href="css/linea.css?v=14">
   <link rel="stylesheet" href="css/paginas.css?v=8">
 </head>
@@ -22,9 +22,9 @@
   <header class="nav" data-theme="dark">
     <a href="index.html" class="nav__logo" aria-label="Maretich, inicio"><span data-svg="assets/logo-full.svg?v=8"></span></a>
     <nav class="nav__menu" id="menu" aria-label="Principal">
-      <a href="index.html#lineas">Catálogo</a>
+      <div class="nav__group"><button type="button" class="nav__drop" aria-expanded="false">Catálogo<span class="nav__caret" aria-hidden="true"></span></button><div class="nav__sub"><a href="a-medida.html">Línea a medida</a><a href="pre-disenada.html">Línea pre-diseñada</a></div></div>
       <a href="proyectos.html">Proyectos</a>
-      <a href="index.html#tu-obra">Tu obra</a>
+      <div class="nav__group"><button type="button" class="nav__drop" aria-expanded="false">Tu obra<span class="nav__caret" aria-hidden="true"></span></button><div class="nav__sub"><a href="viviendas-familiares.html">Viviendas familiares</a><a href="arquitectos.html">Arquitectos</a><a href="grandes-obras.html">Grandes obras</a><a href="inversores.html">Inversores</a></div></div>
       <a href="empresa.html">Empresa</a>
       <a href="novedades.html" aria-current="page">Novedades</a>
       <a href="contacto.html">Contacto</a>
@@ -120,7 +120,7 @@
         <div class="footer__main">
           <nav class="footer__quick" aria-label="Accesos">
             <a href="a-medida.html"><sup>01</sup><span>Línea a medida</span></a>
-            <a href="index.html#lineas"><sup>02</sup><span>Línea pre-diseñada</span></a>
+            <a href="pre-disenada.html"><sup>02</sup><span>Línea pre-diseñada</span></a>
             <a href="proyectos.html"><sup>03</sup><span>Proyectos</span></a>
             <a href="https://wa.me/5493516505913" target="_blank" rel="noopener"><sup>04</sup><span>Consultar por WhatsApp</span></a>
           </nav>
@@ -147,5 +147,6 @@
   <script src="vendor/gsap-bundle.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
   <script src="js/paginas.js?v=4"></script>
+  <script src="js/nav.js?v=1"></script>
 </body>
 </html>

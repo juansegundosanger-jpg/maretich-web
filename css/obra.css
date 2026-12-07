@@ -1,0 +1,264 @@
+/* =========================================================
+   Maretich · Tu obra (Viviendas familiares, Arquitectos, Grandes obras, Inversores)
+   Misma entrada y misma grilla que los catálogos (linea.css); cada página suma su módulo propio.
+   ========================================================= */
+.page-obra main{background:var(--gris)}
+
+/* ---------- Cabecera de sección ---------- */
+.ob-head{display:grid;grid-template-columns:auto 1fr minmax(0,26em) auto;align-items:end;column-gap:clamp(16px,2.4vw,40px);margin:0 var(--pad) clamp(30px,3.4vw,54px);padding-top:clamp(18px,1.6vw,24px);border-top:1px solid rgba(56,38,28,.2)}
+.ob-head__n{align-self:start;padding-top:.7em;font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.55}
+.ob-head__title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,66px);line-height:.95;letter-spacing:-.01em}
+.ob-head__desc{font-size:clamp(13px,.95vw,15px);line-height:1.5;color:var(--muted);padding-bottom:.35em}
+.ob-head__link{position:relative;padding-bottom:.45em;font-family:var(--wide);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.ob-head__link::after{content:"";position:absolute;left:0;right:0;bottom:.2em;height:1px;background:currentColor;transform-origin:left}
+[data-nav="light"] .ob-head{border-top-color:rgba(230,229,224,.22)}
+[data-nav="light"] .ob-head__desc{color:inherit;opacity:.7}
+
+/* ---------- La situación ---------- */
+.ob-say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22em);gap:clamp(20px,3vw,60px) clamp(40px,6vw,110px);align-items:end;padding:clamp(70px,7vw,120px) var(--pad) clamp(70px,7vw,120px)}
+.ob-say__label{grid-column:1 / -1;opacity:.55}
+.ob-say__text{font-family:var(--serif);font-size:clamp(32px,3.6vw,56px);line-height:1.04;letter-spacing:-.015em;color:var(--nogal)}
+.ob-key{color:var(--bordo)}
+.ob-say__text .w{opacity:.16}
+.ob-say__side{font-size:clamp(14px,1.05vw,16px);line-height:1.5;color:var(--muted);padding-bottom:.4em}
+
+/* ---------- Cuándo consultar: línea de tiempo ---------- */
+.ob-when{padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,120px)}
+.ob-rail{position:relative;margin:0 var(--pad)}
+.ob-rail__line{position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(56,38,28,.2)}
+.ob-rail__line i{position:absolute;left:0;top:-.5px;height:2px;width:100%;background:var(--bordo);transform:scaleX(0);transform-origin:left}
+.ob-rail__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--count,4),minmax(0,1fr));gap:clamp(16px,2vw,36px)}
+.ob-stage{position:relative;padding-top:clamp(40px,3.6vw,56px);transition:opacity .6s ease}
+.ob-stage__dot{position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:var(--gris);box-shadow:inset 0 0 0 1px rgba(56,38,28,.45);transition:background .5s,box-shadow .5s,transform .6s var(--ease-out)}
+.ob-stage__n{font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.55}
+.ob-stage__t{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,38px);line-height:1;letter-spacing:-.01em}
+.ob-stage__x{margin-top:12px;max-width:22em;font-size:14px;line-height:1.5;color:var(--muted)}
+.ob-stage__tag{display:inline-block;white-space:nowrap;margin-top:16px;padding:8px 13px;border-radius:999px;background:var(--bordo);color:var(--gris);font-family:var(--wide);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.ob-stage.is-best .ob-stage__dot{background:var(--bordo);box-shadow:0 0 0 6px rgba(79,25,39,.14);transform:scale(1.25)}
+.ob-stage.is-best .ob-stage__t{color:var(--bordo)}
+.ob-rail.is-done .ob-stage:not(.is-best){opacity:.55}
+
+/* ---------- Qué traer ---------- */
+.ob-bring{padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,120px)}
+.ob-bring__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,80px);margin:0 var(--pad);align-items:stretch}
+.ob-bring__img{position:relative;min-height:clamp(380px,46vw,620px);overflow:hidden;border-radius:var(--radius);background:rgba(56,38,28,.08)}
+.ob-bring__img img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.ob-bring__side{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.ob-bring__list{list-style:none;margin:0;padding:0;counter-reset:b}
+.ob-bring__list li{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"n t" "n x";column-gap:12px;padding:clamp(18px,1.8vw,26px) 0;border-bottom:1px solid rgba(56,38,28,.2)}
+.ob-bring__list li:first-child{border-top:1px solid rgba(56,38,28,.2)}
+.ob-bring__n{grid-area:n;font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.55;padding-top:.6em}
+.ob-bring__t{grid-area:t;font-family:var(--serif);font-size:clamp(24px,2.2vw,34px);line-height:1.05;letter-spacing:-.01em}
+.ob-bring__x{grid-area:x;margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ob-bring__cta{align-self:flex-start}
+
+/* ---------- Tira de obras ---------- */
+.ob-strip-sec{padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,120px)}
+.ob-strip{margin:0;padding:0 var(--pad);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ob-strip::-webkit-scrollbar{display:none}
+.ob-strip.is-dragging{cursor:grabbing}
+.ob-strip.is-dragging .ob-card{pointer-events:none}
+.ob-strip__track{display:flex;gap:clamp(14px,1.4vw,22px);width:max-content;padding-right:var(--pad)}
+.ob-card{display:block;width:clamp(240px,22vw,330px);flex:none;-webkit-user-drag:none}
+.ob-card:nth-child(3n+2){margin-top:clamp(30px,3.4vw,60px)}
+.ob-card__img{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);background:rgba(56,38,28,.08)}
+.ob-card__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out);-webkit-user-drag:none;user-select:none}
+.ob-card__name{display:block;margin-top:16px;font-family:var(--serif);font-size:clamp(22px,1.8vw,28px);line-height:1}
+.ob-card__meta{display:block;margin-top:8px;font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+
+/* ---------- Etapas: la pantalla queda fija y las tarjetas corren de derecha a izquierda ---------- */
+.ob-steps{background:var(--gris)}
+.ob-steps__stage{position:relative;padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,110px);overflow:hidden}
+.ob-steps__track{display:flex;gap:clamp(14px,1.4vw,22px);width:max-content;padding:0 var(--pad);will-change:transform}
+.ob-step{width:clamp(270px,25vw,370px);flex:none;display:flex;flex-direction:column;padding:clamp(16px,1.4vw,22px);border-radius:var(--radius);background:rgba(56,38,28,.05)}
+.ob-step__n{font-family:var(--serif);font-size:clamp(40px,3.6vw,56px);line-height:.85;letter-spacing:-.02em;font-variant-numeric:oldstyle-nums}
+.ob-step__n span{font-family:var(--wide);font-size:10px;letter-spacing:.06em;opacity:.45;margin-left:6px;vertical-align:top}
+.ob-step__img{margin-top:clamp(18px,1.8vw,26px);aspect-ratio:4/3;overflow:hidden;border-radius:calc(var(--radius) * .75)}
+.ob-step__img img{width:100%;height:100%;object-fit:cover}
+.ob-step__t{margin-top:18px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2vw,30px);line-height:1}
+.ob-step__x{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ob-steps__bar{position:relative;height:1px;margin:clamp(30px,3vw,46px) var(--pad) 0;background:rgba(56,38,28,.2)}
+.ob-steps__bar i{position:absolute;inset:-.5px 0;height:2px;background:var(--nogal);transform:scaleX(0);transform-origin:left}
+/* pocas etapas: grilla quieta */
+.ob-steps--grid .ob-steps__track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto}
+.ob-steps--grid .ob-step{width:auto;min-height:clamp(240px,22vw,320px)}
+.ob-steps--grid .ob-step__t{margin-top:auto}
+.ob-steps--grid .ob-steps__bar{display:none}
+
+/* ---------- La línea que conviene ---------- */
+.ob-line{padding:clamp(20px,2vw,40px) var(--pad) clamp(70px,7vw,110px)}
+.ob-line__card{position:relative;display:block;height:clamp(440px,74vh,700px);overflow:hidden;border-radius:var(--radius);background:var(--nogal);color:var(--gris)}
+.ob-line__img{position:absolute;inset:0}
+.ob-line__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease-out)}
+.ob-line__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,12,8,.7) 0%,rgba(20,12,8,.3) 46%,rgba(20,12,8,0) 72%)}
+.ob-line__n{position:absolute;right:clamp(18px,2vw,30px);top:clamp(16px,1.8vw,26px);font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.8}
+.ob-line__body{position:absolute;left:clamp(22px,3.4vw,56px);bottom:clamp(22px,3.4vw,56px);display:flex;flex-direction:column;align-items:flex-start;max-width:34em}
+.ob-line__body .label{opacity:.8}
+.ob-line__title{margin-top:14px;font-family:var(--serif);font-size:clamp(46px,5.6vw,86px);line-height:.92;letter-spacing:-.02em}
+.ob-line__txt{margin-top:16px;font-size:clamp(14px,1.1vw,17px);line-height:1.45;opacity:.9}
+.ob-line__pill{margin-top:clamp(20px,2.2vw,30px)}
+.ob-line__aside{margin-top:18px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ob-line__aside a{color:var(--nogal);border-bottom:1px solid currentColor}
+
+/* ---------- Tu obra: las cuatro puertas ---------- */
+.ob-tu{background:var(--nogal);color:var(--gris);padding:clamp(70px,7vw,120px) var(--pad)}
+.ob-tu__label{opacity:.6;margin-bottom:clamp(24px,2.6vw,40px)}
+.ob-tu__list{list-style:none;margin:0;padding:0}
+.ob-tu__item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:baseline;column-gap:clamp(16px,2.4vw,40px);padding:clamp(14px,1.4vw,22px) 0;border-bottom:1px solid rgba(230,229,224,.18)}
+.ob-tu__n,.ob-tu__line{transition:opacity .4s ease}
+.ob-tu__list li:first-child .ob-tu__item{border-top:1px solid rgba(230,229,224,.18)}
+.ob-tu__n{font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.55}
+.ob-tu__name{font-family:var(--serif);font-size:clamp(36px,4.6vw,72px);line-height:1;letter-spacing:-.02em;transition:transform .7s var(--ease-out),opacity .4s ease}
+.ob-tu__line{font-family:var(--serif);font-size:clamp(16px,1.3vw,20px);opacity:.6}
+.ob-tu__item[aria-current="page"] .ob-tu__name{opacity:.35}
+.ob-tu__item[aria-current="page"] .ob-tu__line::after{content:" · Estás acá";font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- Grandes obras: capacidad ---------- */
+.ob-cap{padding:clamp(20px,2vw,40px) 0 clamp(70px,7vw,120px)}
+.ob-cap__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin:0 var(--pad);align-items:center}
+.ob-cap__img{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius)}
+.ob-cap__img img{width:100%;height:100%;object-fit:cover}
+.ob-cap__img figcaption{position:absolute;left:16px;bottom:14px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.ob-nums{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.4vw,56px) clamp(20px,2.4vw,40px);margin:0}
+.ob-num{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid rgba(56,38,28,.2)}
+.ob-num dd{margin:0;font-family:var(--serif);font-size:clamp(60px,6.6vw,100px);line-height:.85;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.ob-num dd small{font-family:var(--wide);font-size:.16em;letter-spacing:.04em;margin-left:6px;vertical-align:top}
+.ob-num dt{font-family:var(--wide);font-size:10.5px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- Grandes obras: condominios ---------- */
+.ob-cases{padding:clamp(20px,2vw,40px) 0 clamp(70px,7vw,120px)}
+.ob-case{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin:0 var(--pad);align-items:center}
+.ob-case + .ob-case{margin-top:clamp(70px,8vw,130px)}
+.ob-case--rev .ob-case__imgs{order:2}
+.ob-case__imgs{position:relative;height:clamp(420px,46vw,660px)}
+.ob-case__img{position:absolute;overflow:hidden;border-radius:var(--radius);background:rgba(56,38,28,.08)}
+.ob-case__img img{width:100%;height:100%;object-fit:cover}
+.ob-case__img--a{left:0;top:0;width:64%;height:100%}
+.ob-case__img--b{right:0;top:0;width:32%;height:48%}
+.ob-case__img--c{right:0;bottom:0;width:32%;height:48%}
+.ob-case__n{opacity:.55}
+.ob-case__t{margin-top:14px;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.2vw,64px);line-height:.95;letter-spacing:-.015em}
+.ob-case__x{margin-top:18px;max-width:30em;font-size:clamp(14px,1.05vw,16px);line-height:1.55;color:var(--muted)}
+.ob-case__data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.ob-case__data div{padding-top:10px;border-top:1px solid rgba(56,38,28,.2)}
+.ob-case__data dt{font-family:var(--wide);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin-bottom:5px}
+.ob-case__data dd{margin:0;font-size:13.5px;line-height:1.35}
+.ob-case__link{position:relative;display:inline-block;margin-top:26px;padding-bottom:4px;font-family:var(--wide);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ob-case__link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left}
+
+/* ---------- Grandes obras: garantía ---------- */
+.ob-guar{background:var(--bordo);color:var(--gris)}
+.ob-guar__inner{padding:clamp(80px,8vw,130px) var(--pad)}
+.ob-guar__inner > .label{opacity:.7}
+.ob-guar__row{display:flex;align-items:flex-end;gap:clamp(30px,5vw,90px);margin-top:clamp(24px,2.6vw,40px)}
+.ob-guar__item{display:flex;flex-direction:column;gap:14px}
+.ob-guar__big{font-family:var(--serif);font-size:clamp(64px,8.4vw,130px);line-height:.85;letter-spacing:-.03em;white-space:nowrap}
+.ob-guar__cap{font-family:var(--wide);font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.ob-guar__sep{align-self:stretch;width:1px;background:rgba(230,229,224,.3)}
+.ob-guar__txt{margin-top:clamp(30px,3vw,46px);max-width:30em;font-size:clamp(14px,1.05vw,16px);line-height:1.5;opacity:.8}
+
+/* ---------- Arquitectos: ficha técnica ---------- */
+.ob-spec{padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,120px)}
+.ob-spec__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.4vw,22px);margin:0 var(--pad)}
+.ob-spec__col{display:flex;flex-direction:column;padding:clamp(20px,2.2vw,36px);border-radius:var(--radius);background:rgba(56,38,28,.05)}
+.ob-spec__col:last-child{background:var(--nogal);color:var(--gris)}
+.ob-spec__line{display:flex;flex-direction:column;gap:8px;font-family:var(--serif);font-size:clamp(34px,3.2vw,50px);line-height:.95;letter-spacing:-.01em}
+.ob-spec__line span{font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.ob-spec__list{margin:clamp(22px,2.4vw,36px) 0 0}
+.ob-spec__list div{display:grid;grid-template-columns:minmax(120px,.42fr) minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid rgba(56,38,28,.16)}
+.ob-spec__col:last-child .ob-spec__list div{border-top-color:rgba(230,229,224,.16)}
+.ob-spec__list dt{font-family:var(--wide);font-size:10px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.ob-spec__list dd{margin:0;font-size:14px;line-height:1.45}
+.ob-spec__link{position:relative;align-self:flex-start;margin-top:auto;padding-top:26px;font-family:var(--wide);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ob-spec__link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform-origin:left}
+
+/* ---------- Inversores: razones ---------- */
+.ob-reasons{padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,120px)}
+.ob-reasons__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,22px);margin:0 var(--pad)}
+.ob-reason{display:flex;flex-direction:column;min-height:clamp(300px,30vw,420px);padding:clamp(18px,1.8vw,28px);border-radius:var(--radius);background:var(--arena)}
+.ob-reason:nth-child(2){background:var(--nogal);color:var(--gris)}
+.ob-reason:nth-child(3){background:var(--bordo);color:var(--gris)}
+.ob-reason__n{font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.6}
+.ob-reason__t{margin-top:auto;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,50px);line-height:.95;letter-spacing:-.01em}
+.ob-reason__x{margin-top:14px;font-size:14px;line-height:1.5;opacity:.8}
+
+/* ---------- Inversores: armá tu consulta ---------- */
+.ob-calc{background:var(--nogal);color:var(--gris)}
+.ob-calc__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"h h h" "f f o";gap:clamp(30px,3.4vw,60px) clamp(24px,3vw,60px);padding:clamp(80px,8vw,130px) var(--pad)}
+.ob-calc__head{grid-area:h;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26em);align-items:end;gap:14px 40px}
+.ob-calc__head .label{grid-column:1 / -1;opacity:.6}
+.ob-calc__title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,66px);line-height:.95;letter-spacing:-.01em}
+.ob-calc__desc{font-size:clamp(13px,.95vw,15px);line-height:1.5;opacity:.7;padding-bottom:.35em}
+.ob-calc__form{grid-area:f;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.4vw,36px) clamp(20px,2.4vw,40px);align-content:start}
+.ob-field{margin:0;padding:0;border:0;min-width:0}
+.ob-field:first-child{grid-column:1 / -1}
+.ob-field__l{display:block;margin-bottom:14px;padding:0;font-family:var(--wide);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.ob-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ob-chip{position:relative;cursor:pointer}
+.ob-chip input{position:absolute;opacity:0;pointer-events:none}
+.ob-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(230,229,224,.35);border-radius:999px;font-family:var(--serif);font-size:clamp(16px,1.25vw,19px);transition:background .3s,color .3s,border-color .3s}
+.ob-chip input:checked + span{background:var(--gris);color:var(--nogal);border-color:var(--gris)}
+.ob-chip input:focus-visible + span{outline:2px solid var(--arena);outline-offset:3px}
+.ob-step-in{display:flex;align-items:center;justify-content:space-between;max-width:260px;padding:6px;border:1px solid rgba(230,229,224,.35);border-radius:999px}
+.ob-step-in__b{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;transition:background .3s,color .3s}
+.ob-step-in__v{font-family:var(--serif);font-size:clamp(30px,2.6vw,40px);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.ob-toggle{grid-column:1 / -1;display:inline-flex;align-items:center;gap:14px;cursor:pointer;font-size:15px}
+.ob-toggle input{position:absolute;opacity:0;pointer-events:none}
+.ob-toggle__sw{position:relative;width:48px;height:28px;flex:none;border-radius:999px;border:1px solid rgba(230,229,224,.4);transition:background .3s}
+.ob-toggle__sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--gris);transition:transform .45s var(--ease-out)}
+.ob-toggle input:checked + .ob-toggle__sw{background:var(--gris);border-color:var(--gris)}
+.ob-toggle input:checked + .ob-toggle__sw::after{background:var(--nogal)}
+.ob-toggle input:checked + .ob-toggle__sw::after{transform:translateX(20px)}
+.ob-toggle input:focus-visible + .ob-toggle__sw{outline:2px solid var(--arena);outline-offset:3px}
+.ob-calc__out{grid-area:o;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.2vw,34px);border-radius:var(--radius);background:rgba(230,229,224,.07);box-shadow:inset 0 0 0 1px rgba(230,229,224,.14)}
+.ob-calc__out .label{opacity:.6}
+.ob-calc__total{display:flex;align-items:baseline;gap:12px;margin-top:16px;font-family:var(--serif);font-size:clamp(90px,10vw,150px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.ob-calc__total small{font-family:var(--wide);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ob-calc__sum{margin-top:18px;font-size:15px;line-height:1.45;opacity:.85}
+.ob-calc__btn{margin-top:auto}
+.ob-calc__out .ob-calc__btn{margin-top:28px}
+.ob-calc__note{margin-top:12px;font-size:12px;line-height:1.4;opacity:.55}
+
+/* CTA */
+.ob-cta{background:var(--gris)}
+
+@media (hover:hover) and (pointer:fine){
+  .ob-head__link:hover::after,.ob-case__link:hover::after,.ob-spec__link:hover::after{animation:lm-line .7s var(--ease-out)}
+  .ob-card:hover .ob-card__img img{transform:scale(1.05)}
+  .ob-line__card:hover .ob-line__img img{transform:scale(1.04)}
+  .ob-tu__list:hover .ob-tu__item > *{opacity:.45}
+  .ob-tu__list .ob-tu__item:hover > *{opacity:1}
+  .ob-tu__item:hover .ob-tu__name{transform:translateX(18px)}
+  .ob-step-in__b:hover{background:var(--gris);color:var(--nogal)}
+  .ob-chip:hover span{border-color:var(--gris)}
+  .ob-line__aside a:hover{color:var(--bordo)}
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .ob-head{grid-template-columns:auto 1fr;row-gap:12px}
+  .ob-head__desc,.ob-head__link{grid-column:1 / -1;justify-self:start}
+  .ob-say{grid-template-columns:1fr}
+  .ob-rail__line{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .ob-rail__line i{width:2px;height:100%;transform:scaleY(0);transform-origin:top}
+  .ob-rail__list{grid-template-columns:1fr;gap:34px}
+  .ob-stage{padding:0 0 0 38px}
+  .ob-stage__dot{top:4px}
+  .ob-bring__grid,.ob-cap__grid,.ob-case,.ob-spec__grid,.ob-reasons__grid{grid-template-columns:1fr}
+  .ob-case--rev .ob-case__imgs{order:0}
+  .ob-case__imgs{height:110vw}
+  .ob-case__data{grid-template-columns:1fr 1fr}
+  .ob-card{width:68vw}
+  .ob-card:nth-child(3n+2){margin-top:0}
+  .ob-steps__track{overflow-x:auto;width:auto;scrollbar-width:none}
+  .ob-steps--grid .ob-steps__track{grid-template-columns:1fr}
+  .ob-step{width:76vw}
+  .ob-steps__bar{display:none}
+  .ob-guar__row{flex-direction:column;align-items:flex-start}
+  .ob-guar__sep{width:100%;height:1px}
+  .ob-calc__inner{grid-template-columns:1fr;grid-template-areas:"h" "f" "o"}
+  .ob-calc__head{grid-template-columns:1fr}
+  .ob-calc__form{grid-template-columns:1fr}
+  .ob-tu__item{grid-template-columns:40px 1fr}
+  .ob-tu__line{grid-column:2}
+}

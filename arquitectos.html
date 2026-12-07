@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitectos · Maretich</title>
+  <meta name="claude:search" content="Página para estudios de arquitectura: cuándo consultar, cómo se trabaja con el estudio en cinco etapas, ficha técnica de las dos líneas y obras. Landing por tipo de cliente con etapas que pasan de lado al hacer scroll.">
+  <meta name="description" content="Cómo trabaja Maretich con estudios de arquitectura: desde el anteproyecto, con fichas técnicas, muestras, relevamiento en obra y puertas de madera a medida.">
+  <meta name="theme-color" content="#e6e5e0">
+  <link rel="icon" href="assets/isologo.svg?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/linea.css?v=14">
+  <link rel="stylesheet" href="css/obra.css?v=1">
+</head>
+<body class="page-linea page-cat page-obra page-obra--arquitectos has-intro js-wait">
+
+  <!-- Navegación -->
+  <header class="nav" data-theme="dark">
+    <a href="index.html" class="nav__logo" aria-label="Maretich, inicio"><span data-svg="assets/logo-full.svg?v=8"></span></a>
+    <nav class="nav__menu" id="menu" aria-label="Principal">
+      <div class="nav__group"><button type="button" class="nav__drop" aria-expanded="false">Catálogo<span class="nav__caret" aria-hidden="true"></span></button><div class="nav__sub"><a href="a-medida.html">Línea a medida</a><a href="pre-disenada.html">Línea pre-diseñada</a></div></div>
+      <a href="proyectos.html">Proyectos</a>
+      <div class="nav__group"><button type="button" class="nav__drop" aria-expanded="false" data-current>Tu obra<span class="nav__caret" aria-hidden="true"></span></button><div class="nav__sub"><a href="viviendas-familiares.html">Viviendas familiares</a><a href="arquitectos.html" aria-current="page">Arquitectos</a><a href="grandes-obras.html">Grandes obras</a><a href="inversores.html">Inversores</a></div></div>
+      <a href="empresa.html">Empresa</a>
+      <a href="novedades.html">Novedades</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </header>
+
+  <a class="wa-float is-in" href="https://wa.me/5493516505913?text=Hola.%20Arquitecto.%20Consulto%20por%20puertas%20para%20una%20obra%20en%20proyecto.%20Vengo%20de%20la%20p%C3%A1gina%20Arquitectos." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path class="fill" d="M9 9.5c0 2.5 2 4.5 4.5 4.5l1-1.3 2 .9-.4 1.6c-3.6.4-7.6-3.3-7.4-7.1l1.6-.5.9 2z"/></svg>
+  </a>
+
+  <!-- Cursor de arrastre sobre las tiras de fotos -->
+  <div class="drag-cursor" aria-hidden="true"><span>Arrastrá</span></div>
+
+  <div id="smooth-wrapper">
+  <div id="smooth-content">
+  <main>
+
+    <!-- Entrada: la palabra aparece al medio sobre el nogal, se corre a su lugar y la foto se abre (igual que los catálogos) -->
+    <section class="lm-intro" data-nav="light" aria-hidden="true">
+      <div class="lm-intro__media"><img src="assets/proy/bosch-bg.jpg" alt=""></div>
+    </section>
+
+    <section class="lm-hero lm-hero--cat" id="inicio" data-nav="dark">
+      <p class="lm-hero__crumb label"><a href="index.html">Inicio</a> · <a href="index.html#tu-obra">Tu obra</a> · Arquitectos</p>
+      <h1 class="lm-hero__title">Arquitectos</h1>
+      <div class="lm-hero__foot">
+        <p class="lm-hero__lead">Trabajamos con el estudio desde el anteproyecto: fichas técnicas, muestras y piezas a medida para que lo dibujado se construya tal cual.</p>
+        <ol class="lm-index" aria-label="En esta página"><li><a href="#cuando"><span class="lm-index__n">01</span>Cuándo consultar</a></li><li><a href="#con-el-estudio"><span class="lm-index__n">02</span>Con el estudio</a></li><li><a href="#ficha"><span class="lm-index__n">03</span>Ficha técnica</a></li><li><a href="#obras"><span class="lm-index__n">04</span>Obras</a></li></ol>
+      </div>
+    </section>
+
+    <!-- La situación, en primera persona: la frase se va tiñendo con el scroll -->
+    <section class="ob-say" data-nav="dark">
+      <p class="ob-say__label label">La situación</p>
+      <p class="ob-say__text" data-ink><span class="ob-key">Diseño la obra.</span> Y necesito que la puerta que dibujé sea la que se instala: con su medida, su veta, su herraje y su sentido de apertura.</p>
+      <p class="ob-say__side">Te damos la información técnica para especificar y nos ocupamos de que en obra no haya sorpresas para vos ni para tu cliente.</p>
+    </section>
+
+    <!-- Cuándo consultar: una línea de tiempo de la obra con el momento ideal marcado -->
+    <section class="ob-when" id="cuando" data-nav="dark" style="--best:0;--count:4">
+      <header class="ob-head">
+        <span class="ob-head__n">01</span>
+        <h2 class="ob-head__title">Llamanos en<br>el anteproyecto.</h2>
+        <p class="ob-head__desc">Si la carpintería entra en la conversación temprano, el detalle se resuelve en el plano y no en la obra.</p>
+      </header>
+      <div class="ob-rail">
+        <span class="ob-rail__line" aria-hidden="true"><i></i></span>
+        <ol class="ob-rail__list">
+          <li class="ob-stage is-best">
+            <span class="ob-stage__dot" aria-hidden="true"></span>
+            <p class="ob-stage__n">01</p>
+            <h3 class="ob-stage__t">Anteproyecto</h3>
+            <p class="ob-stage__x">Definís criterios: alturas, materialidades, piso a techo o no. Es cuando más podemos aportar.</p><p class="ob-stage__tag">El mejor momento para consultar</p>
+          </li>
+          <li class="ob-stage">
+            <span class="ob-stage__dot" aria-hidden="true"></span>
+            <p class="ob-stage__n">02</p>
+            <h3 class="ob-stage__t">Proyecto ejecutivo</h3>
+            <p class="ob-stage__x">Planilla de aberturas, sentidos de apertura y herrajes. Ajustamos la ficha con vos.</p>
+          </li>
+          <li class="ob-stage">
+            <span class="ob-stage__dot" aria-hidden="true"></span>
+            <p class="ob-stage__n">03</p>
+            <h3 class="ob-stage__t">Obra</h3>
+            <p class="ob-stage__x">Medimos cada vano y coordinamos con la dirección de obra los tiempos de colocación.</p>
+          </li>
+          <li class="ob-stage">
+            <span class="ob-stage__dot" aria-hidden="true"></span>
+            <p class="ob-stage__n">04</p>
+            <h3 class="ob-stage__t">Entrega</h3>
+            <p class="ob-stage__x">Instalamos y entregamos terminada, con garantía de fábrica.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos con el estudio. -->
+    <section class="ob-steps" id="con-el-estudio" data-nav="dark">
+      <div class="ob-steps__stage">
+      <header class="ob-head">
+        <span class="ob-head__n">02</span>
+        <h2 class="ob-head__title">Cómo trabajamos<br>con el estudio.</h2>
+        <p class="ob-head__desc">Cinco etapas y un mismo interlocutor, de la primera consulta a la entrega.</p>
+      </header>
+        <div class="ob-steps__track">
+          <article class="ob-step">
+            <p class="ob-step__n">01<span>/05</span></p>
+            <div class="ob-step__img"><img src="assets/emp/p1.jpg" alt="Puerta de madera maciza con tableros y picaporte negro" loading="lazy"></div>
+            <h3 class="ob-step__t">Asesoramiento</h3>
+            <p class="ob-step__x">Medidas, materiales, terminaciones y herrajes según el proyecto, con recomendaciones de fábrica.</p>
+          </article>
+          <article class="ob-step">
+            <p class="ob-step__n">02<span>/05</span></p>
+            <div class="ob-step__img"><img src="assets/img/int/tex/sheet-roble-americano.jpg" alt="Veta de roble americano" loading="lazy"></div>
+            <h3 class="ob-step__t">Fichas y muestras</h3>
+            <p class="ob-step__x">Información técnica para especificar y muestras de madera y terminación para mostrarle al cliente.</p>
+          </article>
+          <article class="ob-step">
+            <p class="ob-step__n">03<span>/05</span></p>
+            <div class="ob-step__img"><img src="assets/emp/p2.jpg" alt="Medición de una pieza con calibre" loading="lazy"></div>
+            <h3 class="ob-step__t">Medición en obra</h3>
+            <p class="ob-step__x">Medimos cada vano para que la puerta se fabrique a la medida exacta de su lugar.</p>
+          </article>
+          <article class="ob-step">
+            <p class="ob-step__n">04<span>/05</span></p>
+            <div class="ob-step__img"><img src="assets/emp/p3.jpg" alt="Lijado de una puerta en la fábrica" loading="lazy"></div>
+            <h3 class="ob-step__t">Fabricación</h3>
+            <p class="ob-step__x">En nuestra planta de Córdoba, con seguimiento de cada pedido y pintura en cabina.</p>
+          </article>
+          <article class="ob-step">
+            <p class="ob-step__n">05<span>/05</span></p>
+            <div class="ob-step__img"><img src="assets/emp/p4.jpg" alt="Puerta de madera de piso a techo instalada" loading="lazy"></div>
+            <h3 class="ob-step__t">Instalación</h3>
+            <p class="ob-step__x">Nuestro equipo coloca y entrega llave en mano, con garantía de fábrica.</p>
+          </article>
+        </div>
+        <div class="ob-steps__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- Ficha técnica de las dos líneas -->
+    <section class="ob-spec" id="ficha" data-nav="dark">
+      <header class="ob-head">
+        <span class="ob-head__n">03</span>
+        <h2 class="ob-head__title">Ficha técnica.</h2>
+        <p class="ob-head__desc">Lo que hay que saber para especificar cada línea. Para detalles, planos de marco o muestras, pedilos por WhatsApp.</p>
+      </header>
+      <div class="ob-spec__grid">
+        <div class="ob-spec__col">
+          <p class="ob-spec__line"><span>Línea</span>A medida</p>
+          <dl class="ob-spec__list">
+            <div><dt>Interior MDF</dt><dd>Laca poliuretánica blanca, negra o gris grafito. Marco de pino laminado finger joint.</dd></div>
+            <div><dt>Interior enchapada</dt><dd>Goiabao, petiribí XA40, kiri o roble americano. Tonos cedro 00 a 05 y 22.</dd></div>
+            <div><dt>Interior melamina</dt><dd>Olmo finlandés, Kendall encerado y otras a consultar.</dd></div>
+            <div><dt>Madera maciza</dt><dd>Roble, kiri, petiribí o grandis; acabado arenado. Tonos 00 a 05 y 22.</dd></div>
+            <div><dt>Exterior</dt><dd>Macizas en tendencia y clásicas, y piezas especiales por obra.</dd></div>
+            <div><dt>Herrajes</dt><dd>Bisagras, cerraduras magnéticas, AGB multipunto, Kallay y electrónicas, pivot, fresaduras, burletes.</dd></div>
+          </dl>
+          <a class="ob-spec__link" href="a-medida.html">Ver la línea a medida</a>
+        </div>
+        <div class="ob-spec__col">
+          <p class="ob-spec__line"><span>Línea</span>Pre-diseñada</p>
+          <dl class="ob-spec__list">
+            <div><dt>Hoja</dt><dd>43 mm con núcleo de nido de abejas.</dd></div>
+            <div><dt>Marco MDF</dt><dd>Pino finger joint de 10, 13 o 16 cm.</dd></div>
+            <div><dt>Enchapada</dt><dd>Grandis, tonos cedro 00 a 05 y 22; marco de grandis macizo.</dd></div>
+            <div><dt>Melamina</dt><dd>Olmo finlandés o Kendall encerado.</dd></div>
+            <div><dt>Exterior</dt><dd>G2000, G4000 y G5000 en grandis macizo, tonos 01 a 05; marco de 9 cm.</dd></div>
+            <div><dt>Herrajes</dt><dd>Ocho familias; cerraduras Kallay 4003 y 2200.</dd></div>
+          </dl>
+          <a class="ob-spec__link" href="pre-disenada.html">Ver la línea pre-diseñada</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obras hechas: tira que se arrastra -->
+    <section class="ob-strip-sec" id="obras" data-nav="dark">
+      <header class="ob-head">
+        <span class="ob-head__n">04</span>
+        <h2 class="ob-head__title">Obras<br>con estudios.</h2>
+        <p class="ob-head__desc">Casas resueltas junto a sus arquitectos: ingresos pivotantes, enchapadas de piso a techo, corredizas que desaparecen en el muro.</p><a class="ob-head__link" href="proyectos.html">Ver todos los proyectos</a>
+      </header>
+      <div class="ob-strip" data-drag><div class="ob-strip__track">
+          <a class="ob-card" href="proyectos.html#bosch" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/bosch-bg.jpg" alt="Casa Bosch" loading="lazy"></span>
+            <span class="ob-card__name">Casa Bosch</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#henry" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/henry-bg.jpg" alt="Casa Henry" loading="lazy"></span>
+            <span class="ob-card__name">Casa Henry</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#el-terron" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/el-terron-bg.jpg" alt="Casa El Terrón" loading="lazy"></span>
+            <span class="ob-card__name">Casa El Terrón</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#antun-salum" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/antun-salum-bg.jpg" alt="Casa Antun Salum" loading="lazy"></span>
+            <span class="ob-card__name">Casa Antun Salum</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#torres" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/torres-bg.jpg" alt="Casa Torres" loading="lazy"></span>
+            <span class="ob-card__name">Casa Torres</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+          <a class="ob-card" href="proyectos.html#el-bosque" data-drag-cursor>
+            <span class="ob-card__img"><img src="assets/proy/el-bosque-bg.jpg" alt="Casa El Bosque" loading="lazy"></span>
+            <span class="ob-card__name">Casa El Bosque</span>
+            <span class="ob-card__meta">Vivienda unifamiliar</span>
+          </a>
+      </div></div>
+    </section>
+
+    <!-- Las otras puertas de Tu obra -->
+    <section class="ob-tu" data-nav="light">
+      <p class="label ob-tu__label">Tu obra</p>
+      <ol class="ob-tu__list">
+        <li><a class="ob-tu__item" href="viviendas-familiares.html">
+          <span class="ob-tu__n">01</span>
+          <span class="ob-tu__name">Viviendas familiares</span>
+          <span class="ob-tu__line">Estoy haciendo mi casa.</span>
+        </a></li>
+        <li><a class="ob-tu__item" href="arquitectos.html" aria-current="page">
+          <span class="ob-tu__n">02</span>
+          <span class="ob-tu__name">Arquitectos</span>
+          <span class="ob-tu__line">Diseño la obra.</span>
+        </a></li>
+        <li><a class="ob-tu__item" href="grandes-obras.html">
+          <span class="ob-tu__n">03</span>
+          <span class="ob-tu__name">Grandes obras</span>
+          <span class="ob-tu__line">Construyo edificios.</span>
+        </a></li>
+        <li><a class="ob-tu__item" href="inversores.html">
+          <span class="ob-tu__n">04</span>
+          <span class="ob-tu__name">Inversores</span>
+          <span class="ob-tu__line">Invierto en unidades.</span>
+        </a></li>
+      </ol>
+    </section>
+
+    <!-- Consulta -->
+    <section class="lm-cta ob-cta" data-nav="dark">
+      <p class="lm-cta__title" data-lines>¿Estás en anteproyecto?<br>Hablemos de la obra.</p>
+      <a class="pill" href="https://wa.me/5493516505913?text=Hola.%20Arquitecto.%20Consulto%20por%20puertas%20para%20una%20obra%20en%20proyecto.%20Vengo%20de%20la%20p%C3%A1gina%20Arquitectos." target="_blank" rel="noopener">Consultar por mi estudio</a>
+    </section>
+  </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto" data-nav="light">
+      <div class="footer__inner">
+        <div class="footer__main">
+          <nav class="footer__quick" aria-label="Accesos">
+            <a href="a-medida.html"><sup>01</sup><span>Línea a medida</span></a>
+            <a href="pre-disenada.html"><sup>02</sup><span>Línea pre-diseñada</span></a>
+            <a href="proyectos.html"><sup>03</sup><span>Proyectos</span></a>
+            <a href="https://wa.me/5493516505913" target="_blank" rel="noopener"><sup>04</sup><span>Consultar por WhatsApp</span></a>
+          </nav>
+          <p class="footer__contact"><a href="https://maps.google.com/?q=Raul+Gorordo+820+Cordoba" target="_blank" rel="noopener">Raúl Gorordo 820, Córdoba</a><span>·</span><a href="https://wa.me/5493516505913" target="_blank" rel="noopener">+54 9 351 6505913</a><span>·</span><a href="mailto:info@maretich.com.ar">info@maretich.com.ar</a></p>
+          <button class="footer__up" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+
+        <a class="footer__brand" href="index.html" aria-label="Maretich, volver al inicio"><span class="footer__logo" data-svg="assets/logo-full.svg?v=8"></span></a>
+
+        <div class="footer__bar">
+          <p class="footer__copy">© 2026 Maretich Aberturas de Madera</p>
+          <ul class="footer__social" aria-label="Redes sociales">
+            <li><a href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4z"/></svg></a></li>
+            <li><a href="#" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zM16.67 19.17h1.7L7.4 4.73H5.58z"/></svg></a></li>
+          </ul>
+          <p class="footer__sign">A Whitespacez built</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  </div>
+
+
+  <script src="vendor/gsap-bundle.min.js"></script>
+  <script src="js/logo-strokes.js?v=3"></script>
+  <script src="js/linea.js?v=16"></script>
+  <script src="js/obra.js?v=1"></script>
+  <script src="js/nav.js?v=1"></script>
+</body>
+</html>

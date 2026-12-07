@@ -247,3 +247,33 @@ div[aria-hidden="true"][style*="overflow: clip"]{padding-top:.1em;padding-bottom
 .linea__still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* recorrido extra al final de la página para dibujar el logo del footer (unos 3 scrolls) */
 .end-spacer{height:60vh;pointer-events:none}
+/* "Conocer más" en Tu obra del inicio: lleva a la página de cada tipo de obra */
+.ob__more{position:relative;display:inline-block !important;width:max-content;padding-bottom:3px;font-family:var(--wide);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--nogal)}
+.ob__more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .5s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.ob__more:hover::after{animation:lm-line .7s var(--ease-out)}}
+@keyframes lm-line{0%{transform:scaleX(1);transform-origin:right}50%{transform:scaleX(0);transform-origin:right}50.1%{transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+/* Submenús de Catálogo y Tu obra: se abren con un clic (y al pasar el mouse en computadora); en celulares quedan abiertos */
+.nav__group{position:relative;display:flex}
+.nav__drop{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 0;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.nav__drop::after{content:"";position:absolute;left:0;right:15px;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease-out)}
+.nav__drop[data-current]::after{transform:scaleX(1)}
+.nav__caret{width:6px;height:6px;margin-top:-3px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);transition:transform .4s var(--ease-out)}
+.nav__sub{position:absolute;left:-18px;top:100%;margin-top:10px;display:flex;flex-direction:column;min-width:210px;padding:10px 18px;border-radius:12px;background:var(--gris);color:var(--nogal);box-shadow:0 14px 40px rgba(56,38,28,.16);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s ease,transform .45s var(--ease-out),visibility .3s}
+.nav__sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav__sub a{padding:9px 0;white-space:nowrap}
+.nav__sub a::after{bottom:4px}
+.nav__sub a[aria-current="page"]{opacity:.5}
+.nav__group.is-drop .nav__sub,.nav__group:focus-within .nav__sub{opacity:1;visibility:visible;transform:none}
+.nav__group.is-drop .nav__caret{transform:translateY(3px) rotate(225deg)}
+@media (hover:hover) and (pointer:fine){
+  .nav__group:hover .nav__sub{opacity:1;visibility:visible;transform:none}
+  .nav__group:hover .nav__caret{transform:translateY(3px) rotate(225deg)}
+  .nav__drop:hover::after{transform:scaleX(1);transform-origin:left}
+}
+@media (max-width:900px){
+  .nav__group{flex-direction:column}
+  .nav__caret{display:none}
+  .nav__drop{pointer-events:none}
+  .nav__sub{position:static;margin:6px 0 0;padding:0 0 0 16px;min-width:0;background:none;box-shadow:none;color:inherit;opacity:1;visibility:inherit;transform:none;font-size:13px}
+  .nav__sub a{padding:5px 0}
+}
