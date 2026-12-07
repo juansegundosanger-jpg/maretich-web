@@ -37,7 +37,7 @@ function hero(M) {
   };
   gsap.set(copy, { autoAlpha: 0, y: 30 });
   const title = new SplitText('.pd-hero__w', { type: 'chars' });
-  gsap.set('.pd-hero__title', { overflow: 'hidden', paddingBottom: '.12em', marginBottom: '-.12em' });
+  gsap.set('.pd-hero__title', { overflow: 'hidden', paddingBottom: '.22em', marginBottom: '-.22em' });
   render();
   // al cargar
   gsap.timeline({ delay: 0.15 })

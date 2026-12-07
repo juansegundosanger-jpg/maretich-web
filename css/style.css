@@ -277,3 +277,5 @@ div[aria-hidden="true"][style*="overflow: clip"]{padding-top:.1em;padding-bottom
   .nav__sub{position:static;margin:6px 0 0;padding:0 0 0 16px;min-width:0;background:none;box-shadow:none;color:inherit;opacity:1;visibility:inherit;transform:none;font-size:13px}
   .nav__sub a{padding:5px 0}
 }
+/* Títulos que entran línea por línea: la máscara de cada línea deja lugar a los trazos que bajan (j, g, p, y) */
+.pd-sec-head__title > *,.pd-why__title > *,.ob-head__title > *,.ob-calc__title > *,.ob-case__t > *,.lm-cta__title > *,.hw-title > *{padding-bottom:.22em;margin-bottom:-.22em}
