@@ -117,7 +117,10 @@ function initCursor() {
   let px = -999, py = -999, shown = false, pressed = false;
   const check = () => {
     const el = px < 0 ? null : document.elementFromPoint(px, py);
-    const on = !!(el && el.closest(SEL));
+    const hit = el && el.closest(SEL);
+    // y solo si la tira de verdad tiene más contenido que el que entra en pantalla
+    const strip = hit && hit.closest('[data-drag], .feat-strip, .cat__strip');
+    const on = !!(hit && (!strip || strip.scrollWidth > strip.clientWidth + 4));
     if (on !== shown) { shown = on; gsap.to(c, { scale: on ? (pressed ? 0.82 : 1) : 0, duration: on ? 0.5 : 0.35, ease: EASE_OUT, overwrite: 'auto' }); }
   };
   window.addEventListener('pointermove', (e) => {
