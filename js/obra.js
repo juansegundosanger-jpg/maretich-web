@@ -19,6 +19,7 @@ document.addEventListener('linea:ready', () => {
   steps(M);
   lineCard();
   capacity(M);
+  safe(M);
   cases(M);
   reveals(M);
 });
@@ -132,6 +133,60 @@ function capacity(M) {
   const img = $('.ob-cap__img', sec);
   gsap.fromTo(img, { clipPath: 'inset(0% 0% 100% 0% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.5, ease: 'casa', clearProps: 'clipPath', scrollTrigger: { trigger: img, start: 'top 80%' } });
   gsap.fromTo($('img', img), { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+
+// ---------- Inversores: una decisión segura ----------
+// La pantalla queda fija y las doce unidades cuentan las tres ideas: una puerta (costo por unidad),
+// la línea de tiempo (plazo conocido) y las doce iguales a la vez (una sola decisión).
+function safe(M) {
+  const sec = $('.ob-safe');
+  if (!sec) return;
+  const items = $$('.ob-safe__item', sec);
+  const doors = $$('.sd', sec), fills = $$('.sd__fill', sec);
+  const caps = $$('.ob-safe__cap > span', sec);
+  const mark = (i) => items.forEach((it, j) => it.classList.toggle('is-on', j === i));
+  // en SVG el origen lo maneja GSAP: la madera crece desde el piso de cada puerta
+  gsap.set(fills, { scaleY: 0, transformOrigin: '50% 100%' });
+  if (!wide.matches) {
+    gsap.set(fills, { scaleY: 1 }); gsap.set(caps[2], { opacity: 1 });
+    gsap.set($('.ob-safe__line i', sec), { scaleX: 1 }); gsap.set($('.ob-safe__mark', sec), { left: '100%' });
+    return;
+  }
+  mark(0);
+  // entrada: los marcos se dibujan de a uno y el título sube
+  const strokes = $$('.sd__frame, .sd__leaf', sec);
+  strokes.forEach((el) => { const L = el.getTotalLength ? el.getTotalLength() : 400; el.style.strokeDasharray = L; el.style.strokeDashoffset = L; });
+  const t = new SplitText($('.ob-safe__title', sec), { type: 'lines', mask: 'lines' });
+  gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 70%' } })
+    .from(t.lines, { yPercent: 140, duration: 1.3, stagger: 0.08, ease: M.EASE_OUT })
+    .from([$('.ob-safe__k', sec), ...items], { autoAlpha: 0, y: 16, duration: 1, stagger: 0.07, ease: M.EASE_OUT, clearProps: 'opacity,visibility,transform' }, 0.1)
+    .to(strokes, { strokeDashoffset: 0, duration: 1.4, stagger: 0.03, ease: 'power2.inOut' }, 0.2)
+    .from($$('.sd__handle, .sd__floor', sec), { opacity: 0, duration: 0.6, stagger: 0.02 }, 0.9)
+    .from($('.ob-safe__time', sec), { autoAlpha: 0, duration: 0.8 }, 1);
+  const others = doors.slice(1);
+  gsap.timeline({
+    defaults: { ease: 'power2.inOut' },
+    scrollTrigger: {
+      trigger: $('.ob-safe__stage', sec), start: 'top top', end: () => '+=' + window.innerHeight * 2.2,
+      pin: true, scrub: 0.7, invalidateOnRefresh: true,
+      onUpdate: (st) => mark(st.progress < 0.36 ? 0 : st.progress < 0.68 ? 1 : 2),
+    },
+  })
+    // 01 · costo por unidad: una puerta se llena, las demás esperan; después se multiplica
+    .to(others, { opacity: 0.28, duration: 0.3 }, 0)
+    .to(fills[0], { scaleY: 1, duration: 0.5 }, 0.1)
+    .to(caps[0], { opacity: 1, duration: 0.25 }, 0.2)
+    .to(caps[0], { opacity: 0, duration: 0.2 }, 0.75)
+    .to(caps[1], { opacity: 1, duration: 0.25 }, 0.85)
+    .to(others, { opacity: 1, duration: 0.4, stagger: 0.025 }, 0.8)
+    // 02 · plazo conocido: la línea va del pedido a la entrega
+    .to(caps[1], { opacity: 0, duration: 0.2 }, 1.35)
+    .to($('.ob-safe__line i', sec), { scaleX: 1, duration: 0.8, ease: 'none' }, 1.4)
+    .to($('.ob-safe__mark', sec), { left: '100%', duration: 0.8, ease: 'none' }, 1.4)
+    // 03 · una sola decisión: las doce se llenan con la misma madera
+    .to(fills.slice(1), { scaleY: 1, duration: 0.6, stagger: { each: 0.04, from: 'start' } }, 2.3)
+    .to(caps[2], { opacity: 1, duration: 0.3 }, 2.5)
+    .to({}, { duration: 0.3 });
 }
 
 // ---------- Grandes obras: condominios, tres fotos que entran a destiempo ----------

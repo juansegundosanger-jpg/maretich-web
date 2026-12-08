@@ -171,13 +171,39 @@
 .ob-spec__link{position:relative;align-self:flex-start;margin-top:auto;padding-top:26px;font-family:var(--wide);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .ob-spec__link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform-origin:left}
 
-/* ---------- Inversores: una decisión segura, en tres columnas con regla ---------- */
-.ob-reasons{padding:clamp(40px,4vw,70px) 0 clamp(70px,7vw,110px)}
-.ob-reasons__list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin:0 var(--pad);padding:0}
-.ob-reason{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-content:start;padding-top:clamp(16px,1.6vw,22px);border-top:1px solid rgba(56,38,28,.2)}
-.ob-reason__n{grid-row:1 / 3;padding-top:.45em;font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.55}
-.ob-reason__t{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.3vw,34px);line-height:1;letter-spacing:-.01em}
-.ob-reason__x{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+/* ---------- Inversores: una decisión segura ----------
+   A la izquierda las tres ideas (la activa a pleno, las otras en segundo plano); a la derecha doce unidades
+   dibujadas en línea que las cuentan: una puerta, la línea de tiempo y al final las doce iguales. */
+.ob-safe{background:var(--gris)}
+.ob-safe__stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,96px);align-items:center;min-height:100vh;min-height:100svh;padding:clamp(100px,12vh,130px) var(--pad) clamp(50px,7vh,80px)}
+.ob-safe__k{margin-bottom:clamp(14px,1.4vw,20px)}
+.ob-safe__title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,66px);line-height:.95;letter-spacing:-.01em}
+.ob-safe__title > *{padding-bottom:.22em;margin-bottom:-.22em}
+.ob-safe__list{list-style:none;margin:clamp(30px,3.4vw,52px) 0 0;padding:0}
+.ob-safe__item{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:8px;padding:clamp(16px,1.6vw,22px) 0;border-top:1px solid rgba(56,38,28,.2);opacity:.32;transition:opacity .6s ease}
+.ob-safe__item:last-child{border-bottom:1px solid rgba(56,38,28,.2)}
+.ob-safe__item.is-on{opacity:1}
+.ob-safe__n{grid-row:1 / 3;padding-top:.5em;font-family:var(--wide);font-size:11px;letter-spacing:.06em;opacity:.6}
+.ob-safe__t{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,32px);line-height:1.05}
+.ob-safe__x{display:grid;grid-template-rows:0fr;margin-top:0;font-size:14px;line-height:1.5;color:var(--muted);transition:grid-template-rows .6s var(--ease-out),margin-top .6s var(--ease-out)}
+.ob-safe__item.is-on .ob-safe__x{grid-template-rows:1fr;margin-top:10px}
+.ob-safe__x{overflow:hidden}
+.ob-safe__art{position:relative;padding:clamp(18px,2vw,30px) 0 clamp(56px,6vw,80px)}
+.ob-safe__svg{display:block;width:100%;height:auto;overflow:visible}
+.sd__frame{fill:none;stroke:var(--nogal);stroke-width:1.4}
+.sd__leaf{fill:none;stroke:var(--nogal);stroke-width:.9;opacity:.75}
+.sd__handle{fill:var(--nogal)}
+.sd__floor{stroke:var(--nogal);stroke-width:.8;opacity:.35}
+
+.ob-safe__cap{position:relative;height:1.2em;margin:0 0 6px;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.2;color:var(--bordo)}
+.ob-safe__cap > span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
+.ob-safe__time{position:absolute;left:1.5%;right:3.5%;bottom:clamp(8px,1vw,14px);height:34px}
+.ob-safe__line{position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(56,38,28,.2)}
+.ob-safe__line i{position:absolute;inset:-.5px 0;height:2px;background:var(--bordo);transform:scaleX(0);transform-origin:left}
+.ob-safe__mark{position:absolute;left:0;top:0;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--bordo);box-shadow:0 0 0 5px rgba(79,25,39,.14)}
+.ob-safe__tick{position:absolute;left:var(--x);top:20px;transform:translateX(-50%);font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.55}
+.ob-safe__tick:first-of-type{transform:none}
+.ob-safe__tick:last-of-type{transform:translateX(-100%)}
 
 /* ---------- Tu consulta: el cierre de las cuatro páginas ---------- */
 .ob-calc{background:var(--nogal);color:var(--gris)}
@@ -245,7 +271,10 @@
   .ob-rail__list{grid-template-columns:1fr;gap:34px}
   .ob-stage{padding:0 0 0 38px}
   .ob-stage__dot{top:4px}
-  .ob-bring__grid,.ob-cap__grid,.ob-case,.ob-spec__grid,.ob-reasons__list{grid-template-columns:1fr}
+  .ob-bring__grid,.ob-cap__grid,.ob-case,.ob-spec__grid,.ob-reasons__list,.ob-safe__stage{grid-template-columns:1fr}
+  .ob-safe__stage{min-height:0;padding-top:clamp(60px,10vw,90px)}
+  .ob-safe__item{opacity:1}
+  .ob-safe__x{grid-template-rows:1fr;margin-top:10px}
   .ob-case--rev .ob-case__imgs{order:0}
   .ob-case__imgs{height:110vw}
   .ob-case__data{grid-template-columns:1fr 1fr}
