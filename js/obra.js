@@ -152,7 +152,7 @@ function reveals(M) {
   const up = (els, trigger, start = 'top 82%') => els.length && gsap.from(els, { autoAlpha: 0, y: 34, duration: 1.2, stagger: 0.08, ease: M.EASE_OUT, scrollTrigger: { trigger, start } });
   $$('.ob-spec__grid').forEach((g) => up($$('.ob-spec__col', g), g));
   $$('.ob-spec__col').forEach((c) => up($$('.ob-spec__list div', c), c, 'top 70%'));
-  $$('.ob-reasons__grid').forEach((g) => up($$('.ob-reason', g), g));
+  $$('.ob-reasons__list').forEach((g) => up($$('.ob-reason', g), g));
   $$('.ob-calc__form').forEach((f) => up([...f.children], f));
   $$('.ob-calc__out').forEach((o) => up([o], o, 'top 88%'));
   $$('.ob-tu').forEach((s) => up($$('.ob-tu__item', s), s, 'top 75%'));
@@ -166,14 +166,27 @@ function reveals(M) {
 
 // ---------- Tu consulta: arma el mensaje de WhatsApp con lo que se eligió (sin precios) ----------
 const join = (arr) => (arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1]);
+// Mensajes escritos como los escribiría una persona; el cierre dice desde qué página llega, para derivarlo bien.
 const MSG = {
-  vivienda: (v) => `Hola. Vivienda. Estoy haciendo mi casa${v.ciudad ? ' en ' + v.ciudad : ''} y ${v.puertas.length ? 'necesito puertas de ' + join(v.puertas) : 'quiero consultar por las puertas'}. La obra está ${v.etapa}. Vengo de la página Viviendas familiares.`,
-  arquitecto: (v) => `Hola. Arquitecto. Consulto por una obra${v.ciudad ? ' en ' + v.ciudad : ''} ${{ anteproyecto: 'en anteproyecto', 'proyecto ejecutivo': 'en proyecto ejecutivo', obra: 'en curso' }[v.etapa]}${v.necesito.length ? ': necesito ' + join(v.necesito) : ''}. Línea: ${v.linea}. Vengo de la página Arquitectos.`,
-  obra: (v) => `Hola. Obra grande. Consulto por un ${v.tipo} de ${v.u} unidades${v.ciudad ? ' en ' + v.ciudad : ''}. ${{ 'armando el pliego': 'Estamos armando el pliego.', 'en licitación': 'Estamos en licitación.', 'en obra': 'La obra está en curso.' }[v.etapa]} Vengo de la página Grandes obras.`,
+  vivienda: (v) => {
+    const etapa = { 'con el plano': 'Ya tengo el plano.', 'en obra gris': 'La obra está en gris.', 'en terminaciones': 'Estamos en terminaciones.' }[v.etapa];
+    const que = v.puertas.length ? `por ${v.puertas.length === 1 && v.puertas[0] === 'ingreso' ? 'la puerta de ingreso' : 'puertas de ' + join(v.puertas)}` : 'por las puertas';
+    return `Hola, estoy haciendo mi casa${v.ciudad ? ' en ' + v.ciudad : ''} y quiero consultar ${que}. ${etapa} Te escribo desde la web, en Viviendas familiares.`;
+  },
+  arquitecto: (v) => {
+    const etapa = { anteproyecto: 'que está en anteproyecto', 'proyecto ejecutivo': 'que está en proyecto ejecutivo', obra: 'que ya está en obra' }[v.etapa];
+    const nec = v.necesito.length ? ` Necesitaría ${join(v.necesito)}.` : '';
+    const linea = { 'a definir': 'Todavía no definimos la línea.', 'a medida': 'Nos interesa la línea a medida.', 'pre-diseñada': 'Nos interesa la línea pre-diseñada.' }[v.linea];
+    return `Hola, soy arquitecto y quiero consultar por un proyecto${v.ciudad ? ' en ' + v.ciudad : ''} ${etapa}.${nec} ${linea} Te escribo desde la web, en Arquitectos.`;
+  },
+  obra: (v) => {
+    const tipo = { edificio: 'un edificio', condominio: 'un condominio', 'barrio o conjunto': 'un barrio' }[v.tipo];
+    const etapa = { 'armando el pliego': 'Estamos armando el pliego.', 'en licitación': 'Estamos en licitación.', 'en obra': 'Ya estamos en obra.' }[v.etapa];
+    return `Hola, estoy a cargo de ${tipo} de ${v.u} unidades${v.ciudad ? ' en ' + v.ciudad : ''} y quiero consultar por las aberturas. ${etapa} Te escribo desde la web, en Grandes obras.`;
+  },
   inversor: (v) => {
-    const tipo = v.tipo === 'dúplex' ? 'dúplex' : v.tipo;
     const total = v.u * (v.p + (v.ingreso ? 1 : 0));
-    return `Hola. Inversor. Consulto por pre-diseñada para ${v.u} ${tipo}: unas ${total} puertas (${v.p} de interior${v.ingreso ? ' y 1 de ingreso' : ''} por unidad). Vengo de la página Inversores.`;
+    return `Hola, estoy invirtiendo en un proyecto de ${v.u} ${v.tipo} y quiero consultar por la línea pre-diseñada. Serían unas ${total} puertas: ${v.p} de interior${v.ingreso ? ' y 1 de ingreso' : ''} por unidad. Te escribo desde la web, en Inversores.`;
   },
 };
 function calc() {
