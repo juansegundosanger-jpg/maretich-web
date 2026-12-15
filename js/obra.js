@@ -241,7 +241,7 @@ const MSG = {
   },
   inversor: (v) => {
     const total = v.u * (v.p + (v.ingreso ? 1 : 0));
-    return `Hola, estoy invirtiendo en un proyecto de ${v.u} ${v.tipo} y quiero consultar por la línea pre-diseñada. Serían unas ${total} puertas: ${v.p} de interior${v.ingreso ? ' y 1 de ingreso' : ''} por unidad. Te escribo desde la web, en Inversores.`;
+    return `Hola, estoy invirtiendo en un proyecto de ${v.u} ${v.tipo} y quiero consultar por la línea pre-diseñada. Serían unas ${total} puertas: ${v.p} de interior${v.ingreso ? ' y 1 de ingreso' : ''} por unidad. Te escribo desde la web, en Desarrollistas.`;
   },
 };
 function calc() {

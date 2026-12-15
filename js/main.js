@@ -26,7 +26,7 @@ async function inlineSvgs() {
 // ---------- Scroll suave ----------
 let smoother = null;
 function initSmooth() {
-  if (!reduce) smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.75, smoothTouch: 0.1, effects: false });
+  if (!reduce) smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, smoothTouch: 0.12, effects: false });
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const t = document.querySelector(a.getAttribute('href'));
     if (!t) return;
@@ -119,7 +119,9 @@ function initHero() {
 function initDisenamos() {
   const sec = $('.dis');
   const lines = $$('.dis__line > span', sec);
-  const desc = $$('.dis__dl > span', sec);
+  // la bajada se corta en líneas según el ancho de pantalla (no a mano), y cada línea sube desde su máscara
+  const descSplit = new SplitText($('.dis__desc', sec), { type: 'lines', mask: 'lines' });
+  const desc = descSplit.lines;
   const media = $('.dis__media', sec);
   const imgs = $$('img', media);
 
@@ -132,7 +134,8 @@ function initDisenamos() {
   gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 70%' } })
     .to(lines, { yPercent: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out' })
     .to(media, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.4, ease: 'expo.inOut', onComplete: () => { gsap.set(media, { clearProps: 'clipPath' }); ready = true; } }, 0.35)
-    .to(desc, { yPercent: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out' }, 0.9)
+    // al terminar se deshace el corte: el párrafo vuelve a acomodarse solo si cambia el ancho
+    .to(desc, { yPercent: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', onComplete: () => descSplit.revert() }, 0.9)
     .from('.dis__btn', { autoAlpha: 0, y: 12, duration: 0.9, ease: EASE_OUT }, 1.2);
 
   // el título se mueve mientras bajás: cada renglón se desliza hacia un lado distinto
@@ -239,7 +242,7 @@ function initTunel() {
   })
     .to(st, { p: 1, duration: 1, onUpdate: render })
     .to(fillAll, { attr: { opacity: 1 }, duration: 0.06 }, 0.97);
-  ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * 0.6, pin: '.tunel__stage', pinSpacing: true, invalidateOnRefresh: true });
+  ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * 0.6, pin: '.tunel__stage', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
 
   const t = new SplitText('.tunel__title', { type: 'lines', mask: 'lines' });
   gsap.from(t.lines, { yPercent: 140, duration: 1.3, stagger: 0.12, ease: EASE_OUT, scrollTrigger: { trigger: sec, start: 'top 60%' } });
@@ -364,15 +367,24 @@ function initObras() {
     // si llega un gesto mientras termina el paso anterior, no se pierde: se hace apenas termina
     const hold = (t) => { busy = true; gsap.delayedCall(t, () => { busy = false; if (pending && obs.isEnabled) { const p = pending; pending = 0; move(p); } else pending = 0; }); };
     // el paso entre tipos de obra es un recorrido suave y parejo (no un salto): las animaciones lo siguen a su ritmo
-    const glide = (y, dur, step) => {
+    // ease: al entrar o salir de la sección el recorrido arranca con la velocidad del gesto y frena de a poco
+    // (power3.out), así no se siente un tope; entre tipos de obra es parejo (power2.inOut)
+    const glide = (y, dur, step, ease = 'power2.inOut') => {
       const o = { y: smoother ? smoother.scrollTop() : window.scrollY };
       const tok = ++glideTok;
       if (step !== undefined) { gliding = true; setStep(step); } else gliding = false; // sin paso fijo, la animación sigue al scroll
-      return gsap.to(o, { y, duration: dur, ease: 'power2.inOut', overwrite: true,
+      return gsap.to(o, { y, duration: dur, ease, overwrite: true,
         onUpdate: () => (smoother ? smoother.scrollTop(o.y) : window.scrollTo(0, o.y)),
         onComplete: () => gsap.delayedCall(smoother ? 0.6 : 0, () => { if (tok === glideTok) gliding = false; }) });
     };
-    const goStep = (e) => {
+    const goStep = (e, entering) => {
+      if (entering) {
+        // la distancia que falta define el tiempo: entra con el envión del scroll, sin frenar en seco
+        const dist = Math.abs((smoother ? smoother.scrollTop() : window.scrollY) - yAt(e)) / window.innerHeight;
+        glide(yAt(e), Math.min(1.4, 0.7 + dist * 0.6), e < 1 ? undefined : e, 'power3.out');
+        hold(0.8);
+        return;
+      }
       glide(yAt(e), e < 1 ? 1.6 : 1, e < 1 ? undefined : e);
       hold(e < 1 ? 1.1 : 0.8);
     };
@@ -383,7 +395,7 @@ function initObras() {
       if (nx < 0 || nx > d) {
         obs.disable(); pending = 0; hold(0.9);
         // al salir, un tramo corto y suave: la sección siguiente entra a su ritmo, con el scroll normal
-        glide(nx < 0 ? pinST.start - window.innerHeight * 0.3 : pinST.end + window.innerHeight * 0.18, 1);
+        glide(nx < 0 ? pinST.start - window.innerHeight * 0.45 : pinST.end + window.innerHeight * 0.4, 1.2, undefined, 'power3.out');
         return;
       }
       goStep(nx);
@@ -402,7 +414,7 @@ function initObras() {
         if (self.isActive && !obs.isEnabled && !busy) {
           gate.block();
           const e = self.direction > 0 ? 0 : d;
-          if (Math.abs(window.scrollY - yAt(e)) > 4) goStep(e);
+          if (Math.abs(window.scrollY - yAt(e)) > 4) goStep(e, true);
           obs.enable();
         } else if (!self.isActive) obs.disable();
       } });
@@ -452,7 +464,7 @@ function initLineas() {
     const last = idx === sections.length - 1;
     // borde de arriba: semicírculo que se vuelve recto al terminar de entrar
     gsap.fromTo(sec, { borderTopLeftRadius: '50% 34vh', borderTopRightRadius: '50% 34vh' }, { borderTopLeftRadius: '50% 0vh', borderTopRightRadius: '50% 0vh', ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } });
     const v = $('.linea__video', sec);
     const media = $('.linea__media', sec);
     const label = $('.linea__label', sec);
@@ -576,6 +588,37 @@ function initProyectos() {
   };
   links.forEach((a, i) => a.addEventListener('pointerenter', () => { startClip(); show(i); }));
   list.addEventListener('pointerleave', () => { cur = -1; gsap.to(poster, { opacity: 0, scale: 0.6, duration: 0.4, ease: 'power3.in', overwrite: 'auto', onComplete: () => { if (cur === -1) stopClip(); } }); });
+}
+
+// ---------- 07 Desde Córdoba a toda la Argentina ----------
+// El contorno del país se dibuja, la hoja de Maretich cae sobre Córdoba y desde ahí salen los envíos a cada ciudad.
+function initArg() {
+  const sec = $('.arg');
+  if (!sec) return;
+  const lines = $$('.arg__line path', sec), land = $$('.arg__land path', sec), arcs = $$('.arg__arc', sec), dots = $$('.arg__dot', sec);
+  const leaf = $('.arg__leaf', sec), cba = $('.arg__cba', sec), pulses = $$('.arg__pulse', sec);
+  const title = $$('.arg__l > span', sec), rest = [$('.arg__flag', sec), $('.arg__body', sec), ...$$('.arg__facts li', sec)];
+  const pulse = () => pulses.forEach((c, k) => gsap.fromTo(c, { attr: { r: 6 }, opacity: 0.7 }, { attr: { r: 30 }, opacity: 0, duration: 2.4, ease: 'power2.out', repeat: -1, delay: k * 1.2 }));
+  if (reduce) { gsap.set(leaf, { xPercent: -50, yPercent: -50 }); gsap.set(cba, { xPercent: -100, yPercent: -50 }); pulse(); return; }
+  gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set(land, { opacity: 0 });
+  gsap.set(arcs, { strokeDashoffset: 1 });
+  gsap.set(dots, { scale: 0, transformOrigin: '50% 50%' });
+  gsap.set(leaf, { xPercent: -50, yPercent: -50, scale: 0, y: -40, opacity: 0, rotation: -18 });
+  gsap.set(cba, { xPercent: -100, yPercent: -50 });
+  gsap.set(cba, { opacity: 0, x: 12 });
+  gsap.set(title, { yPercent: 120 });
+  gsap.set(rest, { autoAlpha: 0, y: 16 });
+  gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 68%', once: true } })
+    .to(title, { yPercent: 0, duration: 1.2, stagger: 0.1, ease: EASE_OUT }, 0)
+    .to(rest, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_OUT }, 0.25)
+    .to(lines, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 0)
+    .to(land, { opacity: 0.55, duration: 1.2, ease: 'power1.out' }, 1.1)
+    .to(leaf, { scale: 1, y: 0, opacity: 1, rotation: 0, duration: 0.9, ease: 'back.out(2)' }, 1.5)
+    .to(cba, { opacity: 1, x: 0, duration: 0.7, ease: EASE_OUT }, 1.8)
+    .add(pulse, 2)
+    .to(arcs, { strokeDashoffset: 0, duration: 1.1, stagger: 0.07, ease: 'power2.inOut' }, 2)
+    .to(dots, { scale: 1, duration: 0.5, stagger: 0.07, ease: 'back.out(3)' }, 2.6);
 }
 
 // ---------- 07 Empresa: contadores suaves ----------
@@ -704,6 +747,7 @@ function initNav() {
   initObras();
   initLineas();
   initProyectos();
+  initArg();
   initEmpresa();
   initTexts();
   initNav();
