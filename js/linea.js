@@ -272,7 +272,7 @@ function initTint() {
     if (cache.has(img)) return cache.get(img);
     if (!img.complete || !img.naturalWidth) await new Promise((r) => img.addEventListener('load', r, { once: true }));
     const w = img.naturalWidth, h = img.naturalHeight;
-    const map = await loadImg(img.getAttribute('src').replace('/int/', '/int/map/'));
+    const map = await loadImg(img.getAttribute('src').replace('/int/', '/int/map/') + '?v=2');
     const out = document.createElement('canvas'); out.width = w; out.height = h;
     img.parentNode.appendChild(out);
     const src = pixels(img, w, h), mp = pixels(map, w, h);
