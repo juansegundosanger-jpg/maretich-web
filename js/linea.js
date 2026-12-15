@@ -249,12 +249,25 @@ function initFeatured() {
 
 // cambia el color de todas las puertas de la materialidad. Cada puerta trae un mapa (assets/img/int/map) que dice
 // qué parte es material (laca o madera) y cuánta sombra tiene cada punto: vidrios, herrajes y cerraduras no cambian.
-// Las maderas usan una plancha del tamaño de una puerta (85 x 210 cm) con tablas y veta en escala real.
+// Las maderas usan una plancha del tamaño de una puerta (85 x 210 cm) con hojas de chapa o tablas y veta en escala real.
+// Laca: las terminaciones oscuras llevan brillo satinado y las buñas se marcan con luz y sombra, como en la puerta real.
+// Madera: se usa solo el relieve de la puerta (molduras y buñas), no la veta de la foto original, para que no se mezcle.
+// data-grain="h" en la imagen pone la veta horizontal (las hojas de chapa corren a lo ancho).
 function initTint() {
   const cache = new WeakMap();
   const sheets = {};
   const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  const pixels = (img, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+  const ctx2d = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
+  const pixels = (img, w, h) => { const [, x] = ctx2d(w, h); x.drawImage(img, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+  // desenfoque de caja separable (3 pasadas ≈ gaussiano) sobre un Float32Array
+  const blur = (a, w, h, r) => {
+    const t = new Float32Array(a.length); let s = a.slice();
+    for (let pass = 0; pass < 3; pass++) {
+      for (let y = 0; y < h; y++) { let acc = 0; const o = y * w; for (let x = -r; x <= r; x++) acc += s[o + Math.min(w - 1, Math.max(0, x))]; for (let x = 0; x < w; x++) { t[o + x] = acc / (2 * r + 1); acc += s[o + Math.min(w - 1, x + r + 1)] - s[o + Math.max(0, x - r)]; } }
+      for (let x = 0; x < w; x++) { let acc = 0; for (let y = -r; y <= r; y++) acc += t[Math.min(h - 1, Math.max(0, y)) * w + x]; for (let y = 0; y < h; y++) { s[y * w + x] = acc / (2 * r + 1); acc += t[Math.min(h - 1, y + r + 1) * w + x] - t[Math.max(0, y - r) * w + x]; } }
+    }
+    return s;
+  };
   const prep = async (img) => {
     if (cache.has(img)) return cache.get(img);
     if (!img.complete || !img.naturalWidth) await new Promise((r) => img.addEventListener('load', r, { once: true }));
@@ -262,37 +275,74 @@ function initTint() {
     const map = await loadImg(img.getAttribute('src').replace('/int/', '/int/map/'));
     const out = document.createElement('canvas'); out.width = w; out.height = h;
     img.parentNode.appendChild(out);
-    const d = { w, h, src: pixels(img, w, h), map: pixels(map, w, h), out };
+    const src = pixels(img, w, h), mp = pixels(map, w, h);
+    const n = w * h, sh = new Float32Array(n), m = new Float32Array(n);
+    for (let i = 0; i < n; i++) { sh[i] = mp[i * 4] / 127.5; m[i] = mp[i * 4 + 1] / 255; }
+    // relieve para madera: se normaliza por la mediana y se descarta la veta fina de la foto
+    const hist = []; for (let i = 0; i < n; i += 7) if (m[i] > 0.5) hist.push(sh[i]);
+    hist.sort((a, b) => a - b); const med = hist.length ? hist[hist.length >> 1] : 1;
+    const sn = new Float32Array(n); for (let i = 0; i < n; i++) sn[i] = sh[i] / med;
+    const low = blur(sn, w, h, 7);
+    const wood = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const dv = sn[i] - low[i], dz = Math.sign(dv) * Math.max(Math.abs(dv) - 0.06, 0) * 1.3;
+      wood[i] = 1 + Math.min(0.08, Math.max(-0.12, low[i] - 1)) + dz;
+    }
+    const d = { w, h, src, sh, m, wood, out, grain: img.dataset.grain };
     cache.set(img, d);
     return d;
   };
-  const sheet = async (url, w, h) => {
-    const key = url + w + 'x' + h;
-    if (!sheets[key]) sheets[key] = loadImg(url).then((t) => pixels(t, w, h));
+  const sheet = async (url, w, h, horiz) => {
+    const key = url + w + 'x' + h + (horiz ? 'h' : '');
+    if (!sheets[key]) sheets[key] = loadImg(url).then((t) => {
+      if (!horiz) return pixels(t, w, h);
+      // veta horizontal: la plancha (85 x 210 cm) se gira y se arma en tres franjas de 85 cm de alto
+      const [, x] = ctx2d(w, h); const band = h * 85 / 210, tw = t.naturalWidth, th = t.naturalHeight;
+      const sx = band / tw, sy = w / (th * 85 / 210);
+      for (let k = 0; k * band < h; k++) {
+        x.save(); x.beginPath(); x.rect(0, k * band, w, band + 1); x.clip();
+        const off = (k * th * 0.38) % (th - th * 85 / 210);
+        x.setTransform(0, sx, sy, 0, -sy * off, k * band); x.drawImage(t, 0, 0); x.restore();
+      }
+      return x.getImageData(0, 0, w, h).data;
+    });
     return sheets[key];
   };
   const hex = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
   const paint = async (img, opt) => {
-    const { w, h, src, map, out } = await prep(img);
-    const tex = opt.tex ? await sheet(opt.tex, w, h) : null;
+    const { w, h, src, sh, m, wood, out, grain } = await prep(img);
+    const tex = opt.tex ? await sheet(opt.tex, w, h, grain === 'h') : null;
     const col = opt.color ? hex(opt.color) : null;
     let lum;
     if (col) lum = (0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]) / 255;
     else { let s = 0, n = 0; for (let i = 0; i < tex.length; i += 64) { s += 0.299 * tex[i] + 0.587 * tex[i + 1] + 0.114 * tex[i + 2]; n++; } lum = s / n / 255; }
-    // en terminaciones oscuras se marcan más las molduras para que no se pierdan
-    const gain = lum < 0.3 ? 2.4 : 1.1;
+    const dark = 1 - lum;
     const x = out.getContext('2d');
     const o = x.createImageData(w, h); const od = o.data;
-    for (let i = 0; i < od.length; i += 4) {
-      const a = src[i + 3]; if (!a) continue;
-      const m = map[i + 1] / 255, sh = map[i] / 127.5;
-      let f = 1 + (sh - 1) * gain; if (f < 0.05) f = 0.05;
-      const hi = sh > 1 ? (sh - 1) * 60 : 0;
-      const r = col ? col[0] : tex[i], g = col ? col[1] : tex[i + 1], b = col ? col[2] : tex[i + 2];
-      od[i] = src[i] * (1 - m) + (r * f + hi) * m;
-      od[i + 1] = src[i + 1] * (1 - m) + (g * f + hi) * m;
-      od[i + 2] = src[i + 2] * (1 - m) + (b * f + hi) * m;
-      od[i + 3] = a;
+    const gC = 1.1 + 1.6 * dark, K = 95 * Math.pow(dark, 1.2), sC = Math.pow(dark, 1.5);
+    const gW = 0.9 + 0.8 * dark, sW = 0.5 + 0.5 * dark;
+    for (let y = 0, i = 0; y < h; y++) {
+      const yn = y / h;
+      for (let xx = 0; xx < w; xx++, i++) {
+        const p = i * 4, a = src[p + 3]; if (!a) continue;
+        const mm = m[i], xn = xx / w;
+        const glow = Math.exp(-((xn - 0.32) * (xn - 0.32)) / 0.05);
+        let r, g, b;
+        if (col) {
+          // laca: sombra multiplicada, buñas marcadas y un brillo satinado suave hacia la izquierda
+          const s = sh[i], f = Math.max(0.05, 1 + (s - 1) * gC);
+          const add = (s - 1) * K + (26 * glow * (0.75 + 0.25 * (1 - yn)) + 8 * (1 - yn)) * sC + (s > 1 ? (s - 1) * 60 : 0);
+          r = col[0] * f + add; g = col[1] * f + add; b = col[2] * f + add;
+        } else {
+          const f = Math.min(1.25, Math.max(0.05, 1 + (wood[i] - 1) * gW));
+          const add = (10 * glow + 4 * (1 - yn)) * sW;
+          r = tex[p] * f + add; g = tex[p + 1] * f + add; b = tex[p + 2] * f + add;
+        }
+        od[p] = src[p] * (1 - mm) + r * mm;
+        od[p + 1] = src[p + 1] * (1 - mm) + g * mm;
+        od[p + 2] = src[p + 2] * (1 - mm) + b * mm;
+        od[p + 3] = a;
+      }
     }
     x.putImageData(o, 0, 0);
     img.parentNode.classList.add('is-tinted');

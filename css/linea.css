@@ -254,3 +254,8 @@
 /* botón de consulta dentro de las destacadas abiertas: claro del manual con letras marrones */
 .fd__cta{background:var(--gris);color:var(--nogal)}
 @media (hover:hover) and (pointer:fine){.fd__cta:hover{background:#fff}}
+/* enchapada siempre debajo del nombre */
+.door__name em,.feat__name em,.fd__name em{display:block;margin-top:3px;font-style:normal;opacity:.55;font-size:.62em;font-family:var(--wide);letter-spacing:.06em;text-transform:uppercase}
+.fin__more{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(56,38,28,.14);color:var(--nogal);font-size:12.5px;line-height:1.35;text-decoration:none}
+.fin__more span{font-family:var(--serif);font-size:16px;transition:transform .4s var(--ease-out)}
+@media (hover:hover){.fin__more:hover span{transform:translateX(4px)}}
