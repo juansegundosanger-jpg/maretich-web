@@ -604,7 +604,7 @@ function initArg() {
   const leaf = $('.arg__leaf', sec), cba = $('.arg__cba', sec), pulses = $$('.arg__pulse', sec), isl = $('.arg__isl', sec);
   const tip = $('.arg__tip', sec), tipT = $('.arg__tip-t', sec), tipS = $('.arg__tip-s', sec), hint = $('.arg__hint', sec);
   const data = JSON.parse(map.dataset.cities);
-  const title = $$('.arg__l > span', sec), rest = [$('.arg__flag', sec), $('.arg__body', sec), ...$$('.arg__facts li', sec)];
+  const title = $$('.arg__l > span', sec), rest = [$('.arg__flag', sec), $('.arg__body', sec)];
   const fmt = (n) => n.toLocaleString('es-AR');
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) hint.textContent = 'Pasá por una ciudad';
   gsap.set(leaf, { xPercent: -50, yPercent: -50 });
@@ -652,6 +652,10 @@ function initArg() {
   // las Malvinas se ven chicas a escala: al pasar o tocar, aparecen ampliadas en la tarjeta
   const showMalv = () => { stopAuto(); focus(-1); showTip(parseFloat(fig.dataset.x), parseFloat(fig.dataset.y), 'Islas Malvinas', 'Tierra del Fuego, Antártida e Islas del Atlántico Sur', true); };
   ['pointerenter', 'click', 'focus'].forEach((ev) => malv.addEventListener(ev, showMalv));
+  // al sacar el cursor de las islas o de la fábrica, la tarjeta se va enseguida (como en las ciudades) y vuelve el recorrido
+  const leave = () => { hideTip(); tip.classList.remove('is-fig'); startAuto(); };
+  malv.addEventListener('pointerleave', leave); malv.addEventListener('blur', leave);
+  leaf.addEventListener('pointerleave', leave); leaf.addEventListener('blur', leave);
   leaf.addEventListener('click', showFab);
   map.addEventListener('pointerleave', () => { focus(-1); startAuto(); });
   // el mapa se inclina apenas hacia el cursor
