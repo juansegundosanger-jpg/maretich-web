@@ -326,16 +326,12 @@ div[aria-hidden="true"][style*="overflow: clip"]{padding-top:.1em;padding-bottom
   .arg__facts{grid-template-columns:1fr 1fr}
 }
 
-/* Línea pre-diseñada: el video se filmó en vertical. En computadora se muestra entero, en su formato y nítido,
-   dentro de un marco alto a la derecha (sin estirarlo a lo ancho); el texto queda sobre el fondo claro */
-@media (min-width:901px){
-  .linea[data-line="pre"]{color:var(--nogal)}
-  .linea[data-line="pre"] .linea__media{inset:auto;right:calc(var(--pad) + 4vw);top:9vh;top:9svh;height:82vh;height:82svh;aspect-ratio:9/16;border-radius:var(--radius);box-shadow:0 30px 70px rgba(56,38,28,.22)}
-  .linea[data-line="pre"] .linea__shade{display:none}
-  .linea[data-line="pre"] .linea__copy{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:min(560px,44vw)}
-  .linea[data-line="pre"] .linea__body{color:var(--muted)}
-}
 @media (max-width:900px){
   .linea__copy{right:var(--pad)}
   .linea__body br{display:none}
 }
+.arg__malv{fill:transparent;cursor:pointer;outline:none}
+.arg__tip-fig{display:none;margin-top:10px}
+.arg__tip.is-fig{max-width:none}
+.arg__tip.is-fig .arg__tip-fig{display:block}
+.arg__tip-svg{display:block;width:220px;height:auto;fill:var(--bordo)}

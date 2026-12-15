@@ -512,8 +512,7 @@ function initLineas() {
       .to({}, { duration: 0.15 })
       .to(open, { k: 1, duration: 1, ease: 'casa', onUpdate: clip }, 0.15)
       .to(label, { x: 0, y: 0, scale: 1, duration: 1, ease: 'casa', force3D: false }, 0.15)
-      // pre-diseñada en computadora: el video va en un marco a la derecha y el título queda marrón sobre el fondo claro
-      .to(label, { color: light && isDesktop() ? '#38261c' : '#ffffff', duration: 0.5 }, 0.6)
+      .to(label, { color: '#ffffff', duration: 0.5 }, 0.6)
       .to(label, { '--ln': 1, duration: 0.35, ease: 'power2.inOut' }, 1.05)
       .to(t.lines, { yPercent: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out' }, 1.0)
       .to(rest, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07, ease: 'power3.out' }, 1.15)
@@ -615,8 +614,10 @@ function initArg() {
 
   // ---- interacción ----
   let cur = -1, auto = null, ready = reduce;
-  const showTip = (x, y, t, sub) => {
+  const malv = $('.arg__malv', sec), fig = $('.arg__tip-fig', sec);
+  const showTip = (x, y, t, sub, withFig) => {
     tipT.textContent = t; tipS.textContent = sub;
+    tip.classList.toggle('is-fig', !!withFig);
     gsap.set(tip, { left: x + '%', top: y + '%' });
     gsap.to(tip, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out', overwrite: true });
   };
@@ -648,6 +649,9 @@ function initArg() {
   });
   const showFab = () => { stopAuto(); focus(-1); showTip(parseFloat(leaf.style.left), parseFloat(leaf.style.top) - 4, 'Fábrica Maretich', 'Raúl Gorordo 820, Córdoba'); };
   leaf.addEventListener('pointerenter', showFab);
+  // las Malvinas se ven chicas a escala: al pasar o tocar, aparecen ampliadas en la tarjeta
+  const showMalv = () => { stopAuto(); focus(-1); showTip(parseFloat(fig.dataset.x), parseFloat(fig.dataset.y), 'Islas Malvinas', 'Tierra del Fuego, Antártida e Islas del Atlántico Sur', true); };
+  ['pointerenter', 'click', 'focus'].forEach((ev) => malv.addEventListener(ev, showMalv));
   leaf.addEventListener('click', showFab);
   map.addEventListener('pointerleave', () => { focus(-1); startAuto(); });
   // el mapa se inclina apenas hacia el cursor
