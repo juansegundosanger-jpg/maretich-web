@@ -512,7 +512,8 @@ function initLineas() {
       .to({}, { duration: 0.15 })
       .to(open, { k: 1, duration: 1, ease: 'casa', onUpdate: clip }, 0.15)
       .to(label, { x: 0, y: 0, scale: 1, duration: 1, ease: 'casa', force3D: false }, 0.15)
-      .to(label, { color: '#ffffff', duration: 0.5 }, 0.6)
+      // pre-diseñada en computadora: el video va en un marco a la derecha y el título queda marrón sobre el fondo claro
+      .to(label, { color: light && isDesktop() ? '#38261c' : '#ffffff', duration: 0.5 }, 0.6)
       .to(label, { '--ln': 1, duration: 0.35, ease: 'power2.inOut' }, 1.05)
       .to(t.lines, { yPercent: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out' }, 1.0)
       .to(rest, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07, ease: 'power3.out' }, 1.15)
@@ -591,34 +592,100 @@ function initProyectos() {
 }
 
 // ---------- 07 Desde Córdoba a toda la Argentina ----------
-// El contorno del país se dibuja, la hoja de Maretich cae sobre Córdoba y desde ahí salen los envíos a cada ciudad.
+// El país se dibuja en bordó, la hoja de Maretich cae sobre Córdoba y desde ahí salen las rutas a cada ciudad.
+// Interacción: al pasar o tocar una ciudad se destaca su ruta y aparece la distancia a la fábrica; el mapa se inclina
+// apenas siguiendo el cursor. Mientras nadie interactúa, las ciudades se recorren solas.
 function initArg() {
   const sec = $('.arg');
   if (!sec) return;
-  const lines = $$('.arg__line path', sec), land = $$('.arg__land path', sec), arcs = $$('.arg__arc', sec), dots = $$('.arg__dot', sec);
-  const leaf = $('.arg__leaf', sec), cba = $('.arg__cba', sec), pulses = $$('.arg__pulse', sec);
+  const map = $('.arg__map', sec), stage = $('.arg__stage', sec);
+  const lines = $$('.arg__line path', sec), land = $$('.arg__land path', sec), dots = $$('.arg__dot', sec);
+  const routes = $$('.arg__arcs--in .arg__route', sec), routesOut = $$('.arg__arcs--out .arg__route', sec);
+  const arcs = $$('.arg__arc', sec), cities = $$('.arg__city', sec);
+  const leaf = $('.arg__leaf', sec), cba = $('.arg__cba', sec), pulses = $$('.arg__pulse', sec), isl = $('.arg__isl', sec);
+  const tip = $('.arg__tip', sec), tipT = $('.arg__tip-t', sec), tipS = $('.arg__tip-s', sec), hint = $('.arg__hint', sec);
+  const data = JSON.parse(map.dataset.cities);
   const title = $$('.arg__l > span', sec), rest = [$('.arg__flag', sec), $('.arg__body', sec), ...$$('.arg__facts li', sec)];
-  const pulse = () => pulses.forEach((c, k) => gsap.fromTo(c, { attr: { r: 6 }, opacity: 0.7 }, { attr: { r: 30 }, opacity: 0, duration: 2.4, ease: 'power2.out', repeat: -1, delay: k * 1.2 }));
-  if (reduce) { gsap.set(leaf, { xPercent: -50, yPercent: -50 }); gsap.set(cba, { xPercent: -100, yPercent: -50 }); pulse(); return; }
+  const fmt = (n) => n.toLocaleString('es-AR');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) hint.textContent = 'Pasá por una ciudad';
+  gsap.set(leaf, { xPercent: -50, yPercent: -50 });
+  gsap.set(cba, { xPercent: -100, yPercent: -50 });
+  gsap.set(tip, { xPercent: -50, yPercent: -100, y: 6 });
+  const pulse = () => pulses.forEach((c, k) => gsap.fromTo(c, { attr: { r: 6 }, opacity: 0.8 }, { attr: { r: 30 }, opacity: 0, duration: 2.4, ease: 'power2.out', repeat: -1, delay: k * 1.2 }));
+
+  // ---- interacción ----
+  let cur = -1, auto = null, ready = reduce;
+  const showTip = (x, y, t, sub) => {
+    tipT.textContent = t; tipS.textContent = sub;
+    gsap.set(tip, { left: x + '%', top: y + '%' });
+    gsap.to(tip, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out', overwrite: true });
+  };
+  const hideTip = () => gsap.to(tip, { opacity: 0, y: 6, duration: 0.25, ease: 'power2.in', overwrite: true });
+  const focus = (i) => {
+    if (i === cur) return;
+    cur = i;
+    map.classList.toggle('is-focus', i >= 0);
+    routes.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    routesOut.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    cities.forEach((c, k) => c.classList.toggle('is-on', k === i));
+    if (i < 0) { hideTip(); return; }
+    const c = data[i];
+    showTip(c.x, c.y, c.n, `${c.p} · a ${fmt(c.km)} km de la fábrica`);
+  };
+  const stopAuto = () => { if (auto) { auto.kill(); auto = null; } };
+  const startAuto = () => {
+    stopAuto();
+    if (reduce || !ready) return;
+    let k = cur < 0 ? 0 : (cur + 1) % data.length;
+    const step = () => { focus(k); k = (k + 1) % data.length; auto = gsap.delayedCall(2.2, step); };
+    auto = gsap.delayedCall(1.2, step);
+  };
+  cities.forEach((c, i) => {
+    c.addEventListener('pointerenter', () => { stopAuto(); focus(i); });
+    c.addEventListener('focus', () => { stopAuto(); focus(i); });
+    c.addEventListener('click', () => { stopAuto(); focus(i); });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopAuto(); focus(i); } });
+  });
+  const showFab = () => { stopAuto(); focus(-1); showTip(parseFloat(leaf.style.left), parseFloat(leaf.style.top) - 4, 'Fábrica Maretich', 'Raúl Gorordo 820, Córdoba'); };
+  leaf.addEventListener('pointerenter', showFab);
+  leaf.addEventListener('click', showFab);
+  map.addEventListener('pointerleave', () => { focus(-1); startAuto(); });
+  // el mapa se inclina apenas hacia el cursor
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const rx = gsap.quickTo(stage, 'rotationX', { duration: 0.8, ease: 'power3' });
+    const ry = gsap.quickTo(stage, 'rotationY', { duration: 0.8, ease: 'power3' });
+    map.addEventListener('pointermove', (e) => {
+      const r = map.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - 0.5) * 10);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 7);
+    });
+    map.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  }
+  // sólo se recorre sola mientras está en pantalla
+  ScrollTrigger.create({ trigger: map, start: 'top 85%', end: 'bottom 15%', onToggle: (st) => { if (st.isActive) startAuto(); else { stopAuto(); focus(-1); } } });
+
+  if (reduce) { pulse(); return; }
   gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
   gsap.set(land, { opacity: 0 });
   gsap.set(arcs, { strokeDashoffset: 1 });
-  gsap.set(dots, { scale: 0, transformOrigin: '50% 50%' });
-  gsap.set(leaf, { xPercent: -50, yPercent: -50, scale: 0, y: -40, opacity: 0, rotation: -18 });
-  gsap.set(cba, { xPercent: -100, yPercent: -50 });
+  gsap.set(dots, { scale: 0 });
+  gsap.set([isl, hint], { opacity: 0 });
+  gsap.set(leaf, { scale: 0, y: -40, opacity: 0, rotation: -18 });
   gsap.set(cba, { opacity: 0, x: 12 });
   gsap.set(title, { yPercent: 120 });
   gsap.set(rest, { autoAlpha: 0, y: 16 });
-  gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 68%', once: true } })
+  gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 68%', once: true }, onComplete: () => { ready = true; startAuto(); } })
     .to(title, { yPercent: 0, duration: 1.2, stagger: 0.1, ease: EASE_OUT }, 0)
     .to(rest, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_OUT }, 0.25)
-    .to(lines, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 0)
-    .to(land, { opacity: 0.55, duration: 1.2, ease: 'power1.out' }, 1.1)
-    .to(leaf, { scale: 1, y: 0, opacity: 1, rotation: 0, duration: 0.9, ease: 'back.out(2)' }, 1.5)
-    .to(cba, { opacity: 1, x: 0, duration: 0.7, ease: EASE_OUT }, 1.8)
-    .add(pulse, 2)
-    .to(arcs, { strokeDashoffset: 0, duration: 1.1, stagger: 0.07, ease: 'power2.inOut' }, 2)
-    .to(dots, { scale: 1, duration: 0.5, stagger: 0.07, ease: 'back.out(3)' }, 2.6);
+    .to(lines, { strokeDashoffset: 0, duration: 2, ease: 'power2.inOut' }, 0)
+    .to(land, { opacity: 1, duration: 1.1, ease: 'power1.out' }, 1)
+    .to(isl, { opacity: 1, duration: 0.8 }, 1.6)
+    .to(leaf, { scale: 1, y: 0, opacity: 1, rotation: 0, duration: 0.9, ease: 'back.out(2)' }, 1.4)
+    .to(cba, { opacity: 1, x: 0, duration: 0.7, ease: EASE_OUT }, 1.7)
+    .add(pulse, 1.9)
+    .to(arcs, { strokeDashoffset: 0, duration: 1.1, stagger: 0.035, ease: 'power2.inOut' }, 1.9)
+    .to(dots, { scale: 1, duration: 0.5, stagger: 0.07, ease: 'back.out(3)' }, 2.5)
+    .to(hint, { opacity: 0.7, duration: 0.6 }, 3);
 }
 
 // ---------- 07 Empresa: contadores suaves ----------
