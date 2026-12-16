@@ -452,3 +452,16 @@
 .em-team__img{width:min(46vw,860px);aspect-ratio:3/2}
 .em-team__img img{object-position:50% 40%}
 @media (max-width:900px){.em-team__img{width:100%}}
+
+/* Empresa: la portada abre la página sola; la palabra baja con el scroll y el collage de obras espera abajo */
+.em-cover .lm-intro__media img{object-position:50% 46%}
+.em-head{position:relative;z-index:4;padding:clamp(40px,4vw,64px) var(--pad) 0}
+.em-head .lm-hero__crumb{margin:0}
+.page-emp .em-hero{height:calc(max(100vh, 86.8vw) + 14vw)}
+.page-emp .em-tiles{top:14vw}
+.page-emp .em-hero__text{top:51.4vw}
+@media (max-width:800px){
+  .page-emp .em-hero{height:calc(245vw + 14vw)}
+  .page-emp .em-tiles{top:34vw}
+  .page-emp .em-hero__text{top:130vw}
+}

@@ -132,50 +132,55 @@ window.addEventListener('keydown', (e) => {
   if (d && p) { e.preventDefault(); p.step(d); }
 });
 
-// ---------- Apertura: "Empresa" al medio sobre el nogal; se corre a la izquierda y en su lugar se abre la foto,
-// que después se achica hasta su casillero del collage, donde las demás obras ya están acomodadas ----------
+// ---------- Apertura (igual que Novedades): "Empresa" al medio sobre el nogal, se corre a la izquierda y en el hueco
+// se abre la portada. Con el scroll la palabra queda quieta a media pantalla y baja sola hasta su lugar, arriba del
+// collage de obras, que ya espera abajo ----------
 function initIntro() {
-  const intro = $('.em-intro');
-  const word = $('.em-intro__word');
-  const main = $('.em-tile--main');
-  const text = $('.em-hero__text');
-  const tiles = $$('.em-tile');
-  if (!intro || !main) return;
-  const finish = () => { document.documentElement.classList.add('em-done'); intro.remove(); document.body.classList.remove('js-wait'); };
-  if (reduce) { finish(); return; }
-  window.scrollTo(0, 0);
-  if (smoother) { smoother.scrollTop(0); smoother.paused(true); }
-  const fly = document.createElement('div');
-  fly.className = 'em-fly';
-  fly.innerHTML = `<img src="${$('img', main).getAttribute('src')}" alt="">`;
-  intro.appendChild(fly);
-  const W = () => window.innerWidth, H = () => window.innerHeight;
-  const R = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius')) || 18;
-  gsap.set(fly, { left: W() / 2, top: H() / 2, width: 0, height: 0, borderRadius: 2000, opacity: 0 });
-  gsap.set('.nav', { autoAlpha: 0 });
-  gsap.set(main, { autoAlpha: 0 });
-  gsap.set(tiles.filter((t) => t !== main), { autoAlpha: 0, scale: 0.9 });
-  const split = new SplitText(text, { type: 'lines', mask: 'lines' });
-  gsap.set(split.lines, { yPercent: 140 });
+  const intro = $('.lm-intro');
+  const title = $('.has-intro .lm-hero__title');
+  if (!intro || !title) { document.body.classList.remove('js-wait'); return; }
+  if (reduce) { document.body.classList.remove('js-wait'); return; }
+  // dos capas del mismo texto: blanca sobre la foto y marrón fuera de ella, cortadas justo en el borde de la imagen
+  const txt = title.textContent.trim();
+  title.innerHTML = `<span class="t-base">${txt}</span><span class="t-ghost" aria-hidden="true">${txt}</span>`;
+  const base = $('.t-base', title), ghost = $('.t-ghost', title);
+  const docTop = (el) => el.getBoundingClientRect().top + (smoother ? smoother.scrollTop() : window.scrollY);
+  let S = 0;
+  const calc = () => { S = Math.max(0, docTop(title) - (window.innerHeight / 2 - title.offsetHeight / 2) - (gsap.getProperty(title, 'y') || 0)); };
+  const split = () => {
+    const edge = intro.getBoundingClientRect().bottom;
+    const r = title.getBoundingClientRect();
+    const white = Math.max(0, Math.min(r.height, edge - r.top));
+    ghost.style.clipPath = `inset(0 0 ${r.height - white}px 0)`;
+    base.style.clipPath = `inset(${white}px 0 0 0)`;
+  };
+  calc();
+  gsap.set(title, { y: -S });
   document.body.classList.remove('js-wait');
-  const padX = () => parseFloat(getComputedStyle($('.nav')).paddingLeft) || 40;
-  const wx = () => padX() - word.offsetLeft;
-  const target = () => main.getBoundingClientRect();
-  gsap.timeline({ onComplete: () => { gsap.set(main, { autoAlpha: 1 }); finish(); if (smoother) smoother.paused(false); ScrollTrigger.refresh(); } })
-    // la palabra aparece al medio
-    .fromTo(word, { autoAlpha: 0, yPercent: -20, filter: 'blur(4px)' }, { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out', clearProps: 'filter' }, 0.1)
-    // se va hacia la izquierda y la foto se abre desde el centro, con las puntas redondeadas
-    .to(word, { x: () => wx(), duration: 1.6, ease: 'casa' }, 1.5)
-    .to(fly, { left: 0, top: 0, width: () => W(), height: () => H(), borderRadius: 0, opacity: 1, duration: 1.6, ease: 'casa' }, 1.5)
-    // las demás obras ya se acomodan debajo
-    .to(tiles.filter((t) => t !== main), { autoAlpha: 1, scale: 1, duration: 0.9, stagger: 0.04, ease: 'power3.out' }, 3.2)
-    // la foto se achica hasta su lugar; el nogal se va y la palabra con él
-    .to(word, { autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 3.5)
-    .to(intro, { backgroundColor: 'rgba(56,38,28,0)', duration: 0.9, ease: 'power2.inOut' }, 3.6)
-    .to(fly, { left: () => target().left, top: () => target().top, width: () => target().width, height: () => target().height, borderRadius: R, duration: 1.5, ease: 'casa' }, 3.6)
-    // y el texto aparece al medio
-    .to(split.lines, { yPercent: 0, duration: 1.3, stagger: 0.08, ease: 'casa' }, 4.6)
-    .to('.nav', { autoAlpha: 1, duration: 0.9, ease: 'power2.out', clearProps: 'opacity,visibility' }, 4.8);
+  ScrollTrigger.create({
+    start: 0, end: () => S, invalidateOnRefresh: true,
+    onRefreshInit: () => { gsap.set(title, { y: 0 }); calc(); },
+    onRefresh: (st) => { gsap.set(title, { y: Math.min(0, st.scroll() - S) }); split(); },
+    onUpdate: (st) => { gsap.set(title, { y: Math.min(0, st.scroll() - S) }); split(); },
+  });
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: split });
+  split();
+  // la portada se queda atrás: se mueve más lento que la página
+  gsap.fromTo($('img', intro), { yPercent: 0, scale: 1.04 }, { yPercent: 28, scale: 1.1, ease: 'none', scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.em-head .lm-hero__crumb', { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', scrollTrigger: { start: () => S, end: () => S + 90, scrub: true, invalidateOnRefresh: true } });
+  const media = $('.lm-intro__media', intro);
+  const r = title.getBoundingClientRect();
+  const x0 = window.innerWidth / 2 - r.width / 2 - r.left;
+  if (smoother) smoother.paused(true);
+  gsap.set(title, { x: x0 });
+  gsap.set(media, { scale: 0, borderRadius: 2000, opacity: 0 });
+  gsap.set('.nav', { autoAlpha: 0 });
+  gsap.timeline({ onComplete: () => { if (smoother) smoother.paused(false); ScrollTrigger.refresh(); } })
+    .fromTo(title, { autoAlpha: 0, filter: 'blur(4px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out', clearProps: 'filter' }, 0.1)
+    .fromTo([base, ghost], { yPercent: 30 }, { yPercent: 0, duration: 1.1, ease: 'power3.out' }, 0.1)
+    .to(title, { x: 0, duration: 1.6, ease: 'casa' }, 1.5)
+    .to(media, { scale: 1, borderRadius: 0, opacity: 1, duration: 1.6, ease: 'casa' }, 1.5)
+    .to('.nav', { autoAlpha: 1, duration: 0.9, ease: 'power2.out', clearProps: 'opacity,visibility' }, 2.8);
 }
 
 // ---------- Collage: al pasar el mouse cada obra se acerca y muestra su nombre (CSS). Con el scroll el collage se abre
