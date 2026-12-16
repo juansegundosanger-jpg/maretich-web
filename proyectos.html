@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css?v=42">
   <link rel="stylesheet" href="css/linea.css?v=14">
-  <link rel="stylesheet" href="css/paginas.css?v=8">
+  <link rel="stylesheet" href="css/paginas.css?v=9">
 </head>
 <body class="page-linea page-proy">
 
@@ -36,6 +36,14 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z"/></svg>
   </a>
 
+  <div class="pjv" role="dialog" aria-modal="true" aria-label="Fotos del proyecto" hidden>
+    <div class="pjv__top"><p class="pjv__name"></p><span class="pjv__count"><b>1</b> / <span>1</span></span><button class="pjv__close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pjv__stage"><div class="pjv__track"></div>
+      <button class="pjv__arrow" data-dir="-1" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="pjv__arrow" data-dir="1" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="pjv__thumbs" role="tablist" aria-label="Elegir foto"></div>
+  </div>
   <div id="smooth-wrapper">
   <div id="smooth-content">
   <main>
@@ -44,16 +52,16 @@
       <div class="pjx__stage">
         <h1 class="pjx__h1">Proyectos</h1>
         <div class="pjx__bgs" aria-hidden="true">
-          <div class="pjx__bg"><video class="pjx__ph" muted playsinline loop preload="auto" poster="assets/proy/el-terron-bg.jpg"><source src="assets/proy/el-terron.mp4" type="video/mp4"></video><img class="pjx__ph" src="assets/proy/el-terron-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-8.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><video class="pjx__ph" muted playsinline loop preload="none" poster="assets/proy/el-bosque-bg.jpg"><source src="assets/proy/el-bosque.mp4?v=2" type="video/mp4"></video><img class="pjx__ph" src="assets/proy/el-bosque-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-7.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/foresta-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-8.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-9.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-10.jpg" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><video class="pjx__ph" muted playsinline loop preload="auto" poster="assets/proy/el-terron-bg.jpg?v=3"><source src="assets/proy/el-terron.mp4" type="video/mp4"></video><img class="pjx__ph" src="assets/proy/el-terron-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-7.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-8.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-9.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-terron-10.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><video class="pjx__ph" muted playsinline loop preload="none" poster="assets/proy/el-bosque-bg.jpg"><source src="assets/proy/el-bosque.mp4?v=3" type="video/mp4"></video><img class="pjx__ph" src="assets/proy/el-bosque-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-bosque-7.jpg" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/foresta-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-7.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/foresta-8.jpg?v=3" alt="" loading="lazy"></div>
           <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/el-collado-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/el-collado-7.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/bosch-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-8.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/henry-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-8.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/torres-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-8.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/antun-salum-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-8.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/franco-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-8.jpg" alt="" loading="lazy"></div>
-          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/caldelaris-bg.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-1.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-2.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-3.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-4.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-5.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-6.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-7.jpg" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-8.jpg" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/bosch-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-7.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-8.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/bosch-9.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/henry-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-7.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-8.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-9.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/henry-10.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/torres-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-7.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/torres-8.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/antun-salum-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/antun-salum-7.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/franco-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-7.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/franco-8.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="pjx__bg"><img class="pjx__ph" src="assets/proy/caldelaris-bg.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-1.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-2.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-3.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-4.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-5.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-6.jpg?v=3" alt="" loading="lazy"><img class="pjx__ph" src="assets/proy/caldelaris-7.jpg?v=3" alt="" loading="lazy"></div>
         </div>
         <div class="pjx__shade" aria-hidden="true"></div>
         <nav class="pjx__names" aria-label="Elegir proyecto">
@@ -65,66 +73,69 @@
             <li><a href="#bosch">Casa Altos B</a></li>
             <li><a href="#henry">Casa La Paz H</a></li>
             <li><a href="#torres">Casa Isidro T</a></li>
-            <li><a href="#antun-salum">Casa Antun Salum</a></li>
-            <li><a href="#franco">Casa Franco</a></li>
-            <li><a href="#caldelaris">Casa Caldelaris</a></li>
+            <li><a href="#antun-salum">Casa AS</a></li>
+            <li><a href="#franco">Casa Arena</a></li>
+            <li><a href="#caldelaris">Casa Calde</a></li>
           </ol>
         </nav>
         <div class="pjx__texts">
             <article class="pjx__text" id="el-terron" aria-label="Casa Terrón D">
               <p class="pjx__n label">01 / 10 · Vivienda unifamiliar</p>
               <p class="pjx__txt">Una casa de líneas horizontales abierta al paisaje serrano. Para el ingreso fabricamos una puerta pivotante de madera de gran formato, y en el interior, puertas enchapadas de piso a techo con herrajes negros que acompañan el hormigón y la piedra.</p>
-              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Pivotante de madera de gran formato</dd></div><div><dt>Interior</dt><dd>Enchapadas de piso a techo</dd></div><div><dt>Herrajes</dt><dd>Negros</dd></div></dl>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Bastonata de madera maciza de roble</dd></div><div><dt>Interiores</dt><dd>Nova enchapada en kiri</dd></div><div><dt>Detalle</dt><dd>Ingreso con paños fijos laterales</dd></div></dl>
             </article>
             <article class="pjx__text" id="el-bosque" aria-label="Casa El Bosque">
               <p class="pjx__n label">02 / 10 · Vivienda unifamiliar</p>
-              <p class="pjx__txt">Entre un muro de piedra y carpinterías de madera, el ingreso se resolvió con una pivotante maciza de tablas verticales que gira sobre su eje y deja ver el bosque. Adentro, marcos y aberturas de la misma madera mantienen el carácter de la casa.</p>
-              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Pivotante de tablas verticales</dd></div><div><dt>Material</dt><dd>Madera maciza</dd></div><div><dt>Interior</dt><dd>Marcos y aberturas de madera</dd></div></dl>
+              <p class="pjx__txt">Entre un muro de piedra, el ingreso se resolvió con una abertura pivotante maciza. Adentro, las aberturas de la misma madera mantienen el carácter de la casa.</p>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Bastonata de madera maciza de cedro arana</dd></div><div><dt>Interiores</dt><dd>Savena especial de madera maciza de cedro arana</dd></div><div><dt>Detalle</dt><dd>Marco para vidrio fijo lateral al ingreso</dd></div></dl>
             </article>
             <article class="pjx__text" id="foresta" aria-label="Condominio Foresta">
               <p class="pjx__n label">03 / 10 · Grandes obras</p>
-              <p class="pjx__txt">Fabricamos las puertas de todo el edificio. En los ingresos, el modelo Candeli en melamina con marcos macizos y cerraduras electrónicas; en los espacios comunes, revestimientos de olmo finlandés que unen puertas y muros; en los departamentos, puertas blancas con cerraduras magnéticas y picaportes de acero inoxidable.</p>
-              <dl class="pjx__data"><div><dt>Ingresos</dt><dd>Candeli en melamina</dd></div><div><dt>Espacios comunes</dt><dd>Revestimiento olmo finlandés</dd></div><div><dt>Departamentos</dt><dd>Lacadas con marco macizo</dd></div></dl>
+              <p class="pjx__txt">Fabricamos las puertas de todo el condominio. En los ingresos, el modelo Candeli en melamina olmo finlandés con marcos macizos y cerraduras electrónicas; en los espacios comunes y palieres, revestimientos de olmo finlandés que mantienen una misma estética; en interiores, aberturas blancas con cerraduras magnéticas y picaportes de acero inoxidable.</p>
+              <dl class="pjx__data"><div><dt>Ingresos</dt><dd>Candeli en melamina olmo finlandés</dd></div><div><dt>Interiores</dt><dd>Nova con laca poliuretánica blanca</dd></div><div><dt>Detalle</dt><dd>Revestimientos de olmo finlandés</dd></div></dl>
             </article>
             <article class="pjx__text" id="el-collado" aria-label="Condominio El Collado">
               <p class="pjx__n label">04 / 10 · Grandes obras</p>
               <p class="pjx__txt">224 aberturas planificadas, fabricadas y entregadas para un solo proyecto. En los ingresos, el modelo Legno con marcos macizos, cerraduras electrónicas, bisagras de acero inoxidable y burletes encastrables. En el interior, puertas Nova de medidas variables, con pintura aplicada en cabina.</p>
-              <dl class="pjx__data"><div><dt>Aberturas</dt><dd>224</dd></div><div><dt>Ingresos</dt><dd>Legno con marco macizo</dd></div><div><dt>Interior</dt><dd>Nova, medidas variables</dd></div></dl>
+              <dl class="pjx__data"><div><dt>Ingresos</dt><dd>Legno enchapada en cedro tono 22</dd></div><div><dt>Interiores</dt><dd>Nova con laca poliuretánica blanca</dd></div><div><dt>Detalle</dt><dd>+200 aberturas</dd></div></dl>
             </article>
             <article class="pjx__text" id="bosch" aria-label="Casa Altos B">
               <p class="pjx__n label">05 / 10 · Vivienda unifamiliar</p>
-              <p class="pjx__txt">Un ingreso de doble hoja vidriada con marcos de madera abre una casa de hormigón visto. En el interior, puertas de piso a techo enchapadas en madera natural y en negro, con herrajes oscuros, que ordenan los recorridos sin interrumpir los muros.</p>
-              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Doble hoja vidriada</dd></div><div><dt>Interior</dt><dd>Enchapadas de piso a techo</dd></div><div><dt>Terminaciones</dt><dd>Madera natural y negro</dd></div></dl>
+              <p class="pjx__txt">Un ingreso de doble hoja vidriada abre una casa de hormigón visto. En el interior, puertas de piso a techo enchapadas en madera natural y negro, con herrajes oscuros, que ordenan los recorridos.</p>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Especial vidriada</dd></div><div><dt>Interiores</dt><dd>Tavolatto enchapada en goiabao y Nova con laca poliuretánica negra</dd></div><div><dt>Detalle</dt><dd>Manijones en corredizas</dd></div></dl>
             </article>
             <article class="pjx__text" id="henry" aria-label="Casa La Paz H">
               <p class="pjx__n label">06 / 10 · Vivienda unifamiliar</p>
-              <p class="pjx__txt">Una pivotante de madera recibe en la galería, junto al muro de piedra. Adentro, puertas enchapadas de piso a techo con tiradores embutidos y una puerta vidriada esmerilada que deja pasar la luz entre ambientes.</p>
-              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Pivotante de madera</dd></div><div><dt>Interior</dt><dd>Enchapadas de piso a techo</dd></div><div><dt>Detalle</dt><dd>Tiradores embutidos</dd></div></dl>
+              <p class="pjx__txt">Una pivotante de madera recibe en el ingreso, junto al muro de piedra. Adentro, puertas enchapadas de piso a techo con cubetas fresadas y una puerta desfondada esmerilada que deja pasar la luz entre ambientes.</p>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Listello de madera maciza de cedro arana arenada</dd></div><div><dt>Interiores</dt><dd>Nova enchapada en goiabao</dd></div><div><dt>Detalle</dt><dd>Cubetas fresadas</dd></div></dl>
             </article>
             <article class="pjx__text" id="torres" aria-label="Casa Isidro T">
               <p class="pjx__n label">07 / 10 · Vivienda unifamiliar</p>
-              <p class="pjx__txt">El ingreso es una pivotante de tablas verticales. En el interior conviven puertas lacadas blancas con relieve, puertas y paneles de madera en el living y cerramientos vidriados de perfil negro que separan sin cerrar.</p>
-              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Pivotante de tablas verticales</dd></div><div><dt>Interior</dt><dd>Lacadas con relieve</dd></div><div><dt>Living</dt><dd>Paneles y puertas de madera</dd></div></dl>
+              <p class="pjx__txt">Puerta de ingreso pivotante como protagonista de fachada. En el interior, el proyecto integra puertas laqueadas blancas con molduras, una abertura corrediza y revestimiento en madera maciza en el living.</p>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Listello de madera maciza de cedro arana</dd></div><div><dt>Interiores</dt><dd>Bari 1T con laca poliuretánica blanca</dd></div><div><dt>Detalle</dt><dd>Corrediza y revestimiento Listello de madera maciza de cedro arana</dd></div></dl>
             </article>
-            <article class="pjx__text" id="antun-salum" aria-label="Casa Antun Salum">
+            <article class="pjx__text" id="antun-salum" aria-label="Casa AS">
               <p class="pjx__n label">08 / 10 · Vivienda unifamiliar</p>
-              <p class="pjx__txt">Puertas blancas de piso a techo, con tiradores embutidos y bisagras ocultas, que se funden con los muros. Las corredizas integran cocina y comedor y, cerradas, desaparecen en el plano blanco de la casa.</p>
-              <dl class="pjx__data"><div><dt>Interior</dt><dd>Lacadas de piso a techo</dd></div><div><dt>Corredizas</dt><dd>Cocina y comedor</dd></div><div><dt>Herrajes</dt><dd>Tiradores embutidos, bisagras ocultas</dd></div></dl>
+              <p class="pjx__txt">Aberturas blancas que aportan continuidad visual. Una abertura filo muro con tirador fresado. Las aberturas corredizas integran la cocina con el comedor, potenciando la amplitud y luminosidad de los ambientes.</p>
+              <dl class="pjx__data"><div><dt>Interiores</dt><dd>Italia con laca poliuretánica blanca</dd></div><div><dt>Detalle</dt><dd>Nova filo muro</dd></div></dl>
             </article>
-            <article class="pjx__text" id="franco" aria-label="Casa Franco">
+            <article class="pjx__text" id="franco" aria-label="Casa Arena">
               <p class="pjx__n label">09 / 10 · Vivienda unifamiliar</p>
-              <p class="pjx__txt">Puertas de madera maciza con tableros y herrajes negros conviven con puertas lacadas blancas de bisagras ocultas. La madera aparece en los ambientes principales y lo blanco se reserva para baños y circulaciones.</p>
-              <dl class="pjx__data"><div><dt>Material</dt><dd>Madera maciza y laca</dd></div><div><dt>Herrajes</dt><dd>Negros</dd></div><div><dt>Bisagras</dt><dd>Ocultas</dd></div></dl>
+              <p class="pjx__txt">El acabado arenado en madera maciza resalta la veta natural y se equilibra con marcos laqueados de líneas puras, ofreciendo aberturas interiores únicas y de altas prestaciones. El ingreso principal acompaña esta identidad, integrando fachada e interior con solidez y calidez.</p>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Tavolo de madera maciza de cedro arana arenado</dd></div><div><dt>Interiores</dt><dd>Pompeya de madera maciza de cedro arana</dd></div><div><dt>Detalle</dt><dd>Marcos laqueados blancos</dd></div></dl>
             </article>
-            <article class="pjx__text" id="caldelaris" aria-label="Casa Caldelaris">
+            <article class="pjx__text" id="caldelaris" aria-label="Casa Calde">
               <p class="pjx__n label">10 / 10 · Vivienda unifamiliar</p>
               <p class="pjx__txt">Aberturas clásicas de madera maciza con tableros: puertas de doble hoja vidriadas hacia la galería, puertas interiores tableradas y un ingreso de doble hoja que da la bienvenida a la casa.</p>
-              <dl class="pjx__data"><div><dt>Estilo</dt><dd>Clásico con tableros</dd></div><div><dt>Galería</dt><dd>Doble hoja vidriada</dd></div><div><dt>Ingreso</dt><dd>Doble hoja de madera</dd></div></dl>
+              <dl class="pjx__data"><div><dt>Ingreso</dt><dd>Milord colonial de madera maciza de cedro arana</dd></div><div><dt>Interiores</dt><dd>Toscana de madera maciza de cedro arana</dd></div><div><dt>Detalle</dt><dd>Vivienda clásica con aberturas macizas interiores</dd></div></dl>
             </article>
-            <div class="pjx__nav" aria-label="Fotos de la obra">
-          <span class="pjx__count" aria-live="polite"><b class="pjx__k">1</b> / <span class="pjx__t">1</span></span>
-          <button class="pjx__arrow" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="pjx__arrow" data-dir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="pjx__nav">
+          <button class="pjx__open" type="button">Ver proyecto<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></button>
+          <div class="pjx__ctrl" aria-label="Fotos de la obra">
+            <span class="pjx__count" aria-live="polite"><b class="pjx__k">1</b> / <span class="pjx__t">1</span></span>
+            <button class="pjx__arrow" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="pjx__arrow" data-dir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
         </div>
       </div>
@@ -164,7 +175,7 @@
 
   <script src="vendor/gsap-bundle.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
-  <script src="js/proyectos.js?v=12"></script>
+  <script src="js/proyectos.js?v=13"></script>
   <script src="js/nav.js?v=1"></script>
 </body>
 </html>

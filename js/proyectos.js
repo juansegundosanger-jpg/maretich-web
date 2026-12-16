@@ -24,13 +24,21 @@ async function inlineSvgs() {
 // ---------- Scroll suave y anclas internas ----------
 let smoother = null;
 const pjStart = new Map(); // inicio de cada proyecto en el scroll (están fijados, así que se calcula aparte)
+let glide = null;
+// lleva el scroll a y con una curva propia (sale despacio, viaja y frena suave), igual al subir y al bajar
+const scrollToY = (y, dur = 1.05) => {
+  if (glide) glide.kill();
+  if (!smoother) { window.scrollTo({ top: y, behavior: 'smooth' }); return; }
+  const o = { y: smoother.scrollTop() };
+  glide = gsap.to(o, { y, duration: dur, ease: 'power3.inOut', onUpdate: () => smoother.scrollTop(o.y), onComplete: () => { glide = null; } });
+};
 const goTo = (t, smooth = true) => {
   const y = pjStart.has(t) ? pjStart.get(t)() : null;
-  if (y !== null) return smoother ? smoother.scrollTo(y, smooth) : window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+  if (y !== null) { if (!smooth) { if (smoother) smoother.scrollTop(y); window.scrollTo(0, y); return; } return scrollToY(y); }
   return smoother ? smoother.scrollTo(t, smooth, 'top 90px') : t.scrollIntoView({ behavior: 'smooth' });
 };
 function initSmooth() {
-  if (!reduce) smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, smoothTouch: 0.1, effects: false });
+  if (!reduce) smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.9, smoothTouch: 0.1, effects: false });
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
     if (id.length < 2) return;
@@ -57,7 +65,7 @@ function initProjects() {
   const cK = $('.pjx__k', sec), cT = $('.pjx__t', sec);
   const counter = (i, n) => { cK.textContent = i + 1; cT.textContent = n; };
   const shows = bgs.map((b, i) => slideshow(b, (k, n) => { if (i === active) counter(k, n); }));
-  const arrows = $('.pjx__nav', sec);
+  const arrows = $('.pjx__ctrl', sec);
   $$('.pjx__arrow', sec).forEach((b) => b.addEventListener('click', () => { if (active >= 0) shows[active].go(+b.dataset.dir); }));
   const vh = () => window.innerHeight;
   let active = -1, seen = false, st = null, busy = false, obs = null, swiped = false, pending = 0;
@@ -71,7 +79,7 @@ function initProjects() {
     const lim = mob.matches ? 1 : 2;
     rows.forEach((r, i) => {
       const d = i - p, a = Math.abs(d), sg = Math.sign(d);
-      const y = sg * (Math.min(a, 1) * 66 + Math.max(a - 1, 0) * 40) * k;
+      const y = sg * (Math.min(a, 1) * 74 + Math.max(a - 1, 0) * 54) * k;
       const sc = big - (big - 1) * Math.min(a, 1);
       const op = a <= 1 ? 1 - 0.78 * a : a <= lim ? 0.22 : Math.max(0, 0.22 * (lim + 0.6 - a) / 0.6);
       r.style.transform = `translate3d(0,${y.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
@@ -127,13 +135,16 @@ function initProjects() {
 
   // un gesto = una obra: mientras la pantalla está fija, la rueda y el dedo no desplazan la página,
   // sólo piden la obra anterior o la siguiente. En la primera y la última, el gesto hacia afuera sale de la sección
+  let busyEnd = 0;
   const go = (i) => {
     busy = true;
     goTo(texts[i]);
-    hold(1.15);
+    busyEnd = performance.now() + 1050;
+    hold(1.05);
   };
   function step(dir) {
-    if (busy) { pending = dir; return; }
+    // mientras pasa a la obra siguiente, sólo se guarda un pedido nuevo si llega cerca del final (no la inercia del mismo gesto)
+    if (busy) { if (busyEnd - performance.now() < 380) pending = dir; return; }
     const cur = Math.round(st.progress * (N - 1));
     const nx = cur + dir;
     if (nx < 0) return; // arriba de la primera obra no hay nada: queda en su lugar
@@ -141,8 +152,8 @@ function initProjects() {
       // en la última obra, el gesto hacia abajo devuelve el scroll normal y baja hasta ver el footer entero
       obs.disable();
       pending = 0; hold(0.8);
-      const y = st.end + $('.footer').offsetHeight; // abajo de la última: el footer entero a la vista
-      if (smoother) smoother.scrollTo(y, true); else window.scrollTo({ top: y, behavior: 'smooth' });
+      const y = Math.min(ScrollTrigger.maxScroll(window), st.end + $('.footer').offsetHeight); // abajo de la última: el footer entero a la vista
+      scrollToY(y, 1.2);
       return;
     }
     go(nx);
@@ -188,6 +199,11 @@ function initProjects() {
   }
 
   render(0);
+  sec.classList.add('is-ready'); // hasta acá los nombres no tienen lugar y quedarían encimados
+  initViewer(sec, texts, bgs, () => active, (on) => {
+    if (on) { if (obs) obs.disable(); if (smoother) smoother.paused(true); pauseAll(); }
+    else { if (smoother) smoother.paused(false); if (obs && st.isActive && !reduce) { gate.block(); obs.enable(); } playActive(); }
+  });
   if (!reduce) {
     gsap.timeline({ delay: 0.2 })
       .from($('.pjx__names ol', sec), { autoAlpha: 0, x: -24, duration: 1.1, ease: EASE_OUT }, 0)
@@ -230,8 +246,9 @@ function slideshow(bg, onShow) {
   const eager = (img) => { if (img && img.loading === 'lazy') img.loading = 'eager'; };
   const move = (el, n) => {
     if (drift) drift.kill();
+    if (el.tagName === 'VIDEO') { drift = null; gsap.set(el, { scale: 1, xPercent: 0 }); return; }
     const dx = n % 2 ? -2.2 : 2.2;
-    drift = gsap.fromTo(el, { scale: 1.09, xPercent: -dx / 2 }, { scale: 1, xPercent: dx / 2, duration: HOLD + FADE + 1.5, ease: 'sine.out' });
+    drift = gsap.fromTo(el, { scale: 1.06, xPercent: -dx / 2 }, { scale: 1, xPercent: dx / 2, duration: HOLD + FADE + 1.5, ease: 'sine.out', force3D: true });
   };
   const schedule = () => {
     if (timer) timer.kill();
@@ -258,12 +275,84 @@ function slideshow(bg, onShow) {
     pause() { running = false; if (timer) timer.kill(); timer = null; if (drift) drift.pause(); },
     reset() {
       if (timer) timer.kill(); timer = null; i = 0;
-      slides.forEach((s, j) => { gsap.killTweensOf(s); gsap.set(s, { opacity: j ? 0 : 1, scale: 1.09, xPercent: 0, zIndex: j ? 1 : 3 }); });
+      slides.forEach((s, j) => { gsap.killTweensOf(s); gsap.set(s, { opacity: j ? 0 : 1, scale: s.tagName === 'VIDEO' ? 1 : 1.06, xPercent: 0, zIndex: j ? 1 : 3, force3D: true }); });
       if (drift) drift.kill(); drift = null;
       eager(slides[0]); eager(slides[1]);
       if (running) { move(slides[0], 0); schedule(); }
     },
   };
+}
+
+// ---------- Ver proyecto: visor de fotos a pantalla completa, sin textos encima ----------
+// toma las fotos del fondo de la obra activa; flechas, miniaturas, deslizar con el dedo, ← → y Esc
+function initViewer(sec, texts, bgs, getActive, onToggle) {
+  const v = $('.pjv'), btn = $('.pjx__open', sec);
+  if (!v || !btn) return;
+  const track = $('.pjv__track', v), thumbs = $('.pjv__thumbs', v), nm = $('.pjv__name', v);
+  const cK = $('.pjv__count b', v), cT = $('.pjv__count span', v);
+  let figs = [], i = 0, open = false, last = null;
+  const show = (n, dir = 0) => {
+    const prev = figs[i];
+    i = (n + figs.length) % figs.length;
+    const cur = figs[i];
+    cK.textContent = i + 1;
+    $$('.pjv__thumb', thumbs).forEach((t, k) => t.setAttribute('aria-selected', k === i));
+    const th = thumbs.children[i]; if (th) thumbs.scrollTo({ left: th.offsetLeft - thumbs.clientWidth / 2 + th.offsetWidth / 2, behavior: 'smooth' });
+    [cur, figs[(i + 1) % figs.length], figs[(i - 1 + figs.length) % figs.length]].forEach((f) => { const im = $('img', f); if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
+    if (prev === cur) { gsap.set(cur, { autoAlpha: 1, x: 0 }); cur.classList.add('is-on'); return; }
+    if (prev) { prev.classList.remove('is-on'); gsap.to(prev, { autoAlpha: 0, x: -dir * 40, duration: 0.5, ease: 'power2.in', overwrite: true }); }
+    cur.classList.add('is-on');
+    gsap.fromTo(cur, { autoAlpha: 0, x: dir * 60 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: EASE_OUT, delay: prev ? 0.12 : 0, overwrite: true });
+  };
+  const openV = () => {
+    const k = Math.max(0, getActive());
+    const srcs = $$('img.pjx__ph', bgs[k]).map((im) => im.currentSrc || im.getAttribute('src'));
+    nm.textContent = texts[k].getAttribute('aria-label');
+    track.innerHTML = ''; thumbs.innerHTML = '';
+    figs = srcs.map((src, n) => {
+      const f = document.createElement('figure'); f.className = 'pjv__fig';
+      const im = document.createElement('img'); im.alt = `${nm.textContent}, foto ${n + 1} de ${srcs.length}`; im.decoding = 'async'; im.dataset.src = src;
+      f.appendChild(im); track.appendChild(f);
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'pjv__thumb'; t.setAttribute('role', 'tab'); t.setAttribute('aria-label', `Foto ${n + 1}`);
+      t.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+      t.addEventListener('click', () => show(n, n > i ? 1 : -1));
+      thumbs.appendChild(t);
+      return f;
+    });
+    cT.textContent = figs.length;
+    $$('.pjv__arrow', v).forEach((a) => (a.hidden = figs.length < 2));
+    last = document.activeElement;
+    open = true; v.hidden = false; onToggle(true);
+    document.documentElement.style.overflow = 'hidden';
+    i = 0; show(0);
+    gsap.fromTo(v, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' });
+    gsap.fromTo([$('.pjv__top', v), thumbs], { y: (n) => (n ? 20 : -20), autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE_OUT, delay: 0.15 });
+    $('.pjv__close', v).focus({ preventScroll: true });
+  };
+  const closeV = () => {
+    if (!open) return;
+    open = false;
+    gsap.to(v, { autoAlpha: 0, duration: 0.4, ease: 'power2.in', onComplete: () => { v.hidden = true; track.innerHTML = ''; thumbs.innerHTML = ''; } });
+    document.documentElement.style.overflow = '';
+    onToggle(false);
+    if (last) last.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', openV);
+  $('.pjv__close', v).addEventListener('click', closeV);
+  $$('.pjv__arrow', v).forEach((a) => a.addEventListener('click', () => show(i + +a.dataset.dir, +a.dataset.dir)));
+  window.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeV(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1, 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1, -1); }
+    e.stopPropagation();
+  }, true);
+  // deslizar con el dedo o arrastrar con el mouse
+  let x0 = null;
+  const stage = $('.pjv__stage', v);
+  stage.addEventListener('pointerdown', (e) => { if (e.target.closest('.pjv__arrow')) return; x0 = e.clientX; });
+  stage.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  stage.addEventListener('click', (e) => { if (e.target === stage || e.target.classList.contains('pjv__fig')) closeV(); });
 }
 
 // ---------- Textos y footer (iguales a la home) ----------
