@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css?v=42">
   <link rel="stylesheet" href="css/linea.css?v=14">
-  <link rel="stylesheet" href="css/paginas.css?v=8">
+  <link rel="stylesheet" href="css/paginas.css?v=10">
   <noscript><style>.em-intro{display:none}</style></noscript>
 </head>
 <body class="page-linea page-emp js-wait">
@@ -56,9 +56,9 @@
           <span class="em-tile__in"><img src="assets/proy/torres-bg.jpg?v=3" alt="Casa Isidro T" loading="lazy"></span>
           <span class="em-tile__cap">Casa Isidro T</span>
         </a>
-        <a class="em-tile em-tile--c em-tile--main" href="proyectos.html#henry" data-name="Casa La Paz H">
-          <span class="em-tile__in"><img src="assets/proy/henry-bg.jpg?v=3" alt="Casa La Paz H" ></span>
-          <span class="em-tile__cap">Casa La Paz H</span>
+        <a class="em-tile em-tile--c em-tile--main" href="#historia" data-name="Equipo Maretich">
+          <span class="em-tile__in"><img src="assets/emp/portada.jpg?v=1" alt="El equipo de Maretich frente a la planta de Córdoba"></span>
+          <span class="em-tile__cap">Equipo Maretich</span>
         </a>
         <a class="em-tile em-tile--d" href="proyectos.html#foresta" data-name="Condominio Foresta">
           <span class="em-tile__in"><img src="assets/proy/foresta-bg.jpg?v=3" alt="Condominio Foresta" loading="lazy"></span>
@@ -95,7 +95,7 @@
     <!-- Los números: aparecen de a uno y cuentan con el scroll -->
     <section class="em-stats" data-nav="dark">
       <dl class="stats">
-        <div class="stat"><dd><span class="count" data-to="40">40</span></dd><dt>De fábrica<br>en Córdoba</dt></div>
+        <div class="stat"><dd>+<span class="count" data-to="45">45</span></dd><dt>Años fabricando<br>aberturas de madera</dt></div>
         <div class="stat"><dd><span class="count" data-to="139">139</span></dd><dt>Modelos en<br>catálogo</dt></div>
         <div class="stat"><dd>+<span class="count" data-to="145">145</span></dd><dt>Entregas por mes</dt></div>
         <div class="stat stat--text"><dd><span class="stat__words">Todo<br>el país</span></dd><dt>Envíos e instalación</dt></div>
@@ -104,53 +104,74 @@
 
     <!-- La historia: el título trae el video chico; con el scroll el video ocupa la pantalla, aparece la frase
          y después sube la historia en cuatro tarjetas que van apareciendo de a una -->
-    <section class="em-story" data-nav="dark">
+    <section class="em-story" id="historia" data-nav="dark">
       <div class="em-story__stage">
-        <div class="em-story__head"><h2 class="em-story__title">Todo empezó <span class="em-story__chip" aria-hidden="true"></span> en un banco de carpintero.</h2></div>
+        <div class="em-story__head"><h2 class="em-story__title">Todo empezó <span class="em-story__chip" aria-hidden="true"></span> en la carpintería de Don Francisco Maretich.</h2></div>
         <div class="em-story__media">
-          <video muted playsinline loop preload="none" poster="assets/emp/empresa.jpg"><source src="assets/emp/empresa.mp4?v=3" type="video/mp4"></video>
+          <video muted playsinline loop preload="none" poster="assets/emp/empresa.jpg?v=4"><source src="assets/emp/empresa.mp4?v=4" type="video/mp4"></video>
           <div class="em-story__shade"></div>
         </div>
-        <p class="em-story__lead"><span class="em-chunk">Tres generaciones después,</span> <span class="em-chunk">seguimos trabajando la madera con el mismo criterio:</span> <span class="em-chunk">medir bien, elegir la madera justa y entregar cada puerta terminada en su lugar.</span></p>
+        <p class="em-story__lead"><span class="em-chunk">Tres generaciones después,</span> <span class="em-chunk">seguimos honrando el oficio con la misma exigencia:</span> <span class="em-chunk">precisión en cada detalle, selección de materiales nobles y cada abertura instalada en obra con respaldo integral.</span></p>
         <div class="em-story__panel">
           <div class="em-cards">
-            <article class="em-card"><p class="em-card__n">01</p><h3 class="em-card__t">El oficio</h3><p class="em-card__x">Antes de la empresa hubo un oficio. El abuelo de Gerardo Maretich era carpintero, y de él viene una forma de trabajar que la familia todavía sostiene: hacer cada pieza a conciencia y entregarla terminada.</p></article>
-            <article class="em-card"><p class="em-card__n">02</p><h3 class="em-card__t">1978</h3><p class="em-card__x">De la mano de su fundador, Francisco Maretich, la empresa comenzó a trabajar en carpintería: un taller que fabricaba aberturas de madera para las casas de la zona.</p></article>
-            <article class="em-card"><p class="em-card__n">03</p><h3 class="em-card__t">La familia</h3><p class="em-card__x">Años después se incorporaron dos de sus hijos y el taller se convirtió en la empresa que hoy representan, con aberturas para viviendas familiares y para edificios en distintas regiones de Argentina y países limítrofes.</p></article>
-            <article class="em-card"><p class="em-card__n">04</p><h3 class="em-card__t">Hoy</h3><p class="em-card__x">Una planta cubierta de 2400 m², maquinaria de última generación y producción con seguimiento informatizado. Madera de bosques de reforestación y la energía de 80 paneles solares.</p></article>
+            <article class="em-card"><p class="em-card__n">01</p><h3 class="em-card__t">El oficio</h3><div class="em-card__img"><img src="assets/emp/oficio.jpg?v=1" alt="La casa y el taller de la familia Maretich en sus comienzos" loading="lazy"></div><p class="em-card__x">Antes de la empresa hubo un oficio. Francisco Maretich, padre de Gerardo y Gustavo, era carpintero, y de él nació una cultura de trabajo que la familia sostiene hasta hoy: proyectar con rigor, cuidar cada detalle y entregar cada abertura resuelta con excelencia.</p></article>
+            <article class="em-card"><p class="em-card__n">02</p><h3 class="em-card__t">1978</h3><div class="em-card__img"><img src="assets/emp/1978.jpg?v=1" alt="Puertas y marcos de madera en el primer taller" loading="lazy"></div><p class="em-card__x">Con ese saber como base, en 1978 dio inicio formal al proyecto fundando el primer taller de carpintería. Allí comenzaron a fabricarse aberturas de madera a medida para viviendas de la región, sentando los cimientos de calidad y cumplimiento que distinguen a la marca.</p></article>
+            <article class="em-card"><p class="em-card__n">03</p><h3 class="em-card__t">La familia</h3><div class="em-card__img"><img src="assets/emp/socios.jpg?v=1" alt="Gerardo y Gustavo Maretich junto a la tercera generación" loading="lazy"></div><p class="em-card__x">Años más tarde se sumaron sus hijos, Gerardo y Gustavo, impulsando la transformación del taller en una industria. Hoy, con la tercera generación —Candela, Adrian y Juliana— ya integrada a la gestión, la empresa abastece tanto a viviendas particulares como a grandes desarrollos en toda la Argentina y países limítrofes.</p></article>
+            <article class="em-card"><p class="em-card__n">04</p><h3 class="em-card__t">Hoy</h3><div class="em-card__img"><img src="assets/emp/hoy.jpg?v=1" alt="Vista aérea de la planta de Maretich" loading="lazy"></div><p class="em-card__x">Contamos con una planta cubierta de 2.400 m², maquinaria de última generación y procesos productivos con seguimiento informatizado. Trabajamos con madera proveniente de bosques de reforestación y abastecemos nuestra operación con energía limpia generada por más de 80 paneles solares.</p></article>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="em-values" data-nav="dark">
+      <div class="em-values__head"><p class="label em-values__eyebrow">Nuestros valores</p><h2 class="em-values__title" data-lines>Lo que sostiene cada abertura.</h2></div>
+      <ul class="em-values__list">
+        <li class="em-val"><span class="em-val__n">01</span><h3 class="em-val__t">Mejora continua</h3><p class="em-val__x">Es observar y ser crítico con lo que hacemos, entendiendo que siempre puede ser mejorado produciendo un cambio, para así superarnos como equipo e individuo.</p></li>
+        <li class="em-val"><span class="em-val__n">02</span><h3 class="em-val__t">Respeto</h3><p class="em-val__x">Es tratar de manera correcta a toda persona integrante de la empresa o del entorno, sin distinción de jerarquía. Respetar la organización en sí, como así también el cuidado del medio ambiente y la sociedad, entendiendo y aceptando diferencias.</p></li>
+        <li class="em-val"><span class="em-val__n">03</span><h3 class="em-val__t">Profesionalismo</h3><p class="em-val__x">Desempeñar las tareas de manera ordenada, con disciplina y responsabilidad, siguiendo los procedimientos acordados y brindando información requerida sobre sus acciones a quien corresponda.</p></li>
+        <li class="em-val"><span class="em-val__n">04</span><h3 class="em-val__t">Compromiso</h3><p class="em-val__x">Asumir la responsabilidad y cumplir lo acordado.</p></li>
+        <li class="em-val"><span class="em-val__n">05</span><h3 class="em-val__t">Honestidad</h3><p class="em-val__x">Respetar acuerdos, ser transparente, cumplir la palabra y actuar con integridad.</p></li>
+      </ul>
     </section>
 
     <!-- Cómo llega tu puerta: la pantalla queda fija y el scroll pasa de una etapa a otra -->
     <section class="em-time" data-nav="dark">
       <div class="em-time__stage">
         <div class="em-time__side">
-          <h2 class="em-time__title">Cuatro etapas, una misma puerta.</h2>
+          <h2 class="em-time__title">Ocho etapas, una misma abertura.</h2>
           <ol class="em-time__list">
-            <li><i><b></b></i><span>01</span> Asesoramiento</li>
-            <li><i><b></b></i><span>02</span> Medición en obra</li>
+            <li><i><b></b></i><span>01</span> Proyecto</li>
+            <li><i><b></b></i><span>02</span> Relevamiento</li>
             <li><i><b></b></i><span>03</span> Fabricación</li>
-            <li><i><b></b></i><span>04</span> Envío e instalación</li>
+            <li><i><b></b></i><span>04</span> Acabado</li>
+            <li><i><b></b></i><span>05</span> Control de calidad</li>
+            <li><i><b></b></i><span>06</span> Logística</li>
+            <li><i><b></b></i><span>07</span> Instalación</li>
+            <li><i><b></b></i><span>08</span> Postventa</li>
           </ol>
         </div>
-        <div class="em-time__num" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+        <div class="em-time__num" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div>
         <div class="em-time__steps">
-          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p1.jpg" alt="Puerta de madera maciza instalada en un living" loading="lazy"></div><h3>Asesoramiento técnico</h3><p>Te asesoramos sobre medidas, materiales y terminaciones, con recomendaciones según la obra y un presupuesto personalizado.</p></article>
-          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p2.jpg" alt="Medición de una pieza con calibre" loading="lazy"></div><h3>Medición en obra</h3><p>Medimos cada vano en la obra para que la puerta se fabrique a la medida exacta del lugar donde va.</p></article>
-          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p3.jpg" alt="Lijado de una puerta en la fábrica" loading="lazy"></div><h3>Fabricación y pintura</h3><p>La puerta se fabrica en nuestra planta con seguimiento de cada pedido, y se pinta en cabina con laca poliuretánica de alta calidad.</p></article>
-          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p4.jpg" alt="Puerta pivotante instalada" loading="lazy"></div><h3>Envío e instalación</h3><p>Nuestro personal la lleva a la obra y la coloca. La entregamos llave en mano y con garantía de fábrica.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/img/obra-1.jpg" alt="Asesoramiento en el showroom de Maretich" loading="lazy"></div><h3>01/ Proyecto</h3><p>Asesoramiento inicial en obra: definimos junto al cliente materialidades, modelos, terminaciones y requerimientos técnicos, respetando las limitaciones proyectuales para garantizar la máxima calidad.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/img/obra-2.jpg" alt="Relevamiento de medidas en obra" loading="lazy"></div><h3>02/ Relevamiento técnico</h3><p>Nuestro equipo de arquitectos y diseñadores realiza la toma de medidas en obra para garantizar la correcta fabricación de cada abertura.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p3.jpg" alt="Lijado de una puerta en la fábrica" loading="lazy"></div><h3>03/ Ingeniería y fabricación</h3><p>Producción respetando los parámetros técnicos y de diseño, respaldada por una cuidadosa selección de materia prima, herrajes y componentes de primera línea.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/nov/materialidad-real-7.jpg" alt="Terminación de una puerta de madera" loading="lazy"></div><h3>04/ Acabado</h3><p>Aplicación en cabina de pintura con productos de primera línea (lacas poliuretánicas, barnices e hidrolacas), logrando la máxima protección del material y una terminación perfecta en cada pieza.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p2.jpg" alt="Control de medidas con calibre" loading="lazy"></div><h3>05/ Control de calidad</h3><p>Inspección en cada fase del proceso de fabricación, garantizando la terminación y precisión exigidas en desarrollos de alta gama.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/nov/aberturas-para-final-2.jpg" alt="Entrega de una puerta en obra" loading="lazy"></div><h3>06/ Logística y entrega en obra</h3><p>Coordinamos el traslado seguro y la entrega de cada abertura directamente en obra a cualquier punto del país, garantizando la protección de las piezas y el cumplimiento de los tiempos acordados.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/nov/aberturas-para-final-4.jpg" alt="Colocación de una puerta en obra" loading="lazy"></div><h3>07/ Instalación</h3><p>Nuestro personal especializado realiza la colocación en obra, cuidando cada detalle técnico y de terminación para la entrega del producto listo para su uso.</p></article>
+          <article class="em-step"><div class="em-step__img"><img src="assets/emp/p4.jpg" alt="Puerta pivotante instalada" loading="lazy"></div><h3>08/ Postventa y garantía</h3><p>Todos los productos cuentan con 1 año de garantía de fabricación y el respaldo de nuestro servicio de postventa de por vida para asistirte en cada etapa.</p></article>
         </div>
+        <p class="em-time__note">El asesoramiento, la fabricación, el control de calidad y la postventa están presentes en cada proyecto, sin excepción. Las demás etapas se suman según las necesidades de cada obra.</p>
       </div>
     </section>
 
     <!-- Los socios -->
     <section class="em-team" data-nav="dark">
-      <p class="em-team__title" data-ink><span class="em-key">Una empresa familiar, con tres generaciones de oficio.</span> Las mismas manos detrás de cada puerta.</p>
+      <p class="em-team__title" data-ink><span class="em-key">Una empresa familiar, con tres generaciones de oficio.</span> Las mismas manos detrás de cada abertura.</p>
       <figure class="em-team__fig">
-        <div class="em-team__img"><img src="assets/emp/socios.jpg" alt="Los socios de Maretich Aberturas" loading="lazy"></div>
-        <figcaption class="em-team__cap"><span>Francisco Maretich</span><span>Gerardo Maretich</span><span>Gustavo Maretich</span><span class="em-team__role">Socios fundadores</span></figcaption>
+        <div class="em-team__img"><img src="assets/emp/socios.jpg?v=2" alt="Gerardo y Gustavo Maretich junto a Candela, Adrian y Juliana Maretich" loading="lazy"></div>
+        <figcaption class="em-team__cap"><span>Gerardo Maretich</span><span>Gustavo Maretich</span><span class="em-team__role">Socios fundadores</span><span class="em-team__gap"></span><span>Candela Maretich</span><span>Adrian Maretich</span><span>Juliana Maretich</span><span class="em-team__role">Tercera generación</span></figcaption>
       </figure>
     </section>
 
@@ -188,7 +209,7 @@
 
   <script src="vendor/gsap-bundle.min.js"></script>
   <script src="js/logo-strokes.js?v=3"></script>
-  <script src="js/empresa.js?v=10"></script>
+  <script src="js/empresa.js?v=11"></script>
   <script src="js/nav.js?v=1"></script>
 </body>
 </html>

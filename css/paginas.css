@@ -413,3 +413,41 @@
 .em-cursor{position:fixed;left:0;top:0;z-index:70;width:46px;height:40px;margin:-20px 0 0 -23px;color:var(--gris);pointer-events:none;transform:scale(0);filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .em-cursor svg{width:100%;height:100%;display:block}
 @media (hover:none){.em-cursor{display:none}.em-team__img{cursor:auto}}
+
+/* Empresa · fotos en las tarjetas de la historia */
+.em-card__img{margin:clamp(16px,1.6vw,24px) 0 0;aspect-ratio:4/3;border-radius:calc(var(--radius) * .6);overflow:hidden;background:rgba(0,0,0,.2)}
+.em-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease-out)}
+@media (hover:hover){.em-card:hover .em-card__img img{transform:scale(1.04)}}
+.em-card__x{padding-top:18px}
+
+/* Empresa · valores */
+.em-values{padding:clamp(90px,10vw,160px) var(--pad) clamp(70px,8vw,130px);display:grid;grid-template-columns:minmax(0,30vw) 1fr;column-gap:clamp(30px,5vw,90px);align-items:start}
+.em-values__head{position:sticky;top:120px}
+.em-values__eyebrow{margin:0 0 18px;opacity:.6}
+.em-values__title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.02;letter-spacing:-.01em;color:#1c1410}
+.em-values__list{list-style:none;margin:0;padding:0}
+.em-val{display:grid;grid-template-columns:3.2em minmax(0,15em) 1fr;column-gap:clamp(16px,2.4vw,40px);align-items:baseline;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid rgba(56,38,28,.16)}
+.em-val:last-child{border-bottom:1px solid rgba(56,38,28,.16)}
+.em-val__n{font-family:var(--wide);font-size:10px;letter-spacing:.06em;opacity:.55}
+.em-val__t{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.3vw,36px);line-height:1.05;color:var(--bordo)}
+.em-val__x{margin:0;font-size:clamp(13.5px,1vw,15.5px);line-height:1.6;max-width:36em}
+
+/* Empresa · nota al pie de las etapas */
+.em-time__note{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;margin:0;font-size:11.5px;line-height:1.45;opacity:.62;max-width:60em}
+.em-time__list{gap:9px}
+.em-team__gap{height:14px}
+
+@media (max-width:900px){
+  .em-card{height:auto;min-height:min(64vh,460px)}
+  .em-card__img{aspect-ratio:16/9}
+  .em-values{grid-template-columns:1fr;row-gap:28px}
+  .em-values__head{position:static}
+  .em-val{grid-template-columns:2.4em 1fr;row-gap:8px}
+  .em-val__x{grid-column:2}
+  .em-time__list{grid-template-columns:repeat(4,1fr);row-gap:6px}
+  .em-time__note{position:static;margin-top:10px;font-size:11px}
+}
+/* foto de la familia: apaisada, entran los cinco */
+.em-team__img{width:min(46vw,860px);aspect-ratio:3/2}
+.em-team__img img{object-position:50% 40%}
+@media (max-width:900px){.em-team__img{width:100%}}
