@@ -42,6 +42,96 @@ function initSmooth() {
   }));
 }
 
+// ---------- Un gesto = un paso: mientras una sección está fija, la rueda, el dedo y las flechas no desplazan
+// la página, sólo piden el paso anterior o el siguiente. Desde el primero y el último, el gesto hacia afuera sale ----------
+let glide = null;
+const scrollToY = (y, dur = 1.1) => {
+  if (glide) glide.kill();
+  if (!smoother) { window.scrollTo({ top: y, behavior: 'smooth' }); return; }
+  const o = { y: smoother.scrollTop() };
+  glide = gsap.to(o, { y, duration: dur, ease: 'power3.inOut', onUpdate: () => smoother.scrollTop(o.y), onComplete: () => { glide = null; } });
+};
+function gestureGate() {
+  // la rueda manda un chorro de eventos por gesto (y el trackpad sigue por inercia): cuenta sólo el primero
+  let last = 0, trough = 1e4, armed = true;
+  return {
+    block() { armed = false; last = performance.now(); trough = 1e4; },
+    test(d) {
+      const now = performance.now(), a = Math.abs(d), gap = now - last;
+      last = now;
+      if (gap > 1200) armed = true;
+      else {
+        if (gap > 320 && a > 12) armed = true;
+        trough = Math.min(trough, a);
+        if (a > Math.max(12, trough * 3)) armed = true;
+      }
+      if (!armed || a < 1) return false;
+      armed = false; trough = a;
+      return true;
+    },
+  };
+}
+const pagers = [];
+// st: el ScrollTrigger fijado; stops(): posiciones de scroll de cada paso, en orden
+function pager(st, rawStops) {
+  if (reduce) return;
+  // los pasos quedan siempre un poco adentro del tramo fijo: en el borde exacto la sección cuenta como inactiva
+  const stops = () => rawStops().map((v) => Math.max(st.start + 2, Math.min(st.end - 2, v)));
+  const gate = gestureGate();
+  let busy = false, busyEnd = 0, pending = 0, swiped = false;
+  const vh = () => window.innerHeight;
+  const nearest = () => { const y = smoother ? smoother.scrollTop() : window.scrollY, s = stops(); let k = 0; s.forEach((v, i) => { if (Math.abs(v - y) < Math.abs(s[k] - y)) k = i; }); return k; };
+  const hold = (t) => { busy = true; busyEnd = performance.now() + t * 1000; gsap.delayedCall(t, () => { busy = false; if (pending && obs.isEnabled) { const q = pending; pending = 0; step(q); } else pending = 0; }); };
+  const dur = (y) => { const cur = smoother ? smoother.scrollTop() : window.scrollY; return Math.min(1.5, Math.max(0.95, 0.75 + Math.abs(y - cur) / vh() * 0.25)); };
+  const go = (i) => { const y = stops()[i], d = dur(y); scrollToY(y, d); hold(d); };
+  function step(dir) {
+    if (busy) { if (busyEnd - performance.now() < 380) pending = dir; return; }
+    const s = stops(), nx = nearest() + dir;
+    if (nx < 0 || nx > s.length - 1) {
+      // fuera del primero o del último paso: vuelve el scroll normal y sale de la sección
+      obs.disable(); pending = 0;
+      const y = nx < 0 ? Math.max(0, st.start - vh() * 0.75) : Math.min(ScrollTrigger.maxScroll(window), st.end + vh() * 0.75);
+      const d = 1.1; scrollToY(y, d); hold(d);
+      return;
+    }
+    go(nx);
+  }
+  const obs = ScrollTrigger.observe({
+    target: window, type: 'wheel,touch', tolerance: 8, preventDefault: true,
+    onPress: () => { swiped = false; },
+    onChange: (self) => {
+      const e = self.event, dy = self.deltaY;
+      if (!e.type.startsWith('wheel')) {
+        if (swiped || Math.abs(dy) < 8 || Math.abs(self.deltaX) > Math.abs(dy) * 1.2) return;
+        swiped = true; step(dy < 0 ? 1 : -1); return;
+      }
+      if (!gate.test(dy)) return;
+      if (Math.abs(dy) >= 1) step(dy > 0 ? 1 : -1);
+    },
+  });
+  obs.disable();
+  const enter = (to) => {
+    if (obs.isEnabled) return;
+    const s = stops(), i = to === undefined ? nearest() : to;
+    const y = smoother ? smoother.scrollTop() : window.scrollY;
+    if (Math.abs(y - s[i]) > 2) go(i);
+    gate.block(); // el gesto que trajo hasta acá no cuenta como pedido del paso siguiente
+    obs.enable();
+  };
+  ScrollTrigger.create({
+    trigger: st.trigger, start: () => st.start, end: () => st.end,
+    onToggle: (t) => { if (t.isActive) { if (!busy) enter(t.direction > 0 ? 0 : stops().length - 1); } else obs.disable(); },
+    onUpdate: (t) => { if (!obs.isEnabled && !busy && t.progress > 0.003 && t.progress < 0.997) enter(); },
+  });
+  pagers.push({ obs, step });
+}
+window.addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key];
+  const p = pagers.find((q) => q.obs.isEnabled);
+  if (d && p) { e.preventDefault(); p.step(d); }
+});
+
 // ---------- Apertura: "Empresa" al medio sobre el nogal; se corre a la izquierda y en su lugar se abre la foto,
 // que después se achica hasta su casillero del collage, donde las demás obras ya están acomodadas ----------
 function initIntro() {
@@ -186,12 +276,14 @@ function initStory() {
   });
   tl.to({}, { duration: 0.3 });
   const per = () => window.innerHeight * 0.55;
-  ScrollTrigger.create({
+  const st = ScrollTrigger.create({
     trigger: sec, start: 'top top', end: () => '+=' + tl.duration() * per(), pin: stage, scrub: 0.5, animation: tl,
     invalidateOnRefresh: true, anticipatePin: 1,
     onUpdate: play,
-    snap: { snapTo: 'labelsDirectional', duration: { min: 0.35, max: 0.8 }, delay: 0.08, ease: 'power2.inOut' },
   });
+  // cada gesto lleva al momento siguiente: el video abierto, cada parte de la frase y cada tarjeta
+  const keys = ['inicio', ...chunks.map((_, i) => 'k' + i), ...cards.map((_, i) => 'c' + i)];
+  pager(st, () => keys.map((k) => st.start + (tl.labels[k] / tl.duration()) * (st.end - st.start)));
   ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
     onToggle: (st) => { if (st.isActive) play(); else v.pause(); } });
 }
@@ -235,15 +327,18 @@ function initTimeline() {
       gsap.fromTo([$('h3', st), $('p', st)], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06, ease: EASE_OUT, delay: 0.2 });
     }
   };
-  ScrollTrigger.create({
-    trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * N, pin: stage, scrub: true,
+  // una pantalla por etapa: en la etapa k están llenas las barras hasta la k y se ve su número y su foto
+  const st = ScrollTrigger.create({
+    trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * (N - 1), pin: stage, scrub: true, anticipatePin: 1,
     onUpdate: (s) => {
-      const p = s.progress * N;
-      bars.forEach((b, i) => gsap.set(b, { scaleX: Math.max(0, Math.min(1, p - i)) }));
-      show(Math.min(N - 1, Math.floor(p)));
+      const p = s.progress * (N - 1);
+      bars.forEach((b, i) => gsap.set(b, { scaleX: Math.max(0, Math.min(1, p - i + 1)) }));
+      show(Math.max(0, Math.min(N - 1, Math.round(p))));
     },
   });
+  gsap.set(bars[0], { scaleX: 1 });
   show(0);
+  pager(st, () => steps.map((_, i) => st.start + i * window.innerHeight));
 }
 
 // ---------- Video de la fábrica: corre sólo mientras se ve ----------
