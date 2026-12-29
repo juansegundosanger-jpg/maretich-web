@@ -50,20 +50,22 @@ function rails(M) {
     const rail = $('.ob-rail', sec);
     const line = $('.ob-rail__line i', rail);
     const stages = $$('.ob-stage', rail);
-    const best = stages.findIndex((s) => s.classList.contains('is-best'));
+    // puede haber más de un momento marcado (asesorarte y cotizar): la línea llega hasta el último y los marca de a uno
+    const bests = stages.filter((s) => s.classList.contains('is-best'));
+    const last = bests[bests.length - 1] || stages[stages.length - 1];
     const vertical = !wide.matches;
-    // hasta dónde llega la línea: el punto del mejor momento
     const to = () => {
-      const r = rail.getBoundingClientRect(), d = $('.ob-stage__dot', stages[best]).getBoundingClientRect();
+      const r = rail.getBoundingClientRect(), d = $('.ob-stage__dot', last).getBoundingClientRect();
       return vertical ? (d.top - r.top + d.height / 2) / r.height : (d.left - r.left + d.width / 2) / r.width;
     };
+    const dots = bests.map((b) => $('.ob-stage__dot', b)), tags = bests.map((b) => $('.ob-stage__tag', b)).filter(Boolean);
     gsap.set(stages, { autoAlpha: 0, y: 24 });
-    gsap.set($('.ob-stage__tag', stages[best]), { autoAlpha: 0, y: 8 });
+    gsap.set(tags, { autoAlpha: 0, y: 8 });
     gsap.timeline({ scrollTrigger: { trigger: rail, start: 'top 78%' }, onComplete: () => rail.classList.add('is-done') })
       .to(stages, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12, ease: M.EASE_OUT })
       .fromTo(line, vertical ? { scaleY: 0 } : { scaleX: 0 }, { [vertical ? 'scaleY' : 'scaleX']: () => to(), duration: 1.4, ease: 'power3.inOut' }, 0.3)
-      .fromTo($('.ob-stage__dot', stages[best]), { scale: 1 }, { scale: 1.25, duration: 0.6, ease: 'back.out(3)' }, '-=0.25')
-      .to($('.ob-stage__tag', stages[best]), { autoAlpha: 1, y: 0, duration: 0.8, ease: M.EASE_OUT }, '-=0.3');
+      .fromTo(dots, { scale: 1 }, { scale: 1.25, duration: 0.6, stagger: 0.25, ease: 'back.out(3)' }, '-=0.25')
+      .to(tags, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.25, ease: M.EASE_OUT }, '-=0.5');
   });
 }
 
@@ -224,8 +226,8 @@ const join = (arr) => (arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', 
 // Mensajes escritos como los escribiría una persona; el cierre dice desde qué página llega, para derivarlo bien.
 const MSG = {
   vivienda: (v) => {
-    const etapa = { 'con el plano': 'Ya tengo el plano.', 'en obra gris': 'La obra está en gris.', 'en terminaciones': 'Estamos en terminaciones.' }[v.etapa];
-    const que = v.puertas.length ? `por ${v.puertas.length === 1 && v.puertas[0] === 'ingreso' ? 'la puerta de ingreso' : 'puertas de ' + join(v.puertas)}` : 'por las puertas';
+    const etapa = { 'etapa de diseño': 'El proyecto está en etapa de diseño.', 'con plano o planillas': 'Ya tengo el plano o las planillas.', 'obra gris': 'La obra está en gris.', 'terminaciones': 'Estamos en terminaciones.' }[v.etapa] || '';
+    const que = v.puertas.length ? `por ${join(v.puertas)}` : 'por las aberturas';
     return `Hola, estoy haciendo mi casa${v.ciudad ? ' en ' + v.ciudad : ''} y quiero consultar ${que}. ${etapa} Te escribo desde la web, en Viviendas familiares.`;
   },
   arquitecto: (v) => {
