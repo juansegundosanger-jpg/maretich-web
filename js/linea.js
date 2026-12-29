@@ -336,7 +336,37 @@ if (document.body.classList.contains('page-pre')) document.addEventListener('lin
   hero(M);
   cols(M);
   heads(M);
+  medidas(M);
 });
+
+// ---------- Medidas estándar: pestañas Interior / Exterior; la tabla nueva entra fila por fila ----------
+function medidas(M) {
+  const sec = $('.pd-med');
+  if (!sec) return;
+  const tabs = $$('.pd-med__tab', sec);
+  const show = (t, focus) => {
+    tabs.forEach((b) => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(b.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      if (on && !M.reduce) gsap.fromTo($$('.pd-med__lead, tr, .pd-med__specs > div', panel), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.025, ease: M.EASE_OUT });
+    });
+    if (focus) t.focus();
+    ScrollTrigger.refresh();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  if (M.reduce) return;
+  gsap.from($$('.pd-med__tabs, .pd-med__fig, .pd-med__panel:not([hidden]) .pd-med__lead, .pd-med__panel:not([hidden]) tr', sec), { autoAlpha: 0, y: 24, duration: 1, stagger: 0.04, ease: M.EASE_OUT, scrollTrigger: { trigger: '.pd-med__grid', start: 'top 80%' } });
+  gsap.from($$('.pd-med__dim', sec), { autoAlpha: 0, y: -6, duration: 0.8, stagger: 0.15, ease: M.EASE_OUT, scrollTrigger: { trigger: '.pd-med__fig', start: 'top 70%' } });
+}
 
 // ---------- Entrada: el título entra letra por letra; el video sube enmarcado y con el scroll ocupa la pantalla ----------
 function hero(M) {

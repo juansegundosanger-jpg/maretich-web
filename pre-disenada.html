@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css?v=43">
-  <link rel="stylesheet" href="css/linea.css?v=22">
+  <link rel="stylesheet" href="css/linea.css?v=23">
 </head>
 <body class="page-linea page-pre">
 
@@ -63,8 +63,7 @@
     <!-- Categorías: tres columnas; la que se señala se abre -->
     <section class="pd-cats" id="categorias" data-nav="dark">
       <header class="pd-sec-head">
-        <span class="pd-sec-head__n">01</span>
-        <h2 class="pd-sec-head__title">Tendencias, interior,<br>exterior y herrajes.</h2>
+        <div class="pd-sec-head__main"><span class="pd-sec-head__n">01</span><h2 class="pd-sec-head__title">Tendencias, interior,<br>exterior y herrajes.</h2></div>
         <p class="pd-sec-head__desc">Elegí por dónde empezar: lo que se está eligiendo hoy, puertas de interior, puertas de ingreso o los herrajes que las acompañan.</p>
       </header>
       <div class="pd-cols">
@@ -123,6 +122,56 @@
       </div>
     </section>
 
+
+    <!-- Medidas estándar: todas las puertas de una misma familia comparten las mismas medidas, por eso van juntas acá -->
+    <section class="pd-med" id="medidas" data-nav="dark">
+      <header class="pd-sec-head">
+        <div class="pd-sec-head__main"><span class="pd-sec-head__n">02</span><h2 class="pd-sec-head__title">Medidas<br>estándar.</h2></div>
+        <p class="pd-sec-head__desc">Todos los modelos de una misma familia se fabrican en estas medidas. Cada fila indica la hoja, el marco que la acompaña y el vano que hay que dejar en obra.</p>
+      </header>
+      <div class="pd-med__tabs" role="tablist" aria-label="Familia">
+        <button class="pd-med__tab" type="button" role="tab" id="med-t-int" aria-controls="med-int" aria-selected="true">Interior</button>
+        <button class="pd-med__tab" type="button" role="tab" id="med-t-ext" aria-controls="med-ext" aria-selected="false" tabindex="-1">Exterior</button>
+      </div>
+      <div class="pd-med__grid">
+        <figure class="pd-med__fig">
+          <svg class="pd-med__svg" viewBox="0 0 320 400" role="img" aria-label="Esquema de una puerta: medida de hoja, de marco y de vano">
+              <path class="pd-med__wall" d="M14 20v320M306 20v320M14 20h22M284 20h22"/>
+              <rect class="pd-med__vano" x="36" y="20" width="248" height="320"/>
+              <rect class="pd-med__marco" x="46" y="28" width="228" height="312"/>
+              <rect class="pd-med__hoja" x="58" y="40" width="204" height="300"/>
+              <rect class="pd-med__handle" x="236" y="190" width="16" height="4" rx="2"/>
+              <path class="pd-med__hinge" d="M58 80v18M58 280v18"/>
+              <g class="pd-med__dim pd-med__dim--h"><path d="M58 352v14M262 352v14M58 360h204"/><text x="160" y="356">Medida hoja</text></g>
+              <g class="pd-med__dim pd-med__dim--m"><path d="M46 366v14M274 366v14M46 374h228"/><text x="160" y="370">Medida marco</text></g>
+              <g class="pd-med__dim pd-med__dim--v"><path d="M36 380v14M284 380v14M36 388h248"/><text x="160" y="384">Medida vano</text></g>
+            </svg>
+          <figcaption class="label">Imagen ilustrativa</figcaption>
+        </figure>
+        <div class="pd-med__panels">
+          <div class="pd-med__panel" id="med-int" role="tabpanel" aria-labelledby="med-t-int">
+            <p class="pd-med__lead">MDF, enchapadas y melamina. Seis anchos, una sola altura.</p>
+            <table class="pd-med__table">
+              <caption class="pd-med__unit">Medidas en cm</caption>
+              <thead><tr><th scope="col"><i class="pd-med__key pd-med__key--h"></i>Hoja</th><th scope="col"><i class="pd-med__key pd-med__key--m"></i>Marco</th><th scope="col"><i class="pd-med__key pd-med__key--v"></i>Vano</th></tr></thead>
+              <tbody><tr><td>85 × 202</td><td>89 × 204</td><td>92 × 206</td></tr><tr><td>80 × 202</td><td>84 × 204</td><td>87 × 206</td></tr><tr><td>75 × 202</td><td>79 × 204</td><td>82 × 206</td></tr><tr><td>70 × 202</td><td>74 × 204</td><td>77 × 206</td></tr><tr><td>65 × 202</td><td>69 × 204</td><td>72 × 206</td></tr><tr><td>60 × 202</td><td>64 × 204</td><td>67 × 206</td></tr></tbody>
+            </table>
+            <dl class="pd-med__specs"><div><dt>Hoja</dt><dd>43 mm de espesor. Dos paneles de MDF, bastidor perimetral de madera compensada y núcleo de nido de abejas celulósico de alta densidad.</dd></div><div><dt>Marco</dt><dd>Disponible en 9, 13 o 16 cm de ancho según el proyecto.</dd></div><div><dt>Terminación</dt><dd>MDF crudo para pintar o laqueado por Maretich, enchapado en cedro o melamina.</dd></div><div><dt>Mano</dt><dd>Derecha o izquierda, según hacia dónde abra la hoja.</dd></div></dl>
+          </div>
+          <div class="pd-med__panel" id="med-ext" role="tabpanel" aria-labelledby="med-t-ext" hidden>
+            <p class="pd-med__lead">Macizas de grandis, en una o dos hojas. Todos los modelos admiten un paño fijo de vidrio, lateral o superior, de cualquier medida.</p>
+            <table class="pd-med__table">
+              <caption class="pd-med__unit">Medidas en mm</caption>
+              <thead><tr><th scope="col"><i class="pd-med__key pd-med__key--h"></i>Hoja</th><th scope="col"><i class="pd-med__key pd-med__key--m"></i>Marco</th><th scope="col"><i class="pd-med__key pd-med__key--v"></i>Vano</th></tr></thead>
+              <tbody><tr class="pd-med__group"><th colspan="3" scope="rowgroup">Una hoja</th></tr><tr><td>870 × 2020</td><td>900 × 2040</td><td>930 × 2060</td></tr><tr><td>970 × 1997</td><td>1000 × 2200</td><td>1030 × 2220</td></tr></tbody><tbody><tr class="pd-med__group"><th colspan="3" scope="rowgroup">Dos hojas</th></tr><tr><td>1690 × 2020</td><td>1720 × 2040</td><td>1750 × 2060</td></tr><tr><td>1890 × 1997</td><td>1920 × 2200</td><td>1950 × 2220</td></tr></tbody>
+            </table>
+            <dl class="pd-med__specs"><div><dt>Hoja</dt><dd>Madera maciza de grandis premium seleccionado.</dd></div><div><dt>Marco</dt><dd>De 9 cm de ancho, en madera maciza de grandis premium seleccionado.</dd></div><div><dt>Terminación</dt><dd>Madera natural lista para pintar, o con barniz poliuretánico aplicado en cabina.</dd></div><div><dt>Mano</dt><dd>Derecha o izquierda, según hacia dónde abra la hoja.</dd></div></dl>
+          </div>
+          <a class="pd-med__cta" href="https://wa.me/5493516505913?text=Hola.%20Vengo%20de%20la%20l%C3%ADnea%20pre-dise%C3%B1ada%20y%20quiero%20consultar%20por%20las%20medidas%20disponibles." target="_blank" rel="noopener">Consultar por medidas <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Consulta -->
     <section class="lm-cta" data-nav="dark">
       <p class="lm-cta__title" data-lines>¿Tenés el plano?<br>Contanos de tu obra.</p>
@@ -164,6 +213,6 @@
 
   <script src="vendor/gsap-bundle.min.js"></script>
   <script src="js/logo-strokes.js?v=4"></script>
-  <script src="js/linea.js?v=23"></script>
+  <script src="js/linea.js?v=24"></script>
 </body>
 </html>
