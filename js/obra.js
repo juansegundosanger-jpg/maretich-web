@@ -231,10 +231,12 @@ const MSG = {
     return `Hola, estoy haciendo mi casa${v.ciudad ? ' en ' + v.ciudad : ''} y quiero consultar ${que}. ${etapa} Te escribo desde la web, en Viviendas familiares.`;
   },
   arquitecto: (v) => {
-    const etapa = { anteproyecto: 'que está en anteproyecto', 'proyecto ejecutivo': 'que está en proyecto ejecutivo', obra: 'que ya está en obra' }[v.etapa];
-    const nec = v.necesito.length ? ` Necesitaría ${join(v.necesito)}.` : '';
-    const linea = { 'a definir': 'Todavía no definimos la línea.', 'a medida': 'Nos interesa la línea a medida.', 'pre-diseñada': 'Nos interesa la línea pre-diseñada.' }[v.linea];
-    return `Hola, soy arquitecto y quiero consultar por un proyecto${v.ciudad ? ' en ' + v.ciudad : ''} ${etapa}.${nec} ${linea} Te escribo desde la web, en Arquitectos.`;
+    const etapa = { anteproyecto: 'en etapa de anteproyecto', 'proyecto ejecutivo': 'en etapa de proyecto ejecutivo', 'en ejecución': 'en ejecución' }[v.etapa] || '';
+    const tipo = v.tipo && v.tipo !== 'otros' ? ` de ${v.tipo}` : '';
+    const n = { 'asesoramiento técnico': 'asesoramiento técnico', 'documentación técnica': 'documentación técnica', 'muestras de materiales': 'muestras de materiales', presupuesto: 'un presupuesto' };
+    const nec = v.necesito.length ? join(v.necesito.map((x) => n[x] || x)) : 'asesoramiento técnico';
+    const linea = { 'a medida': ' Me interesa la línea a medida.', 'prediseñada': ' Me interesa la línea prediseñada.' }[v.linea] || '';
+    return `Hola, soy profesional de la arquitectura y quisiera realizar una consulta por un proyecto${tipo}${v.ciudad ? ' en ' + v.ciudad : ''} ${etapa}. Me interesa recibir ${nec} para definir las aberturas y evaluar las alternativas disponibles.${linea}`;
   },
   obra: (v) => {
     const tipo = { edificio: 'un edificio', condominio: 'un condominio', 'barrio o conjunto': 'un barrio' }[v.tipo];

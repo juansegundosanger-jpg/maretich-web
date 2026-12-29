@@ -441,6 +441,7 @@
 .ob-spec__col:last-child{background:var(--nogal);color:var(--gris)}
 .ob-spec__line{display:flex;flex-direction:column;gap:8px;font-family:var(--serif);font-size:clamp(34px,3.2vw,50px);line-height:.95;letter-spacing:-.01em}
 .ob-spec__line span{font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.ob-spec__sub{margin:14px 0 0;font-size:15px;line-height:1.45;opacity:.75}
 .ob-spec__list{margin:clamp(22px,2.4vw,36px) 0 0}
 .ob-spec__list div{display:grid;grid-template-columns:minmax(120px,.42fr) minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid rgba(56,38,28,.16)}
 .ob-spec__col:last-child .ob-spec__list div{border-top-color:rgba(230,229,224,.16)}
