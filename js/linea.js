@@ -339,72 +339,67 @@ if (document.body.classList.contains('page-pre')) document.addEventListener('lin
   medidas(M);
 });
 
-// ---------- Medidas estándar: el dibujo de la puerta toma las proporciones de la medida elegida.
-// Al scrollear, la puerta crece de la más angosta a la más ancha; tocar una fila o mover el control lo deja en manos del usuario ----------
+// ---------- Medidas estándar: el dibujo de la puerta toma las proporciones de la medida que se señala.
+// Pasar el mouse (o tocar, en el celular) por una fila la muestra a escala. Se anima en el espacio del dibujo,
+// así al cambiar de Interior a Exterior (cm a mm) la puerta no salta de tamaño ----------
 function medidas(M) {
   const sec = $('.pd-med');
   if (!sec) return;
-  const svg = $('.pd-med__svg', sec), tabs = $$('.pd-med__tab', sec), range = $('.pd-med__range input', sec);
-  const read = $('.pd-med__read-v', sec), readK = $('.pd-med__read-k', sec);
+  const svg = $('.pd-med__svg', sec), tabs = $$('.pd-med__tab', sec);
+  const read = $('.pd-med__read-v', sec);
   const el = (c) => $(c, svg);
   const vano = el('.pd-med__vano'), marco = el('.pd-med__marco'), hojaA = el('.pd-med__hoja'), hojaB = el('.pd-med__hoja--b'), handle = el('.pd-med__handle'), wall = el('.pd-med__wall');
   const dims = { h: el('.pd-med__dim--h'), m: el('.pd-med__dim--m'), v: el('.pd-med__dim--v'), a: el('.pd-med__dim--alto') };
   const CX = 160, FLOOR = 340, MAXW = 260, MAXH = 300;
   const pair = (s) => s.split(',').map(Number);
-  let panel = null, rows = [], unit = 'cm', scale = 1, cur = -1, manual = false;
-  // estado dibujado: anchos y altos en unidades reales, y cuántas hojas
-  const st = { hw: 0, hh: 0, mw: 0, mh: 0, vw: 0, vh: 0, lv: 1 };
+  const fmt = (w, h) => `${Math.round(w).toLocaleString('es-AR')} × ${Math.round(h).toLocaleString('es-AR')}`;
+  let rows = [], unit = 'cm', scale = 1, cur = null;
+  // lo que se dibuja, en píxeles del esquema; los textos de las cotas van aparte, con las medidas reales
+  const px = { hw: 0, hh: 0, mw: 0, mh: 0, vw: 0, vh: 0, lv: 1 };
+  const txt = { h: '', m: '', v: '', a: '' };
   const set = (n, a) => { for (const k in a) n.setAttribute(k, a[k]); };
   const dim = (g, x1, x2, y, label) => {
     $('path', g).setAttribute('d', `M${x1} ${y - 6}v12M${x2} ${y - 6}v12M${x1} ${y}h${x2 - x1}`);
     const t = $('text', g); t.setAttribute('x', (x1 + x2) / 2); t.setAttribute('y', y - 4); t.textContent = label;
   };
-  const fmt = (w, h) => `${Math.round(w).toLocaleString('es-AR')} × ${Math.round(h).toLocaleString('es-AR')}`;
   const draw = () => {
-    const k = scale;
-    const vw = st.vw * k, vh = st.vh * k, mw = st.mw * k, mh = st.mh * k, hw = st.hw * k, hh = st.hh * k;
+    const { vw, vh, mw, mh, hw, hh } = px;
     const vx = CX - vw / 2, mx = CX - mw / 2, hx = CX - hw / 2;
     set(vano, { x: vx, y: FLOOR - vh, width: vw, height: vh });
     set(marco, { x: mx, y: FLOOR - mh, width: mw, height: mh });
     wall.setAttribute('d', `M${vx} ${FLOOR - vh - 18}V${FLOOR}M${vx + vw} ${FLOOR - vh - 18}V${FLOOR}M${vx - 40} ${FLOOR - vh}H${vx}M${vx + vw} ${FLOOR - vh}H${vx + vw + 40}`);
-    const two = st.lv > 1.5, lw = two ? hw / 2 : hw;
+    const two = px.lv > 1.5, lw = two ? hw / 2 : hw;
     set(hojaA, { x: hx, y: FLOOR - hh, width: lw, height: hh });
     set(hojaB, { x: hx + lw, y: FLOOR - hh, width: two ? lw : 0, height: hh });
-    const hdx = two ? hx + lw - 14 : hx + hw - 18;
-    set(handle, { x: hdx, y: FLOOR - hh * 0.5, width: 12 });
-    dim(dims.h, hx, hx + hw, 358, `Hoja ${fmt(st.hw, st.hh)}`);
-    dim(dims.m, mx, mx + mw, 374, `Marco ${fmt(st.mw, st.mh)}`);
-    dim(dims.v, vx, vx + vw, 390, `Vano ${fmt(st.vw, st.vh)}`);
+    set(handle, { x: two ? hx + lw - 14 : hx + hw - 18, y: FLOOR - hh * 0.5, width: 12 });
+    dim(dims.h, hx, hx + hw, 358, txt.h);
+    dim(dims.m, mx, mx + mw, 374, txt.m);
+    dim(dims.v, vx, vx + vw, 390, txt.v);
     const ax = vx + vw + 22;
     $('path', dims.a).setAttribute('d', `M${ax - 6} ${FLOOR - vh}h12M${ax - 6} ${FLOOR}h12M${ax} ${FLOOR - vh}v${vh}`);
-    const at = $('text', dims.a); at.setAttribute('x', ax + 8); at.setAttribute('y', FLOOR - vh / 2); at.textContent = `${Math.round(st.vh).toLocaleString('es-AR')}`;
+    const at = $('text', dims.a); at.setAttribute('x', ax + 8); at.setAttribute('y', FLOOR - vh / 2); at.textContent = txt.a;
   };
-  const go = (i, instant) => {
-    if (!rows.length) return;
-    i = Math.max(0, Math.min(rows.length - 1, i));
-    const r = rows[i];
+  const go = (r, instant) => {
+    if (!r) return;
+    rows.forEach((x) => x.classList.toggle('is-on', x === r));
+    if (r === cur && !instant) return;
+    cur = r;
     const [hw, hh] = pair(r.dataset.h), [mw, mh] = pair(r.dataset.m), [vw, vh] = pair(r.dataset.v);
-    const to = { hw, hh, mw, mh, vw, vh, lv: +r.dataset.leaves };
-    rows.forEach((x, j) => x.classList.toggle('is-on', j === i));
-    if (range) range.value = rows.length - 1 - i;
+    Object.assign(txt, { h: `Hoja ${fmt(hw, hh)}`, m: `Marco ${fmt(mw, mh)}`, v: `Vano ${fmt(vw, vh)}`, a: Math.round(vh).toLocaleString('es-AR') });
     if (read) read.textContent = `${fmt(vw, vh)} ${unit}`;
-    if (i === cur && !instant) return;
-    cur = i;
-    gsap.killTweensOf(st);
-    if (instant || M.reduce) { Object.assign(st, to); draw(); }
-    else gsap.to(st, { ...to, duration: 0.75, ease: 'power3.inOut', onUpdate: draw });
+    const k = scale;
+    const to = { hw: hw * k, hh: hh * k, mw: mw * k, mh: mh * k, vw: vw * k, vh: vh * k, lv: +r.dataset.leaves };
+    gsap.killTweensOf(px);
+    if (instant || M.reduce) { Object.assign(px, to); draw(); }
+    else gsap.to(px, { ...to, duration: 0.6, ease: 'power3.out', onUpdate: draw });
   };
-  // escala de la pestaña: la medida más grande de la familia ocupa el dibujo entero
+  // escala de la familia: su medida más grande ocupa el dibujo entero
   const usePanel = (p) => {
-    panel = p;
-    // de la más ancha a la más angosta, sea cual sea el orden de la tabla (en exterior van primero las de una hoja)
-    rows = $$('.pd-med__row', p).sort((a, b) => pair(b.dataset.v)[0] - pair(a.dataset.v)[0]);
+    rows = $$('.pd-med__row', p);
     unit = p.id === 'med-ext' ? 'mm' : 'cm';
     const vs = rows.map((r) => pair(r.dataset.v));
     scale = Math.min(MAXW / Math.max(...vs.map((v) => v[0])), MAXH / Math.max(...vs.map((v) => v[1])));
-    if (range) { range.max = rows.length - 1; }
-    if (readK) readK.textContent = 'Vano a dejar en obra';
-    cur = -1;
+    cur = null;
   };
   const show = (t, focus) => {
     tabs.forEach((b) => {
@@ -415,7 +410,7 @@ function medidas(M) {
       p.hidden = !on;
       if (on) {
         usePanel(p);
-        go(0);
+        go(rows[0]);
         if (!M.reduce) gsap.fromTo($$('.pd-med__lead, tr, .pd-med__specs > div', p), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.025, ease: M.EASE_OUT });
       }
     });
@@ -423,33 +418,25 @@ function medidas(M) {
     ScrollTrigger.refresh();
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { manual = true; show(t); });
+    t.addEventListener('click', () => show(t));
     t.addEventListener('keydown', (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); manual = true; show(tabs[(i + d + tabs.length) % tabs.length], true); }
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
-  // tocar una fila (o elegirla con el teclado) la muestra a escala
+  // pasar por una fila la muestra; en pantallas táctiles, tocarla
   $$('.pd-med__row', sec).forEach((r) => {
-    const pick = () => { manual = true; go(rows.indexOf(r)); };
-    r.addEventListener('click', pick);
+    r.addEventListener('mouseenter', () => go(r));
+    r.addEventListener('focus', () => go(r));
+    r.addEventListener('click', () => go(r));
     r.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
       const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-      if (d) { e.preventDefault(); const dom = $$('.pd-med__row', r.closest('.pd-med__panel')); const n = dom[dom.indexOf(r) + d]; if (n) { n.focus(); manual = true; go(rows.indexOf(n)); } }
+      if (d) { e.preventDefault(); const n = rows[rows.indexOf(r) + d]; if (n) n.focus(); }
     });
-    if (M.finePointer) r.addEventListener('mouseenter', () => { if (manual) go(rows.indexOf(r)); });
   });
-  // el control deslizante va de la más angosta (izquierda) a la más ancha (derecha)
-  if (range) range.addEventListener('input', () => { manual = true; go(rows.length - 1 - +range.value); });
   usePanel($('.pd-med__panel:not([hidden])', sec));
-  go(rows.length - 1, true);
+  go(rows[0], true);
   if (M.reduce) return;
-  // con el scroll, mientras nadie la tocó, la puerta crece medida por medida
-  ScrollTrigger.create({
-    trigger: '.pd-med__grid', start: 'top 70%', end: 'bottom 75%',
-    onUpdate: (s) => { if (!manual) go(Math.round((1 - s.progress) * (rows.length - 1))); },
-  });
   gsap.from($$('.pd-med__tabs, .pd-med__fig, .pd-med__panel:not([hidden]) .pd-med__lead, .pd-med__panel:not([hidden]) tr', sec), { autoAlpha: 0, y: 24, duration: 1, stagger: 0.04, ease: M.EASE_OUT, scrollTrigger: { trigger: '.pd-med__grid', start: 'top 80%' } });
 }
 
