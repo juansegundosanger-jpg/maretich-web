@@ -825,3 +825,5 @@
 .pd-med__read{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-6px}
 .pd-med__read-k{font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
 .pd-med__read-v{font-family:var(--serif);font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+/* Herrajes: la portada es horizontal, con el herraje a la derecha; se mantiene a la vista también en pantallas angostas */
+.page-hw .lm-intro__media img{object-position:78% 50%}
