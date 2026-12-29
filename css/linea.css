@@ -809,3 +809,25 @@
 .pd-med__cta::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform-origin:left}
 @media (hover:hover) and (pointer:fine){.pd-med__tab:hover{border-color:var(--nogal)}.pd-med__cta:hover::after{animation:lm-line .7s var(--ease-out)}}
 @media (max-width:900px){.pd-med__grid{grid-template-columns:1fr}.pd-med__fig{order:2}}
+
+/* medidas interactivas: la fila elegida se marca y el dibujo toma su escala */
+.pd-med__row{cursor:pointer;outline:none}
+.pd-med__row td{transition:color .3s,background .3s}
+.pd-med__row:focus-visible td{box-shadow:inset 0 -2px 0 var(--bordo)}
+.pd-med__row.is-on td{color:var(--bordo)}
+.pd-med__row.is-on td:first-child{position:relative}
+.pd-med__row.is-on td:first-child::before{content:"";position:absolute;left:-18px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--bordo)}
+.pd-med__unit span{text-transform:none;letter-spacing:0;font-family:var(--sans,inherit);font-size:11px;opacity:.9}
+.pd-med__floor{stroke:currentColor;stroke-width:1;opacity:.35}
+.pd-med__hoja--b{fill:var(--arena,#d9cbb6);stroke:currentColor;stroke-width:1}
+.pd-med__dim--alto text{text-anchor:start;font-family:var(--wide);font-size:7.5px;letter-spacing:.06em;fill:currentColor}
+.pd-med__dim--alto{color:#8a7a6b}
+.pd-med__read{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-6px}
+.pd-med__read-k{font-family:var(--wide);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.pd-med__read-v{font-family:var(--serif);font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+.pd-med__range{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,340px)}
+.pd-med__range .label{opacity:.55}
+.pd-med__range input{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:rgba(56,38,28,.25);border-radius:2px;outline:none}
+.pd-med__range input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--nogal);border:4px solid var(--gris);box-shadow:0 0 0 1px var(--nogal);cursor:grab}
+.pd-med__range input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--nogal);border:4px solid var(--gris);box-shadow:0 0 0 1px var(--nogal);cursor:grab}
+.pd-med__range input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--bordo)}
