@@ -239,9 +239,13 @@ const MSG = {
     return `Hola, soy profesional de la arquitectura y quisiera realizar una consulta por un proyecto${tipo}${v.ciudad ? ' en ' + v.ciudad : ''} ${etapa}. Me interesa recibir ${nec} para definir las aberturas y evaluar las alternativas disponibles.${linea}`;
   },
   obra: (v) => {
-    const tipo = { edificio: 'un edificio', condominio: 'un condominio', 'barrio o conjunto': 'un barrio' }[v.tipo];
-    const etapa = { 'armando el pliego': 'Estamos armando el pliego.', 'en licitación': 'Estamos en licitación.', 'en obra': 'Ya estamos en obra.' }[v.etapa];
-    return `Hola, estoy a cargo de ${tipo} de ${v.u} unidades${v.ciudad ? ' en ' + v.ciudad : ''} y quiero consultar por las aberturas. ${etapa} Te escribo desde la web, en Grandes obras.`;
+    const tipo = { edificio: 'un edificio', condominio: 'un condominio', 'barrio o conjunto habitacional': 'un barrio o conjunto habitacional', hotel: 'un hotel', 'otro desarrollo': 'un desarrollo' }[v.tipo] || 'un desarrollo';
+    const n = parseInt(v.cant, 10);
+    const cant = !v.adefinir && n > 0 ? `, de aproximadamente ${n.toLocaleString('es-AR')} aberturas` : ', con la cantidad de aberturas a definir';
+    const etapa = { factibilidad: 'en la etapa de factibilidad', 'definición del pliego': 'en la etapa de definición del pliego', 'análisis y comparación de presupuestos': 'en la etapa de análisis y comparación de presupuestos', 'en ejecución': 'en ejecución' }[v.etapa] || '';
+    const m = { 'asesoramiento técnico': 'asesoramiento técnico y comercial', presupuesto: 'un presupuesto', 'información técnica': 'información técnica', 'planificación de entregas': 'planificar las entregas' };
+    const nec = v.necesito.length ? join(v.necesito.map((x) => m[x] || x)) : 'asesoramiento técnico y comercial';
+    return `Hola, quisiera realizar una consulta por las aberturas de ${tipo}${v.ciudad ? ' en ' + v.ciudad : ''}${cant}. Actualmente estamos ${etapa} y necesitamos ${nec} para evaluar las alternativas disponibles.`;
   },
   inversor: (v) => {
     const total = v.u * (v.p + (v.ingreso ? 1 : 0));
@@ -259,6 +263,7 @@ function calc() {
       $$('input[type=radio]:checked', form).forEach((r) => { v[r.name] = r.value; });
       const names = [...new Set($$('input[type=checkbox]', form).map((c) => c.name))];
       names.forEach((n) => { const cs = $$(`input[name="${n}"]`, form); v[n] = cs.length === 1 ? cs[0].checked : cs.filter((c) => c.checked).map((c) => c.value); });
+      $$('input[type=number]', form).forEach((i) => { v[i.name] = i.value; });
       const c = $('input[name=ciudad]', form);
       v.ciudad = c ? c.value.trim().replace(/\s+/g, ' ').slice(0, 60) : '';
       return v;
@@ -284,6 +289,12 @@ function calc() {
         render();
       }));
     });
+    // cantidad: escribir un número saca "A definir"; marcar "A definir" borra el número
+    const qn = $('.ob-qty__n', form), qd = $('input[name=adefinir]', form);
+    if (qn && qd) {
+      qn.addEventListener('input', () => { if (qn.value) qd.checked = false; });
+      qd.addEventListener('change', () => { if (qd.checked) qn.value = ''; });
+    }
     form.addEventListener('change', render);
     form.addEventListener('input', render);
     render();

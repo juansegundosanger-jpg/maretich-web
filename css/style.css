@@ -43,6 +43,12 @@ body.is-loading{overflow:hidden}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(18px,2.6vw,38px) var(--pad);color:var(--gris);transition:color .45s ease,transform .7s var(--ease-out)}
 .nav[data-theme="dark"]{color:var(--nogal)}
 .nav.is-hidden{transform:translateY(-102%)}
+/* pasada la portada, cuando vuelve a aparecer, el nav lleva un fondo del color de la sección que tiene abajo */
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(56,38,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .45s ease,background .45s ease}
+.nav[data-theme="dark"]::before{background:rgba(230,229,224,.92)}
+.nav.is-float{padding-top:16px;padding-bottom:16px}
+.nav.is-float::before{opacity:1}
+.nav{transition:color .45s ease,transform .7s var(--ease-out),padding .5s var(--ease-out)}
 .nav__logo{width:clamp(150px,13vw,190px);transition:opacity .5s ease}
 .nav__menu{display:flex;gap:clamp(18px,2.4vw,36px);margin-left:auto;font-family:var(--wide);font-size:clamp(10px,.82vw,12px);letter-spacing:.06em;text-transform:uppercase}
 .nav__menu a{position:relative;padding:6px 0}

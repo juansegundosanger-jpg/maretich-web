@@ -747,3 +747,14 @@
   .pd-hero__shade{opacity:1}
   .pd-hero__title{color:var(--gris);position:relative;z-index:4}
 }
+
+/* Grandes obras: cantidad estimada (número o "A definir") */
+.ob-qty{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ob-qty__n{width:200px;-moz-appearance:textfield}
+.ob-qty__n::-webkit-outer-spin-button,.ob-qty__n::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* Grandes obras: las dos líneas, una al lado de la otra */
+.ob-line--duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(14px,1.4vw,22px)}
+.ob-line--duo .ob-line__card--alt .ob-line__title{font-size:clamp(38px,3.6vw,58px)}
+.ob-line--duo .ob-line__card--alt .ob-line__shade{background:linear-gradient(0deg,rgba(20,12,8,.78) 0%,rgba(20,12,8,.35) 50%,rgba(20,12,8,.05) 80%)}
+.ob-line--duo .ob-line__card--alt .ob-line__body{right:clamp(22px,3vw,48px)}
+@media (max-width:900px){.ob-line--duo{grid-template-columns:1fr}}

@@ -793,6 +793,7 @@ function initNav() {
     onUpdate: (s) => {
       const y = s.scroll();
       if (!nav.classList.contains('is-open') && Math.abs(y - last) > 3) nav.classList.toggle('is-hidden', y > last && y > 60);
+      nav.classList.toggle('is-float', y > window.innerHeight * 0.9); // pasada la portada, el nav lleva fondo para no pisar el contenido
       last = y;
       if (!ticking) { ticking = true; requestAnimationFrame(theme); }
     },
