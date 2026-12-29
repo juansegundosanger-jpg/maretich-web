@@ -758,3 +758,7 @@
 .ob-line--duo .ob-line__card--alt .ob-line__shade{background:linear-gradient(0deg,rgba(20,12,8,.78) 0%,rgba(20,12,8,.35) 50%,rgba(20,12,8,.05) 80%)}
 .ob-line--duo .ob-line__card--alt .ob-line__body{right:clamp(22px,3vw,48px)}
 @media (max-width:900px){.ob-line--duo{grid-template-columns:1fr}}
+.ob-step-in{transition:opacity .3s}
+.ob-step-in.is-off{opacity:.35}
+/* Desarrollistas: tres selectores numéricos; el tercero baja de renglón para no chocar con el mensaje */
+@media (min-width:901px){.page-obra--inversores .ob-calc__form{grid-template-columns:max-content minmax(0,1fr)}}
